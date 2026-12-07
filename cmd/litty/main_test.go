@@ -516,3 +516,31 @@ func TestDaemonExitsZeroWhenAnotherHoldsTheLock(t *testing.T) {
 		t.Errorf("lock file = %q, want the holder's pid untouched", b)
 	}
 }
+
+func TestTestAcceptsAGroupWritableRulesFile(t *testing.T) {
+	rulesFile, dir := fixtureDir(t, "sent")
+	if err := os.Chmod(rulesFile, 0o664); err != nil {
+		t.Fatal(err)
+	}
+	for _, target := range []string{rulesFile, filepath.Dir(rulesFile)} {
+		code, out, errs := runCLI("test", target, dir)
+		if code != 0 || out != "git approve answer sent\n" {
+			t.Fatalf("%s: code %d out %q err %q", target, code, out, errs)
+		}
+	}
+}
+
+func TestTestNoExpectPrintsResultsAndIgnoresTheExpectation(t *testing.T) {
+	rulesFile, dir := fixtureDir(t, "refused:not_last")
+	for _, args := range [][]string{{"test", "--no-expect", rulesFile, dir}, {"test", rulesFile, dir, "--no-expect"}} {
+		code, out, errs := runCLI(args...)
+		if code != 0 || out != "git approve answer sent\n" || errs != "" {
+			t.Fatalf("%q: code %d out %q err %q", args, code, out, errs)
+		}
+	}
+	root := t.TempDir()
+	writeFile(t, filepath.Join(root, "bad.rules"), "rule \"x\" { nope( } -> popup(text=\"a\")\n")
+	if code, _, errs := runCLI("test", "--no-expect", filepath.Join(root, "bad.rules"), root); code != 1 || errs == "" {
+		t.Fatalf("a rule that does not load: code %d err %q", code, errs)
+	}
+}

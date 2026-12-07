@@ -126,6 +126,10 @@ func (g *Gate) send(d rules.Decision) Result {
 	dry := d.Rule.DryRun
 	waited := false
 	if !dry {
+		// A program may ignore a key sent while its prompt is new.
+		if wait := d.At.Add(d.Rule.MinPromptAge).Sub(g.Now()); d.Rule.MinPromptAge > 0 && !d.At.IsZero() && wait > 0 {
+			g.Sleep(wait)
+		}
 		ok, w := g.waitForTyping(pane)
 		if !ok {
 			return Result{Status: "refused:typing_timeout"}
@@ -165,6 +169,11 @@ func (g *Gate) send(d rules.Decision) Result {
 	if dry {
 		b, status := Verdict(snap, d, g.Eng)
 		return Result{Status: status, Block: b}
+	}
+	// The person's typing echoes into the pane and resets its idle time: every
+	// re-check of the condition reads the current value.
+	if g.Idle != nil && d.Rule.UsesIdle {
+		d.Pane.IdleSeconds = g.Idle(pane)
 	}
 	b, err := Check(snap, d, g.Eng)
 	if err == nil && (waited || len(d.LLMAnswers) > 0) && d.Action != "answer" {

@@ -903,3 +903,15 @@ func TestExtractHitIsTheCaptureGroupRow(t *testing.T) {
 		t.Fatalf("got %+v", got)
 	}
 }
+
+func TestMinPromptAgeOption(t *testing.T) {
+	e := newEngine(t, config.Config{}, `rule "r" [program: claude, min_prompt_age: 2.5] { has_keyword(["x"]) } -> answer(label="Yes")`)
+	if got := e.Rules()[0].MinPromptAge; got != 2500*time.Millisecond {
+		t.Fatalf("MinPromptAge = %v", got)
+	}
+	for _, v := range []string{"-1", "31"} {
+		if _, err := Parse([]byte(`rule "r" [min_prompt_age: ` + v + `] { has_keyword(["x"]) } -> popup(text="x")`)); err == nil {
+			t.Errorf("min_prompt_age %s accepted", v)
+		}
+	}
+}

@@ -3,6 +3,7 @@ package gate
 import (
 	"regexp"
 	"strings"
+	"unicode/utf8"
 )
 
 // Sanitize makes s safe to place inside a tmux format string: every rune
@@ -119,8 +120,10 @@ func optionsOf(row string, rowIdx int, pats []*regexp.Regexp) []Option {
 // option row is a row on which an option_line pattern matches at least once.
 // L is the last option row at or above cursorRow; more than footerRows
 // non-blank rows between L and the cursor, plus below the cursor, is
-// "not_last". Option rows directly below L belong to the menu too. The block runs from promptRows above the first row of the
-// contiguous option rows that end at L, to L.
+// "not_last". Option rows below L belong to the menu too. Option rows are
+// contiguous when only blank rows or rows indented deeper than the option (its
+// description), at most promptRows of them, lie between. The block runs from
+// promptRows above the first row of the menu that ends at L, to L.
 func FindBlock(rows []string, cursorRow, promptRows, footerRows int, optionLines ...*regexp.Regexp) (Block, string) {
 	opts := func(i int) []Option { return optionsOf(rows[i], i, optionLines) }
 	last := -1
@@ -135,8 +138,12 @@ func FindBlock(rows []string, cursorRow, promptRows, footerRows int, optionLines
 	}
 	// A program may park the cursor on the selected option instead of below
 	// the menu: the menu goes on below the cursor row.
-	for last+1 < len(rows) && len(opts(last+1)) > 0 {
-		last++
+	for {
+		n := nextOption(rows, last, +1, promptRows, optionLines)
+		if n < 0 {
+			break
+		}
+		last = n
 	}
 	extra := 0
 	for i := last + 1; i < len(rows); i++ {
@@ -148,8 +155,12 @@ func FindBlock(rows []string, cursorRow, promptRows, footerRows int, optionLines
 		return Block{}, "not_last"
 	}
 	first := last
-	for first > 0 && len(opts(first-1)) > 0 {
-		first--
+	for {
+		n := nextOption(rows, first, -1, promptRows, optionLines)
+		if n < 0 {
+			break
+		}
+		first = n
 	}
 	b := Block{Top: max(0, first-promptRows), First: first, Last: last}
 	b.Rows = append([]string(nil), rows[b.Top:last+1]...)
@@ -157,4 +168,47 @@ func FindBlock(rows []string, cursorRow, promptRows, footerRows int, optionLines
 		b.Options = append(b.Options, opts(i)...)
 	}
 	return b, ""
+}
+
+// optionCol is the rune column where the first option on row starts (its key,
+// else its label), or -1 when the row holds no option.
+func optionCol(row string, pats []*regexp.Regexp) int {
+	col := -1
+	for _, re := range pats {
+		ki, li := re.SubexpIndex("key"), re.SubexpIndex("label")
+		m := re.FindStringSubmatchIndex(row)
+		if m == nil {
+			continue
+		}
+		start := -1
+		for _, g := range []int{ki, li} {
+			if g >= 0 && m[2*g] >= 0 && (start < 0 || m[2*g] < start) {
+				start = m[2*g]
+			}
+		}
+		if start >= 0 {
+			if c := utf8.RuneCountInString(row[:start]); col < 0 || c < col {
+				col = c
+			}
+		}
+	}
+	return col
+}
+
+// nextOption returns the nearest option row after (dir +1) or before (dir -1)
+// row i. Between the two rows may lie at most gap rows that are blank or
+// indented deeper than the option (a description under it); any other row
+// ends the menu. It returns -1 when there is no such row.
+func nextOption(rows []string, i, dir, gap int, pats []*regexp.Regexp) int {
+	col := optionCol(rows[i], pats)
+	for j, n := i+dir, 0; j >= 0 && j < len(rows) && n <= gap; j, n = j+dir, n+1 {
+		if len(optionsOf(rows[j], j, pats)) > 0 {
+			return j
+		}
+		indent := len(rows[j]) - len(strings.TrimLeft(rows[j], " \t"))
+		if strings.TrimSpace(rows[j]) != "" && utf8.RuneCountInString(rows[j][:indent]) <= col {
+			return -1
+		}
+	}
+	return -1
 }

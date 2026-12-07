@@ -9,6 +9,9 @@
 # there is no `confirm`. Start omp with --approval-mode=always-ask.
 # "Approve bash for this session" matches the don't-ask guard: choosing it
 # needs allow_dont_ask: true.
+# omp ignores an Enter that arrives within 1-2 s after its approval box
+# opens, so the answer examples set min_prompt_age: 3 (seconds): the gate
+# waits until the box has been on screen that long.
 # The cursor row is the bottom border of the input box and moves with the
 # box, so footer_rows counts the box and the status rows under the menu.
 
@@ -21,12 +24,12 @@ rule "omp-approval-waiting" [program: omp] {
 # rule picks what you mean; narrow the condition first, for example with
 # pane.project == "/path/to/project", or by the command text it shows.
 #
-#| rule "omp-approve" [program: omp, prompt_rows: 6, footer_rows: 6, dry_run: true,
+#| rule "omp-approve" [program: omp, prompt_rows: 6, footer_rows: 6, min_prompt_age: 3, dry_run: true,
 #|     option_line: "^│ (?:(?P<sel>❯)|\\s) (?P<label>Approve(?: \\w+ for this session)?|Deny)\\s*│\\s*$"] {
 #|   has_keyword(["Allow tool"])
 #| } -> answer(label="Approve")
 #
-#| rule "omp-decline" [program: omp, prompt_rows: 6, footer_rows: 6, dry_run: true,
+#| rule "omp-decline" [program: omp, prompt_rows: 6, footer_rows: 6, min_prompt_age: 3, dry_run: true,
 #|     option_line: "^│ (?:(?P<sel>❯)|\\s) (?P<label>Approve(?: \\w+ for this session)?|Deny)\\s*│\\s*$"] {
 #|   has_keyword(["Allow tool"])
 #| } -> answer(label="Deny")

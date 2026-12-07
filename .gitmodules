@@ -1,0 +1,6 @@
+[submodule "deps/tmux-resurrect"]
+	path = deps/tmux-resurrect
+	url = https://github.com/postfix/tmux-resurrect.git
+[submodule "deps/tmux-assistant-resurrect"]
+	path = deps/tmux-assistant-resurrect
+	url = https://github.com/postfix/tmux-assistant-resurrect.git

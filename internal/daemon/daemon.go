@@ -225,7 +225,7 @@ func (d *Daemon) Stop() {
 	}
 	d.wg.Wait()
 	for _, p := range panes {
-		p.free()
+		p.free("daemon stopped")
 	}
 }
 
@@ -536,7 +536,7 @@ func (d *Daemon) layoutChange(cl *client, e tmux.Event) {
 		}
 	}
 	for _, p := range freed {
-		p.free()
+		p.free("left its window layout")
 	}
 }
 
@@ -553,7 +553,7 @@ func (d *Daemon) windowClose(win string) {
 	delete(d.windows, win)
 	d.mu.Unlock()
 	for _, p := range freed {
-		p.free()
+		p.free("window closed")
 	}
 }
 

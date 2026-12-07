@@ -310,3 +310,18 @@ func TestLittyConfigCheckMatchesHomeVariableForms(t *testing.T) {
 		}
 	}
 }
+
+// A type send locks the cursor row (design file 10): Check hands it back as
+// the block the daemon passes to Engine.Record.
+func TestCheckTypeReturnsTheCursorRowAsItsBlock(t *testing.T) {
+	eng, _ := engineWith(t, ruleType)
+	rows := []string{"go ahead", "$ "}
+	d := decide(t, eng, "bash", rows, 1)
+	b, err := Check(snapOf("bash", rows, 1), d, eng)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(b.Rows) != 1 || b.Rows[0] != "$ " {
+		t.Fatalf("block rows %q, want the cursor row", b.Rows)
+	}
+}

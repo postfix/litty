@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -82,6 +83,7 @@ type harness struct {
 	sends    []rules.Decision
 	sendFn   func(rules.Decision) gate.Result
 	audits   []audit.Entry
+	logs     []string
 	noSub    bool // do not auto-report pane facts after Open
 	openErr  map[string]error
 	listErr  error
@@ -128,7 +130,7 @@ func newHarness(t *testing.T) *harness {
 		Getenv:     func(string) string { return "en_US.UTF-8" },
 		Now:        time.Now,
 		Audit:      func(e audit.Entry) { h.mu.Lock(); h.audits = append(h.audits, e); h.mu.Unlock() },
-		Log:        func(s string) { t.Log("daemon log:", s) },
+		Log:        func(s string) { t.Log("daemon log:", s); h.mu.Lock(); h.logs = append(h.logs, s); h.mu.Unlock() },
 		SettleTime: testSettle, SettleCapTime: testCap, TickTime: testTick, ArmQuietTime: testArm, ArmMaxTime: testArmMax,
 		PollTime: 20 * time.Millisecond, ReopenTime: 10 * time.Millisecond,
 	}
@@ -1509,6 +1511,13 @@ func TestUnlinkedWindowCloseFreesPanesOfAWindowThatIsGone(t *testing.T) {
 	c.event(tmux.Event{Name: "unlinked-window-close", Args: []string{"@1"}})
 	c.event(tmux.Event{Name: "unlinked-window-close", Args: []string{"@2"}})
 	eventually(t, "the pane of the dead window freed", func() bool { return !h.d.known("%2") })
+	eventually(t, "the free logged with the pane and the reason", func() bool {
+		h.mu.Lock()
+		defer h.mu.Unlock()
+		return slices.ContainsFunc(h.logs, func(l string) bool {
+			return strings.Contains(l, "%2") && strings.Contains(l, "freed") && strings.Contains(l, "window closed")
+		})
+	})
 	if !h.d.known("%1") {
 		t.Error("a pane of a window that is only unlinked from one session was freed")
 	}

@@ -432,3 +432,18 @@ func TestProgramsNeedsTheClientName(t *testing.T) {
 		t.Errorf("err = %v, calls = %q", err, joined(*calls))
 	}
 }
+
+// q and Esc close the popup at once: no Enter is needed, and the key is not
+// part of a number.
+func TestProgramsQAndEscQuitAtOnce(t *testing.T) {
+	for _, in := range []string{"q1\n", "\x1b1\n"} {
+		dir, run, calls := programsRig(t)
+		var out bytes.Buffer
+		if err := Programs(dir, "/dev/pts/7", run, strings.NewReader(in), &out); err != nil {
+			t.Fatal(err)
+		}
+		if len(*calls) != 1 || strings.Contains(out.String(), "not a number") {
+			t.Errorf("%q: tmux calls %q, output %q", in, joined(*calls), out.String())
+		}
+	}
+}

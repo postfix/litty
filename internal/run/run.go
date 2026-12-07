@@ -6,6 +6,7 @@ package run
 
 import (
 	"bufio"
+	"bytes"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -19,6 +20,8 @@ import (
 	"sync"
 	"syscall"
 	"time"
+
+	"github.com/charmbracelet/x/term"
 
 	"litty/internal/popup"
 	"litty/internal/rules"
@@ -314,20 +317,50 @@ func Programs(dir, client string, run func(args ...string) (string, error), in i
 	for i, p := range progs {
 		fmt.Fprintf(out, "%d) %s [%s]\n", i+1, strings.Join(p.f.Argv, " "), p.f.State)
 	}
-	sc := bufio.NewScanner(in)
+	// Keys are read one at a time: the popup's terminal is in raw mode, so q
+	// and Esc close it at once and the digits are echoed here.
+	br := bufio.NewReader(in)
+	var num strings.Builder
+	bad := false
+	fmt.Fprint(out, "number (q quits): ")
 	for {
-		fmt.Fprint(out, "number (q quits): ")
-		if !sc.Scan() || strings.TrimSpace(sc.Text()) == "q" {
+		c, err := br.ReadByte()
+		switch {
+		case err != nil, c == 'q', c == 0x1b, c == 0x03, c == 0x04:
 			return nil
+		case c >= '0' && c <= '9':
+			num.WriteByte(c)
+			fmt.Fprintf(out, "%c", c)
+		case c == 0x7f || c == '\b':
+			if s := num.String(); s != "" {
+				num.Reset()
+				num.WriteString(s[:len(s)-1])
+				fmt.Fprint(out, "\b \b")
+			}
+		case c == '\n' || c == '\r':
+			fmt.Fprintln(out)
+			n, err := strconv.Atoi(num.String())
+			if bad || err != nil || n < 1 || n > len(progs) {
+				fmt.Fprintln(out, "not a number from the list")
+				num.Reset()
+				bad = false
+				fmt.Fprint(out, "number (q quits): ")
+				continue
+			}
+			_, err = run("switch-client", "-c", client, "-t", "="+LittySession+":"+progs[n-1].name)
+			return err
+		default:
+			bad = true
 		}
-		n, err := strconv.Atoi(strings.TrimSpace(sc.Text()))
-		if err != nil || n < 1 || n > len(progs) {
-			fmt.Fprintln(out, "not a number from the list")
-			continue
-		}
-		_, err = run("switch-client", "-c", client, "-t", "="+LittySession+":"+progs[n-1].name)
-		return err
 	}
+}
+
+// crlf writes "\n" as "\r\n": a raw-mode terminal does not return the cursor itself.
+type crlf struct{ w io.Writer }
+
+func (c crlf) Write(p []byte) (int, error) {
+	_, err := c.w.Write(bytes.ReplaceAll(p, []byte("\n"), []byte("\r\n")))
+	return len(p), err
 }
 
 // ProgramsMain is the `programs` subcommand; the key binding passes the
@@ -338,7 +371,14 @@ func ProgramsMain(args []string) int {
 		err = errors.New("usage: litty programs")
 	}
 	if err == nil {
-		err = Programs(dir, os.Getenv("LITTY_CLIENT"), tmux.Run, os.Stdin, os.Stdout)
+		err = func() error {
+			out := io.Writer(os.Stdout)
+			if st, merr := term.MakeRaw(os.Stdin.Fd()); merr == nil {
+				defer func() { _ = term.Restore(os.Stdin.Fd(), st) }() // before "press Enter" below
+				out = crlf{os.Stdout}
+			}
+			return Programs(dir, os.Getenv("LITTY_CLIENT"), tmux.Run, os.Stdin, out)
+		}()
 	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "litty programs:", err)

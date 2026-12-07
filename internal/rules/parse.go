@@ -77,6 +77,7 @@ var optionKinds = map[string][]ValueKind{
 	"option_line":    {KindString},
 	"model":          {KindString},
 	"threshold":      {KindNumber},
+	"min_prompt_age": {KindNumber},
 	"allow_dont_ask": {KindBool},
 	"dry_run":        {KindBool},
 }
@@ -298,6 +299,11 @@ func checkOptionValue(name string, v Value) error {
 		}
 		if name != "priority" && v.Num < 0 {
 			return fmt.Errorf("option %q must not be negative", name)
+		}
+	case "min_prompt_age":
+		// The gate waits at most as long as its typing wait.
+		if v.Num < 0 || v.Num > 30 {
+			return fmt.Errorf("option %q must be between 0 and 30 seconds", name)
 		}
 	case "threshold":
 		if v.Num <= 0 || v.Num > 1 {

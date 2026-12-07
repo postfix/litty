@@ -115,6 +115,10 @@ func Check(snap tmux.Snapshot, d rules.Decision, eng *rules.Engine) (Block, erro
 	if top < len(snap.Rows) && touchesLittyConfig(snap.Rows[max(top, 0):min(snap.CursorY+1, len(snap.Rows))]) {
 		return Block{}, Refusal("litty_config")
 	}
+	if d.Action == "type" {
+		// The prompt lock covers the cursor row (cursorLineOK checked it exists).
+		return Block{Rows: []string{snap.Rows[snap.CursorY]}}, nil
+	}
 	return Block{}, nil
 }
 
@@ -193,15 +197,26 @@ func checkAnswer(snap tmux.Snapshot, d rules.Decision) (Block, error) {
 	}
 
 	// tmux's #{C:} returns the first matching row, so no row above an anchor
-	// may match it.
+	// may match it. A match above the prompt block is an echo (Claude shows
+	// "⎿ $ <command>" above its dialog): that hit is not an anchor, as long as
+	// another one lies in the block and stays first. A row inside the block
+	// above the anchor still refuses.
+	kept := b.Anchors[:0:0]
 	for _, a := range b.Anchors {
 		pat := "*" + Sanitize(AnchorText(snap.Rows, a)) + "*"
-		for _, above := range snap.Rows[:a] {
-			if Fnmatch(pat, above) {
+		for _, inBlock := range snap.Rows[b.Top:a] {
+			if Fnmatch(pat, inBlock) {
 				return Block{}, Refusal("anchor_not_first")
 			}
 		}
+		if !slices.ContainsFunc(snap.Rows[:b.Top], func(above string) bool { return Fnmatch(pat, above) }) {
+			kept = append(kept, a)
+		}
 	}
+	if len(kept) == 0 {
+		return Block{}, Refusal("anchor_not_first")
+	}
+	b.Anchors = kept
 
 	// The block must not occur again on the screen.
 	norm := make([]string, len(snap.Rows))

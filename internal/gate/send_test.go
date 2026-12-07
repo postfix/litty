@@ -510,3 +510,47 @@ func TestSendRechecksTheConditionOfAModelDecisionWithoutAWait(t *testing.T) {
 		t.Fatalf("status = %q, sent = %v", r.Status, f.has("if-shell"))
 	}
 }
+
+// omp ignores an Enter that arrives while its approval box is new: a rule with
+// min_prompt_age waits until the prompt has been on screen that long.
+func TestSendWaitsForMinPromptAge(t *testing.T) {
+	src := strings.Replace(ruleYes, "prompt_rows: 3", "prompt_rows: 3, min_prompt_age: 3", 1)
+	eng, d, snap := answerSetup(t, src)
+	f := &fake{t: t, caps: []tmux.Snapshot{snap, snapAt("claude", []string{"gone"}, 0)}}
+	g := f.gate(eng)
+	d.At = f.now.Add(-time.Second) // the prompt appeared 1 s ago
+	if r := g.Send(d); r.Status != "sent" {
+		t.Fatalf("status %q", r.Status)
+	}
+	if f.slept < 2*time.Second || f.slept > 3*time.Second {
+		t.Fatalf("waited %v, want the 2 s the prompt still lacked", f.slept)
+	}
+
+	old := &fake{t: t, caps: []tmux.Snapshot{snap, snapAt("claude", []string{"gone"}, 0)}}
+	og := old.gate(eng)
+	d.At = old.now.Add(-time.Minute)
+	if r := og.Send(d); r.Status != "sent" || old.slept > time.Second {
+		t.Fatalf("an old prompt: status %q, slept %v", r.Status, old.slept)
+	}
+}
+
+// The re-check of an answer reads the pane's idle time now, as type and keys do.
+func TestSendAnswerRechecksIdleSecondsNow(t *testing.T) {
+	const rule = `rule "idleans" [program: claude, prompt_rows: 3] { has_keyword(["Do you want to proceed?"]) && pane.idle_seconds >= 5 } -> answer(label="Yes")`
+	eng, _ := engineWith(t, rule)
+	ev := rules.Event{
+		Pane:   rules.Facts{ID: "%3", Session: "$1", Window: "@1", Command: "claude", CWD: "/p", Project: "/p", IdleSeconds: 10},
+		Screen: strings.Join(promptRows, "\n"), NewLines: strings.Join(promptRows, "\n"), Rows: promptRows, CursorRow: 3,
+	}
+	var d rules.Decision
+	eng.Eval(ev, nil, func(x rules.Decision) bool { d = x; return true })
+	if d.Rule == nil {
+		t.Fatal("no decision")
+	}
+	f := &fake{t: t, caps: []tmux.Snapshot{snapAt("claude", promptRows, 3)}}
+	g := f.gate(eng)
+	g.Idle = func(string) int { return 0 } // output arrived after the decision
+	if r := g.Send(d); r.Status != "refused:condition_changed" || f.has("if-shell") {
+		t.Fatalf("status %q, sent %v", r.Status, f.has("if-shell"))
+	}
+}

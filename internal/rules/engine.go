@@ -48,7 +48,8 @@ type Decision struct {
 	Hits       []Hit
 	LLMAnswers map[int]any
 	LLMDigest  string
-	Warning    bool // a rate-cap warning, not a rule match
+	Warning    bool      // a rate-cap warning, not a rule match
+	At         time.Time // when the engine made the decision: the prompt is at most this old
 }
 
 // Engine holds the loaded rules and the per-pane episode state.
@@ -57,6 +58,9 @@ type Engine struct {
 	Now func() time.Time
 	// Log receives messages for the daemon log; nil discards them.
 	Log func(string)
+	// SkipFileChecks turns off the owner and mode check of rules files. Only
+	// `litty test` sets it: it runs no rule against a pane.
+	SkipFileChecks bool
 
 	mu      sync.Mutex
 	rules   []*Rule
@@ -186,11 +190,11 @@ func (e *Engine) LoadFiles(paths []string, cfg config.Config) error {
 			errs = append(errs, err)
 			continue
 		}
-		if !ownedByUser(st) {
+		if !e.SkipFileChecks && !ownedByUser(st) {
 			errs = append(errs, fmt.Errorf("%s: not owned by the current user", path))
 			continue
 		}
-		if st.Mode().Perm()&0o022 != 0 {
+		if !e.SkipFileChecks && st.Mode().Perm()&0o022 != 0 {
 			errs = append(errs, fmt.Errorf("%s: writable by group or others (mode %o)", path, st.Mode().Perm()))
 			continue
 		}
@@ -435,7 +439,7 @@ func (e *Engine) Eval(ev Event, ask LLM, emit func(Decision) (stop bool)) {
 		d := Decision{
 			Rule: r, Pane: ev.Pane, Action: r.Action, Args: args, Episode: key,
 			AnchorKind: kind, Anchor: anchor, AnchorRow: row,
-			Hits: out.hits, LLMAnswers: out.answers, LLMDigest: out.digest,
+			Hits: out.hits, LLMAnswers: out.answers, LLMDigest: out.digest, At: e.Now(),
 		}
 		if emit(d) {
 			return

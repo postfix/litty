@@ -82,6 +82,7 @@ type Rule struct {
 	Model        string // resolved: the rule's, else the config's
 	Threshold    float64
 	AllowDontAsk bool
+	MinPromptAge time.Duration // the gate sends only once the prompt has been on screen this long
 	DryRun       bool
 	Action       string
 	ArgvLit      []bool // run: whether each argv element is a string literal
@@ -510,6 +511,7 @@ func compile(rs RuleSrc, cfg config.Config) (*Rule, error) {
 		Model:        optStr(rs, "model"),
 		Threshold:    optNum(rs, "threshold", 0),
 		AllowDontAsk: optBool(rs, "allow_dont_ask", false),
+		MinPromptAge: time.Duration(optNum(rs, "min_prompt_age", 0) * float64(time.Second)),
 		DryRun:       optBool(rs, "dry_run", false),
 	}
 	if o, ok := rs.Options["input"]; ok {

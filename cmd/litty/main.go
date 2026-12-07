@@ -38,7 +38,8 @@ const usage = `usage: litty <command>
   daemon             run the engine (started from the tmux snippet)
   install            write the tmux snippet and copy the rule packs
   reload             ask the daemon to reload the rules
-  test <rules> <dir> run rules and gate checks against recorded screens
+  test [--no-expect] <rules> <dir>
+                     run rules and gate checks against recorded screens
   pause | resume     stop or restart all sends
   programs           list the programs started by rules and switch to one
   status             print litty:on, litty:paused, litty:no-utf8 or litty:off

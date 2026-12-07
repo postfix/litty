@@ -153,8 +153,8 @@ func (p *pane) dropClient(cl *client) {
 	}
 }
 
-// free releases the pane's state and stops its worker.
-func (p *pane) free() {
+// free releases the pane's state and stops its worker; reason goes to the log.
+func (p *pane) free(reason string) {
 	p.mu.Lock()
 	if p.freed {
 		p.mu.Unlock()
@@ -170,6 +170,7 @@ func (p *pane) free() {
 		p.armT.Stop()
 	}
 	p.mu.Unlock()
+	p.d.logf("pane %s freed: %s", p.id, reason)
 	if p.d.Eng != nil {
 		p.d.Eng.Forget(p.id)
 	}
