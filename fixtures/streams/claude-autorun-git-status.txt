@@ -1,0 +1,40 @@
+
+ ▐▛███▛█   Claude Code v2.1.337
+▝▜██████▀  Opus 5.5 with high effort · CVP: Defense Access · Claude Ultra
+ ▝▝   ▝▝   ~/WorkSpace/.litty-agents-scratch/repo
+
+
+❯ Run the shell command git status in this repo.
+
+  Ran 1 shell command
+
+● The repo is on main and the working tree is clean, with nothing to commit.
+
+✻ Cooked for 3s · done 2:32 PM
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  ⏸ manual mode on

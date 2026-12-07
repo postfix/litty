@@ -1,0 +1,12 @@
+{
+ "command": "p_modes",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 2,
+ "paused": true,
+ "expect": {
+  "rule": "modes",
+  "action": "answer",
+  "result": "refused:paused"
+ }
+}

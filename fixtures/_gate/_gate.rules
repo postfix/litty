@@ -1,0 +1,23 @@
+# Rules of the gate fixtures. Each rule except git-status has its own program
+# name, so a fixture meets exactly one rule.
+rule "git-status" [priority: 10, program: claude, footer_rows: 2, prompt_rows: 10] {
+  has_keyword(["Do you want to proceed?"])
+  && extract("(?s)Bash command[\\s│]*\\n[\\s│]*(.*?)[\\s│]*\\n[\\s│]*\\n").trim() == "git status"
+} -> answer(label="Yes")
+
+rule "uniq" [program: p_uniq, prompt_rows: 1, footer_rows: 4] { has_keyword(["UNIQ?"]) } -> answer(label="Yes")
+rule "first" [program: p_first, prompt_rows: 3] { has_keyword(["FIRST?"]) } -> answer(label="Yes")
+rule "noanchor" [program: p_noanchor] { !has_keyword(["zzz"]) } -> answer(label="Yes")
+rule "yes-exact" [program: p_yes] { has_keyword(["PICK?"]) } -> answer(label="Yes")
+rule "dontask" [program: p_dontask] { has_keyword(["DONT?"]) } -> answer(label="Yes, and don't ask again")
+rule "noprompt" [program: p_noprompt] { has_keyword(["NOPROMPT?"]) } -> answer(label="Yes")
+rule "nolabel" [program: p_nolabel] { has_keyword(["NOLABEL?"]) } -> answer(label="Maybe")
+rule "amb" [program: p_amb] { has_keyword(["AMBIG?"]) } -> answer(label="Yes")
+rule "modes" [program: p_modes] { has_keyword(["MODES?"]) } -> answer(label="Yes")
+rule "typer" [program: p_type, cursor_line: "^\\$ $"] { has_keyword(["TYPE!"]) } -> type(text="continue please")
+rule "ctrl" [program: p_ctrl, cursor_line: "^\\$ $"] { has_keyword(["TYPE!"]) } -> type(text="line one\nline two")
+rule "esc" [program: p_esc, cursor_line: "^\\$ $"] { has_keyword(["TYPE!"]) } -> type(text="a\u001bb")
+rule "short" [program: p_short, cursor_line: "^\\$ $"] { has_keyword(["TYPE!"]) } -> type(text="y")
+rule "empty" [program: p_empty, cursor_line: "^\\$ $"] { has_keyword(["TYPE!"]) } -> type(text="")
+rule "llmq" [program: p_llm, model: "fixture"] { has_keyword(["LLM?"]) && llm("is it safe?") } -> answer(label="Yes")
+rule "apt" [program: p_apt, prompt_rows: 1, option_line: "(?P<key>[Yn])[/\\]]"] { has_keyword(["Do you want to continue?"]) } -> answer(label="Y")

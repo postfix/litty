@@ -1,0 +1,11 @@
+{
+ "command": "p_empty",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 1,
+ "expect": {
+  "rule": "empty",
+  "action": "type",
+  "result": "refused:empty_text"
+ }
+}

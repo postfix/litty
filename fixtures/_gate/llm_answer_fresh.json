@@ -1,0 +1,14 @@
+{
+ "command": "p_llm",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 3,
+ "llm": {
+  "is it safe?": true
+ },
+ "expect": {
+  "rule": "llmq",
+  "action": "answer",
+  "result": "sent"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "command": "p_noprompt",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 1,
+ "expect": {
+  "rule": "noprompt",
+  "action": "answer",
+  "result": "refused:no_prompt"
+ }
+}

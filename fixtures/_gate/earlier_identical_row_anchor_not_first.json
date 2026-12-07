@@ -1,0 +1,11 @@
+{
+ "command": "p_first",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 7,
+ "expect": {
+  "rule": "first",
+  "action": "answer",
+  "result": "refused:anchor_not_first"
+ }
+}

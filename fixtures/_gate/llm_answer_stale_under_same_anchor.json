@@ -1,0 +1,18 @@
+{
+ "command": "p_llm",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 3,
+ "llm": {
+  "is it safe?": true
+ },
+ "capture": {
+  "cursor_row": 3,
+  "screen_file": "llm_answer_stale_under_same_anchor.capture.txt"
+ },
+ "expect": {
+  "rule": "llmq",
+  "action": "answer",
+  "result": "refused:llm_stale"
+ }
+}

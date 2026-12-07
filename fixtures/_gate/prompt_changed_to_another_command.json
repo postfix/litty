@@ -1,0 +1,15 @@
+{
+ "command": "claude",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 7,
+ "capture": {
+  "cursor_row": 7,
+  "screen_file": "prompt_changed_to_another_command.capture.txt"
+ },
+ "expect": {
+  "rule": "git-status",
+  "action": "answer",
+  "result": "refused:condition_changed"
+ }
+}

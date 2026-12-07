@@ -1,0 +1,40 @@
+john@localhost:~/WorkSpace/.litty-agents-scratch/repo$ agy
+
+      ▄▀▀▄        Antigravity CLI 1.5.25
+     ▀▀▀▀▀▀       user@example.test0 (Google AI Ultra)
+    ▀▀▀▀▀▀▀▀      Gemini 4 Neon (High)
+   ▄▀▀    ▀▀▄     ~/WorkSpace/.litty-agents-scratch/repo
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────
+> Explain in about 60 lines how tmux control mode works. Do not run any commands or edit files.
+
+▸ Thought for 41s
+
+  tmux control mode (tmux -C or tmux -CC) replaces tmux's full-screen ANSI
+  UI with a line-oriented text protocol over stdin/stdout. It lets an external
+  host—such as a terminal emulator (iTerm2, WezTerm), IDE, or script—render
+  windows and panes natively while tmux continues managing PTYs and sessions.
+
+  1. Startup and Framing
+
+  • tmux -C attaches in raw control mode, reading commands on stdin and writing
+  protocol lines to stdout.
+  • tmux -CC disables local terminal echo and wraps the stream in a DCS sequence
+  (ESC P 1000 p on start, ESC \ on exit), letting a local GUI terminal detect
+  control mode automatically—even across an ssh connection.
+
+  2. Synchronous Commands and Responses
+
+  The client writes ordinary tmux commands to stdin, one per line (e.g.,
+  new-window, split-window, send-keys -t %0 -H 6c 73 0d). tmux executes them
+  i
+⣯  Working...
+└ Tip: Press esc to interrupt generation.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+esc to cancel                                                                                       Gemini 4 Neon · high
+
+
+

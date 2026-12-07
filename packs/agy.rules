@@ -1,0 +1,27 @@
+# Antigravity CLI (program "agy"). Recorded against 1.5.25, 120x40.
+#
+# The live rule only raises a popup; nothing here approves by default.
+# Numbered options: a digit key alone commits the choice (checked on a
+# private tmux server, answering No), so no `confirm`. The cursor sits on the
+# hint row under the menu. Empty input row: ">". Use the mode that asks
+# (shift+tab until the mode label is gone); auto mode asks nothing.
+
+rule "agy-approval-waiting" [program: agy] {
+  has_keyword(["Run this command?"])
+} -> popup(text="agy is waiting for an approval", target="source")
+
+# Examples. Each line that starts with "#| " is a rule: remove the "#| " to
+# use it. Keep dry_run: true until the audit log (`would_answer`) shows the
+# rule picks what you mean; narrow the condition first, for example with
+# pane.project == "/path/to/project", or by the command text it shows.
+#
+#| rule "agy-approve" [program: agy, prompt_rows: 13, footer_rows: 2, dry_run: true] {
+#|   has_keyword(["Run this command?"])
+#| } -> answer(label="Yes, run command")
+#
+#| rule "agy-decline" [program: agy, prompt_rows: 13, footer_rows: 2, dry_run: true] {
+#|   has_keyword(["Run this command?"])
+#| } -> answer(label="No, cancel")
+#
+# Typing into the prompt (needs cursor_line; type() refuses an open menu):
+#   rule "agy-continue" [program: agy, cursor_line: "^>$", dry_run: true] { ... } -> type(text="continue")

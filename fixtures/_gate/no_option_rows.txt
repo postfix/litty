@@ -1,0 +1,3 @@
+NOPROMPT?
+just text
+

@@ -1,0 +1,11 @@
+{
+ "command": "p_type",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 1,
+ "expect": {
+  "rule": "typer",
+  "action": "type",
+  "result": "sent"
+ }
+}

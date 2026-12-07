@@ -1,0 +1,11 @@
+{
+ "command": "p_ctrl",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 1,
+ "expect": {
+  "rule": "ctrl",
+  "action": "type",
+  "result": "refused:control_chars"
+ }
+}

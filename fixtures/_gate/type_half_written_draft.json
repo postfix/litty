@@ -1,0 +1,15 @@
+{
+ "command": "p_type",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 1,
+ "capture": {
+  "cursor_row": 1,
+  "screen_file": "type_half_written_draft.capture.txt"
+ },
+ "expect": {
+  "rule": "typer",
+  "action": "type",
+  "result": "refused:input_not_empty"
+ }
+}

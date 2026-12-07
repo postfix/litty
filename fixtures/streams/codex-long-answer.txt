@@ -1,0 +1,40 @@
+› Explain in about 60 lines how tmux control mode works. Do not run any commands or edit files.
+  ## Pane I/O and state changes
+
+  • send-keys -t %3 directs keystrokes to the program running in pane %3.
+
+  • The reply reports whether tmux accepted the send-keys command. Any resulting program output arrives separately.
+
+  • %output records carry chunks of terminal bytes. A single line of program output can span several records.
+
+  • Decode octal escapes into bytes first. The result may contain terminal escape sequences or bytes that are invalid
+    UTF-8.
+
+  • capture-pane -p -t %3 returns a snapshot of the pane’s current visible text.
+
+  • An application can query sessions, windows, and panes for initial state, then track events such as %window-add,
+    %layout-change, and %session-changed. tmux manual (https://man.openbsd.org/tmux#CONTROL_MODE), Pane output
+    (https://github.com/tmux/tmux/wiki/Control-Mode#pane-output)
+
+  ## Sizing, flow control, and subscriptions
+
+  • refresh-client -C 100x30 sets the control client’s size in columns and rows. The server’s sizing policy determines
+    how it affects windows.
+
+  • refresh-client -f pause-after=5 asks tmux to pause a pane’s output to this client when it falls five seconds behind.
+
+  • With pause-after enabled, %extended-output carries a buffered age in milliseconds alongside the pane output.
+
+  • After %pause, the client can resume with refresh-client -A '%3:continue' and use capture-pane to recover the current
+    display.
+
+  • refresh-client -B subscribes to a tmux format value, such as a pane title. Changes arrive as %subscription-changed
+    events. Flow control and subscriptions (https://github.com/tmux/tmux/wiki/Control-Mode#flow-control)
+
+  The transcript is illustrative. No shell commands were run and no files were edited.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · ~/WorkSpace/.litty-agents-scratch/repo · Explain tmux control mode
+  ← for agents · ? for shortcuts                                                               ⚠ 1 warning · f2 to view

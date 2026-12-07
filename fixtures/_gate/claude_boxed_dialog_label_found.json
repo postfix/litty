@@ -1,0 +1,11 @@
+{
+ "command": "claude",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 7,
+ "expect": {
+  "rule": "git-status",
+  "action": "answer",
+  "result": "sent"
+ }
+}

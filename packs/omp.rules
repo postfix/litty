@@ -1,0 +1,35 @@
+# omp (program "omp"). Recorded against 19.4.8 and 19.4.3, 120x40.
+#
+# The live rule only raises a popup; nothing here approves by default.
+# The approval box has no option keys, and typing any key denies the call and
+# steers the agent. So answer() works here by moving the selection: the
+# option_line has a (?P<sel>❯) group instead of a key group, and the gate
+# sends Down or Up as often as needed, then Enter, in one atomic command
+# that first checks the box and the selected row. Enter is always sent, so
+# there is no `confirm`. Start omp with --approval-mode=always-ask.
+# "Approve bash for this session" matches the don't-ask guard: choosing it
+# needs allow_dont_ask: true.
+# The cursor row is the bottom border of the input box and moves with the
+# box, so footer_rows counts the box and the status rows under the menu.
+
+rule "omp-approval-waiting" [program: omp] {
+  has_keyword(["Allow tool"])
+} -> popup(text="omp is waiting for an approval", target="source")
+
+# Examples. Each line that starts with "#| " is a rule: remove the "#| " to
+# use it. Keep dry_run: true until the audit log (`would_answer`) shows the
+# rule picks what you mean; narrow the condition first, for example with
+# pane.project == "/path/to/project", or by the command text it shows.
+#
+#| rule "omp-approve" [program: omp, prompt_rows: 6, footer_rows: 6, dry_run: true,
+#|     option_line: "^│ (?:(?P<sel>❯)|\\s) (?P<label>Approve(?: \\w+ for this session)?|Deny)\\s*│\\s*$"] {
+#|   has_keyword(["Allow tool"])
+#| } -> answer(label="Approve")
+#
+#| rule "omp-decline" [program: omp, prompt_rows: 6, footer_rows: 6, dry_run: true,
+#|     option_line: "^│ (?:(?P<sel>❯)|\\s) (?P<label>Approve(?: \\w+ for this session)?|Deny)\\s*│\\s*$"] {
+#|   has_keyword(["Allow tool"])
+#| } -> answer(label="Deny")
+#
+# Typing into the prompt (needs cursor_line; type() refuses an open menu).
+# The input box is not recorded with a stable cursor row, so no example.

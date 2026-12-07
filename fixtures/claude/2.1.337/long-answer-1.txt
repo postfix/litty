@@ -1,0 +1,40 @@
+ ▐▛███▛█   Claude Code v2.1.337
+▝▜██████▀  Opus 5.5 with high effort · CVP: Defense Access · Claude Ultra
+ ▝▝   ▝▝   ~/WorkSpace/.litty-agents-scratch/repo
+
+
+❯ Explain in about 60 lines how tmux control mode works. Do not run any commands or edit files.
+
+● tmux control mode
+
+  What it is
+
+  Control mode is a text protocol that lets another program act as a tmux client. A normal client draws panes onto a
+  terminal. A control-mode client receives pane output and state changes as structured lines, and the program decides
+  how to show them. iTerm2's tmux integration is built on it: tmux windows become native tabs and splits. Automation
+  tools use it too.
+
+  Starting it
+
+  - tmux -C attach (or tmux -C new): control mode with echo, convenient for typing commands by hand.
+  - tmux -CC attach: turns echo off and wraps the session in a DCS sequence (ESC P1000p … ESC \). That lets a terminal
+    emulator spot the switch into control mode in its byte stream. This is the form programs use.
+
+  The client has no real terminal, so tmux doesn't know its size. The client sets one with refresh-client -C 200x50.
+
+  Input: plain tmux commands
+
+  The client writes normal tmux commands to stdin, one per line, for example new-window, split-window -h, send-keys -t
+  %3 ls Enter or list-windows -F '#{window_id} #{window_name}'. An empty line detaches the client.
+
+  Output, part 1: command replies
+
+  Each command's output is wrapped in guard lines:
+
+  %begin 1733561000 42 1
+                  tmux focus-events off · add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tracking
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  ⏸ manual mode on · esc to interrupt

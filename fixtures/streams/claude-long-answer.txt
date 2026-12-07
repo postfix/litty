@@ -1,0 +1,40 @@
+
+  IDs carry a sigil: $ for sessions, @ for windows and % for panes. The IDs stay the same when things are renamed or
+  reordered, so clients track objects by ID, not by name or index.
+
+  Flow control
+
+  A pane that floods output (for example cat bigfile) can outrun a slow client. With refresh-client -f pause-after=N,
+  tmux pauses a pane whose output is more than N seconds behind and sends %pause %5. Its output then arrives as
+  %extended-output %5 <age> : data. The client resumes the pane with refresh-client -A '%5:continue', and tmux sends
+  %continue %5. The no-output flag turns off %output completely, for clients that only want state.
+
+  Subscriptions
+
+  refresh-client -B name:target:format subscribes to a format string, for example a pane's current path. Whenever the
+  value changes, tmux sends %subscription-changed name .... This replaces polling with display -p.
+
+  A typical client lifecycle
+
+  1. Spawn tmux -CC attach and wait for the DCS opener.
+  2. Send refresh-client -C WxH.
+  3. Query the current state with list-windows/list-panes -F ..., and fill each pane's screen with capture-pane -p -e -J
+     -t %N.
+  4. Loop: read lines, route %begin blocks to the waiting command callbacks, apply notifications to the local model, and
+     feed %output bytes into each pane's emulator.
+  5. Turn user keystrokes into send-keys -t %N ... and resizes into refresh-client -C.
+  6. On %exit or an empty-line detach, tear down. The session keeps running on the tmux server.
+
+  Why it's useful
+
+  Applications get a reliable, line-based interface to tmux. They don't have to scrape a screen or run many separate
+  tmux commands (each a new process). The tmux server still owns sessions and their persistence, and the client only
+  presents them.
+
+✻ Worked for 24s · done 2:36 PM
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+  ⏸ manual mode on

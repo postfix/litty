@@ -1,0 +1,11 @@
+{
+ "command": "p_esc",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 1,
+ "expect": {
+  "rule": "esc",
+  "action": "type",
+  "result": "refused:control_chars"
+ }
+}

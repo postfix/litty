@@ -1,0 +1,27 @@
+# Claude Code (program "claude"). Recorded against 2.1.337, 120x40.
+#
+# The live rule only raises a popup; nothing here approves by default.
+# Numbered options: a digit key alone commits the choice, so no `confirm`.
+# Claude parks the cursor on the selected option; the gate reads the menu
+# from there downwards. Empty input row: "❯" + NO-BREAK SPACE (U+00A0), which
+# RE2's \s does not match, hence the explicit class in cursor_line.
+
+rule "claude-approval-waiting" [program: claude] {
+  has_keyword(["Do you want to proceed?"])
+} -> popup(text="Claude Code is waiting for an approval", target="source")
+
+# Examples. Each line that starts with "#| " is a rule: remove the "#| " to
+# use it. Keep dry_run: true until the audit log (`would_answer`) shows the
+# rule picks what you mean; narrow the condition first, for example with
+# pane.project == "/path/to/project", or by the command text it shows.
+#
+#| rule "claude-approve" [program: claude, prompt_rows: 9, footer_rows: 2, dry_run: true] {
+#|   has_keyword(["Do you want to proceed?"])
+#| } -> answer(label="Yes")
+#
+#| rule "claude-decline" [program: claude, prompt_rows: 9, footer_rows: 2, dry_run: true] {
+#|   has_keyword(["Do you want to proceed?"])
+#| } -> answer(label="No")
+#
+# Typing into the prompt (needs cursor_line; type() refuses an open menu):
+#   rule "claude-continue" [program: claude, cursor_line: "^❯[ \\x{00A0}]*$", dry_run: true] { ... } -> type(text="continue")

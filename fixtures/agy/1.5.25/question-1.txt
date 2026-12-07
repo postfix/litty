@@ -1,0 +1,40 @@
+john@localhost:~/WorkSpace/.litty-agents-scratch/repo$ agy
+
+      ▄▀▀▄        Antigravity CLI 1.5.25
+     ▀▀▀▀▀▀       user@example.test0 (Google AI Ultra)
+    ▀▀▀▀▀▀▀▀      Gemini 4 Neon (High)
+   ▄▀▀    ▀▀▄     ~/WorkSpace/.litty-agents-scratch/repo
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────
+> Before doing anything, ask me one multiple-choice question with numbered options about which file to edit (README.md
+  or notes.txt). Do not edit anything.
+
+▸ Thought for 8s, 601 tokens
+  Targeting the file selection query implies utilizing the designated question utility. Reviewing option formatting...
+
+? Which file would you like to edit?
+
+Question
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+Question 1/1: Which file would you like to edit?
+
+> 1. README.md
+  2. notes.txt
+  3. Write-in...
+
+  ↑/↓ Navigate · enter Select · esc Skip
+esc to cancel                                                                                       Gemini 4 Neon · high
+
+
+
+
+
+
+
+
+
+
+
+

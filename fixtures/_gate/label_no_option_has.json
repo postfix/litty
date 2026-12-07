@@ -1,0 +1,11 @@
+{
+ "command": "p_nolabel",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 2,
+ "expect": {
+  "rule": "nolabel",
+  "action": "answer",
+  "result": "refused:label_not_found"
+ }
+}

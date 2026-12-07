@@ -1,0 +1,119 @@
+--- a/scripts/helpers.sh
++++ b/scripts/helpers.sh
+@@ -157,3 +157,11 @@
+ 		eval "$hook $args"
+ 	fi
+ }
++
++# Name of the most recently active non-control client, or nothing. Commands
++# that name no client can resolve to a litty control client; callers pass
++# ${rc:+-c "$rc"} so they act on the real client (or on the default if none).
++real_client() {
++	tmux list-clients -f '#{?client_control_mode,0,1}' -F '#{client_activity} #{client_name}' |
++		sort -rn | head -1 | cut -d' ' -f2-
++}
+--- a/scripts/process_restore_helpers.sh
++++ b/scripts/process_restore_helpers.sh
+@@ -14,9 +14,10 @@
+ 	local pane_index="$4"
+ 	local dir="$5"
+ 	local command
++	local rc="$(real_client)"
+ 	if _process_should_be_restored "$pane_full_command" "$session_name" "$window_number" "$pane_index"; then
+-		tmux switch-client -t "${session_name}:${window_number}"
+-		tmux select-pane -t "$pane_index"
++		tmux switch-client ${rc:+-c "$rc"} -t "${session_name}:${window_number}"
++		tmux select-pane -t "${session_name}:${window_number}.${pane_index}"
+ 
+ 		local inline_strategy="$(_get_inline_strategy "$pane_full_command")" # might not be defined
+ 		if [ -n "$inline_strategy" ]; then
+--- a/scripts/restore.sh
++++ b/scripts/restore.sh
+@@ -206,11 +206,12 @@
+ }
+ 
+ restore_state() {
++	local rc="$(real_client)"
+ 	local state="$1"
+ 	echo "$state" |
+ 	while IFS=$d read line_type client_session client_last_session; do
+-		tmux switch-client -t "$client_last_session"
+-		tmux switch-client -t "$client_session"
++		tmux switch-client ${rc:+-c "$rc"} -t "$client_last_session"
++		tmux switch-client ${rc:+-c "$rc"} -t "$client_session"
+ 	done
+ }
+ 
+@@ -223,16 +224,17 @@
+ }
+ 
+ restore_active_and_alternate_windows_for_grouped_sessions() {
++	local rc="$(real_client)"
+ 	local grouped_session="$1"
+ 	echo "$grouped_session" |
+ 	while IFS=$d read line_type grouped_session original_session alternate_window_index active_window_index; do
+ 		alternate_window_index="$(remove_first_char "$alternate_window_index")"
+ 		active_window_index="$(remove_first_char "$active_window_index")"
+ 		if [ -n "$alternate_window_index" ]; then
+-			tmux switch-client -t "${grouped_session}:${alternate_window_index}"
++			tmux switch-client ${rc:+-c "$rc"} -t "${grouped_session}:${alternate_window_index}"
+ 		fi
+ 		if [ -n "$active_window_index" ]; then
+-			tmux switch-client -t "${grouped_session}:${active_window_index}"
++			tmux switch-client ${rc:+-c "$rc"} -t "${grouped_session}:${active_window_index}"
+ 		fi
+ 	done
+ }
+@@ -275,10 +277,11 @@
+ }
+ 
+ handle_session_0() {
++	local rc="$(real_client)"
+ 	if is_restoring_from_scratch && ! has_restored_session_0; then
+-		local current_session="$(tmux display -p "#{client_session}")"
++		local current_session="$(tmux display ${rc:+-c "$rc"} -p "#{client_session}")"
+ 		if [ "$current_session" == "0" ]; then
+-			tmux switch-client -n
++			tmux switch-client ${rc:+-c "$rc"} -n
+ 		fi
+ 		tmux kill-session -t "0"
+ 	fi
+@@ -316,10 +319,11 @@
+ }
+ 
+ restore_active_pane_for_each_window() {
++	local rc="$(real_client)"
+ 	awk 'BEGIN { FS="\t"; OFS="\t" } /^pane/ && $9 == 1 { print $2, $3, $6; }' $(last_resurrect_file) |
+ 		while IFS=$d read session_name window_number active_pane; do
+-			tmux switch-client -t "${session_name}:${window_number}"
+-			tmux select-pane -t "$active_pane"
++			tmux switch-client ${rc:+-c "$rc"} -t "${session_name}:${window_number}"
++			tmux select-pane -t "${session_name}:${window_number}.${active_pane}"
+ 		done
+ }
+ 
+@@ -340,10 +344,11 @@
+ }
+ 
+ restore_active_and_alternate_windows() {
++	local rc="$(real_client)"
+ 	awk 'BEGIN { FS="\t"; OFS="\t" } /^window/ && $6 ~ /[*-]/ { print $2, $5, $3; }' $(last_resurrect_file) |
+ 		sort -u |
+ 		while IFS=$d read session_name active_window window_number; do
+-			tmux switch-client -t "${session_name}:${window_number}"
++			tmux switch-client ${rc:+-c "$rc"} -t "${session_name}:${window_number}"
+ 		done
+ }
+ 
+--- a/scripts/save.sh
++++ b/scripts/save.sh
+@@ -215,7 +215,8 @@
+ }
+ 
+ dump_state() {
+-	tmux display-message -p "$(state_format)"
++	local rc="$(real_client)"
++	tmux display-message ${rc:+-c "$rc"} -p "$(state_format)"
+ }
+ 
+ dump_pane_contents() {

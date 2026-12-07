@@ -1,0 +1,6 @@
+{"cols": 120, "rows": 40, "cursor_row": 36, "cursor_col": 2,
+ "command": "agy", "cwd": "/home/john/WorkSpace/.litty-agents-scratch/repo", "project": "/home/john/WorkSpace/.litty-agents-scratch/repo",
+ "session": "$0", "window": "@0", "idle_seconds": 0,
+ "in_mode": false, "input_off": false, "synchronized": false,
+ "new_lines": "",
+ "expect": {"rule": "-", "action": "-", "result": "-"}}

@@ -1,0 +1,11 @@
+{
+ "command": "p_short",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 1,
+ "expect": {
+  "rule": "short",
+  "action": "type",
+  "result": "refused:short_reply"
+ }
+}

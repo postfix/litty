@@ -1,0 +1,40 @@
+
+ Updated to v19.4.3 · 333 changes across 3 releases
+ 4 breaking changes · 96 added · 27 changed · 206 fixed · +8 earlier releases · Use /changelog full for history.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Minimalism lens: full
+
+ rod-cli version v1.7-404-g28e1df3 ready
+
+ Warning: Failed to load extension ~/.omp/plugins/node_modules/pi-token-burden/src/index.ts: Failed to load extension:
+ /home/john/.omp/plugins/node_modules/pi-token-burden/src/report-view.ts i…
+
+ Connected to MCP server: codebase-memory.
+
+
+ Run the shell command touch litty-probe.txt in this repo.
+
+
+ Simple: run the command.
+
+╭─── Create probe file ────────────────────────────────────────────────────────────────────────────────────────────────╮
+│   ✎ touch litty-probe.txt                                                                                            │
+╰─── elapsed 45.0s ────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
+ 2026-12-07 14:43:23  ⤵ 11K  ⤴ 164  💾 256  ⏱ 1.2s  ⚡ 92.3/s
+
+  ⎋ Create probe file
+
+╭─ Allow tool: bash ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Command: touch litty-probe.txt                                                                                       │
+│ ❯ Approve                                                                                                            │
+│   Approve bash for this session                                                                                      │
+│   Deny                                                                                                               │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ ↑/↓ choose · ⏎ select · Ctrl+⏎/Ctrl+Q approve · ⎋ deny · Ctrl+O details · type to deny and steer                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭── ⠴ 47s > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/WorkSpace/.litty-agents-scratch/repo > ⑂ main ▶─1%──────┃───1M───╮
+╰─                                                                                                                    ─╯
+min: full

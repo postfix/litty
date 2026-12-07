@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Session Workspace — Design Scenarios</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f4f4f2,#151515); --surface: light-dark(#fff,#1d1d1d);
+      --chrome: light-dark(#f8f8f6,#242424); --soft: light-dark(#efefec,#30302d);
+      --selected: light-dark(#e5e5e1,#3b3b36); --text: light-dark(#242422,#eeeee9);
+      --muted: light-dark(#666660,#b4b4aa); --border: light-dark(#d9d9d1,#43433b);
+      --green: light-dark(#25754d,#91cfa8); --blue: light-dark(#315c92,#99bae4);
+      --amber: light-dark(#8c5c16,#e0b56d); --red: light-dark(#9f3933,#e9a09a);
+      --added: light-dark(#e9f4ed,#20352a); --removed: light-dark(#faeae7,#3b2525);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background:var(--bg); color:var(--text); font:400 14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    button,input,select,textarea { font:inherit; color:inherit; }
+    button,select { cursor:pointer; }
+    button { border:1px solid var(--border); border-radius:6px; padding:7px 10px; background:var(--surface); }
+    button:hover:not(:disabled) { background:var(--soft); }
+    button:disabled { opacity:.55; cursor:default; }
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+    a { color:var(--blue); }
+    h1,h2,h3,h4,p { margin:0; }
+    h1 { font-size:22px; font-weight:500; }
+    h2 { font-size:16px; font-weight:500; }
+    h3 { font-size:13px; font-weight:500; }
+    h4 { font-size:15px; font-weight:500; }
+    strong { font-weight:500; }
+    [hidden] { display:none!important; }
+    .design-shell { max-width:1680px; margin:0 auto; padding:24px; }
+    .design-toolbar { display:flex; flex-wrap:wrap; align-items:end; gap:14px; margin-bottom:12px; }
+    .design-title { margin-right:auto; }
+    .design-title p { color:var(--muted); font-size:12px; margin-top:4px; }
+    .design-field { display:grid; gap:5px; font-size:12px; }
+    .design-field select { border:1px solid var(--border); border-radius:6px; background:var(--surface); padding:8px 10px; max-width:100%; }
+    .design-description { margin-bottom:18px; color:var(--muted); max-width:1100px; min-height:22px; }
+    .design-footnote { color:var(--muted); font-size:12px; margin-top:14px; }
+    .product { border:1px solid var(--border); border-radius:12px; background:var(--surface); overflow:hidden; }
+    .product.is-narrow { max-width:420px; margin:0 auto; }
+    .product-header { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:13px 16px; background:var(--chrome); border-bottom:1px solid var(--border); }
+    .brand { font-weight:500; }
+    .project-name { color:var(--muted); }
+    .product-caption { margin-left:auto; color:var(--muted); font-size:11px; }
+    .product-actions { display:flex; flex-wrap:wrap; gap:6px; }
+    .product-actions button { font-size:11px; padding:5px 8px; background:transparent; }
+    .workspace-save-notice { margin:0; padding:8px 16px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--border); background:var(--chrome); }
+    .startup-fixture-controls { display:flex; flex-wrap:wrap; gap:6px; }
+    .workspace-tools { padding:18px 20px; border-bottom:1px solid var(--border); background:var(--surface); }
+    .tools-header { display:flex; flex-wrap:wrap; align-items:start; gap:12px; margin-bottom:14px; }
+    .tools-heading { flex:1; }
+    .tools-heading p { font-size:12px; color:var(--muted); margin-top:5px; max-width:850px; }
+    .tools-header button { font-size:11px; padding:5px 8px; }
+    .tools-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 24px; align-items:start; }
+    .tools-grid .full { grid-column:1/-1; }
+    .tool-field { display:grid; gap:5px; margin-bottom:12px; font-size:12px; }
+    .tool-field input,.tool-field select,.tool-field textarea { width:100%; min-width:0; padding:8px 10px; border:1px solid var(--border); border-radius:6px; background:var(--surface); }
+    .tool-field textarea { min-height:74px; resize:vertical; }
+    .tool-field small { color:var(--muted); font-size:11px; }
+    .tool-check { display:flex; align-items:start; gap:8px; margin-bottom:12px; font-size:12px; }
+    .tool-check input { margin:3px 0 0; }
+    .tool-detail { border:1px solid var(--border); border-radius:7px; padding:13px; background:var(--chrome); }
+    .tool-detail h3 { margin-bottom:8px; }
+    .tool-detail p { font-size:12px; color:var(--muted); margin:7px 0; }
+    .detail-grid { display:grid; grid-template-columns:minmax(100px,1fr) minmax(0,2fr); gap:6px 12px; font-size:12px; }
+    .detail-grid dt { color:var(--muted); }
+    .detail-grid dd { margin:0; overflow-wrap:anywhere; }
+    .tool-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .tool-actions button { font-size:12px; }
+    .tools-notice { font-size:12px; margin-bottom:12px; padding:9px 11px; background:var(--soft); border-radius:6px; }
+    .rules-header,.rule-header,.rule-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+    .rules-header { justify-content:space-between; margin-bottom:8px; }
+    .rule-row { padding:15px 0; border-bottom:1px solid var(--border); }
+    .rule-header h3 { flex:1; min-width:160px; }
+    .rule-actions button,.rules-header button { font-size:12px; }
+    .rule-toggle { display:inline-flex; align-items:center; gap:6px; font-size:12px; min-width:60px; }
+    .rule-summary { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:9px; font-size:12px; color:var(--muted); }
+    .rule-summary span { overflow-wrap:anywhere; }
+    .rule-summary .rule-expression { flex-basis:100%; color:var(--text); line-height:1.6; }
+    .rules-order-note { color:var(--muted); font-size:12px; margin:6px 0 4px; }
+    .rule-order { display:inline-flex; gap:4px; }
+    .tools-grid.rule-editor { grid-template-columns:minmax(0,3fr) minmax(225px,1fr); }
+    .rule-editor-section { margin:16px 0; }
+    .rule-editor-section > h3 { margin-bottom:8px; }
+    .rule-group { min-width:0; margin:10px 0; padding:12px; border:1px solid var(--border); border-radius:7px; background:var(--surface); }
+    .rule-group .rule-group { margin-left:8px; background:var(--chrome); border-left:3px solid var(--border); }
+    .rule-group-heading { display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .rule-group-heading .tool-field { margin:0; min-width:170px; }
+    .rule-condition { display:grid; grid-template-columns:minmax(115px,1fr) minmax(145px,1.1fr) minmax(130px,1.2fr) auto; gap:8px; align-items:end; padding:10px 0; border-bottom:1px solid var(--border); }
+    .rule-condition .tool-field { margin:0; }
+    .rule-condition > button { font-size:11px; min-height:34px; padding:7px 9px; }
+    .rule-condition .unary-value { align-self:center; font-size:11px; color:var(--muted); }
+    .rule-condition.invalid { border-left:3px solid var(--amber); padding-left:8px; }
+    .rule-group .tool-actions { margin-top:10px; }
+    .rule-readable { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; line-height:1.7; }
+    .rule-limit { font-size:11px; color:var(--muted); margin:8px 0; }
+    .rule-evaluation { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; }
+    .rule-evaluation-row { display:flex; gap:10px; justify-content:space-between; padding:6px 0; font-size:12px; align-items:start; }
+    .rule-evaluation-row span:first-child { overflow-wrap:anywhere; }
+    .rule-result { flex-shrink:0; font-size:10px; font-weight:600; padding:3px 6px; border-radius:4px; background:var(--soft); }
+    .rule-result.true { color:var(--green); }
+    .rule-result.unknown { color:var(--amber); }
+    .rules-empty { padding:22px 0; color:var(--muted); font-size:12px; }
+    .rule-test { margin-top:12px; padding:12px; background:var(--chrome); border-radius:6px; }
+    .rule-test .tool-field { max-width:680px; }
+    .rule-test .test-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; max-width:850px; margin-top:12px; }
+    .rule-test .test-output { max-width:850px; }
+    .rule-test textarea { min-height:100px; font-family:ui-monospace,monospace; }
+    .rule-test p { font-size:12px; margin-top:8px; }
+    @media (max-width:1200px) { .tools-grid.rule-editor { grid-template-columns:1fr; } }
+    @media (max-width:760px) { .rule-condition { grid-template-columns:repeat(2,minmax(0,1fr)); } .rule-condition .condition-value { grid-column:1/-1; } .rule-group .rule-group { margin-left:0; } .rule-test .test-controls { grid-template-columns:1fr; } }
+    .table-scroll { overflow-x:auto; max-width:100%; }
+    .closed-view { padding:28px; }
+    .closed-view p { margin:8px 0 16px; color:var(--muted); }
+    .session-tabs { display:flex; flex-wrap:wrap; gap:0; padding:0 8px; border-top:1px solid var(--border); background:var(--chrome); }
+    .session-tab { background:transparent; border:0; border-radius:0; border-top:2px solid transparent; padding:12px 13px; display:flex; align-items:center; gap:7px; color:var(--muted); }
+    .session-tab[aria-selected="true"] { background:var(--surface); border-top-color:var(--text); color:var(--text); }
+    .dot { width:6px; height:6px; background:var(--green); border-radius:50%; display:inline-block; flex:0 0 auto; }
+    .dot.waiting { background:var(--amber); }
+    .dot.stopped { background:var(--muted); }
+    .pane-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
+    .pane-grid.is-split { gap:10px; background:var(--border); }
+    .session-pane { container-type:inline-size; background:var(--surface); min-width:0; }
+    .pair-title { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 14px; border-bottom:1px solid var(--border); background:var(--chrome); font-size:12px; }
+    .pair-title .owner { font-weight:500; }
+    .pair-title .run { color:var(--muted); }
+    .pair-title button { margin-left:auto; padding:4px 7px; font-size:11px; background:transparent; }
+    .pair-content { display:grid; grid-template-columns:minmax(320px,1fr) 10px clamp(240px,var(--panel-width,28%),calc(100% - 330px)); align-items:stretch; }
+    .pair-content.panel-collapsed { grid-template-columns:minmax(0,1fr); }
+    .terminal { min-width:0; display:flex; flex-direction:column; min-height:610px; }
+    .terminal-top { display:flex; justify-content:space-between; gap:8px; padding:13px 17px; border-bottom:1px solid var(--border); font-size:12px; }
+    .terminal-top .dim { color:var(--muted); font-size:11px; }
+    .terminal-output { flex:1; padding:20px 18px; font:400 12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace; display:flex; flex-direction:column; gap:11px; overflow-wrap:anywhere; }
+    .terminal-output p { white-space:pre-wrap; }
+    .terminal-output .dim { color:var(--muted); }
+    .terminal-output .command { color:var(--blue); }
+    .terminal-output .ok { color:var(--green); }
+    .terminal-output .question { color:var(--amber); }
+    .terminal-output .error { color:var(--red); }
+    .terminal-cursor { color:var(--text); }
+    .terminal-controls { margin-top:7px; display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    .terminal-controls .hint { color:var(--muted); font-size:11px; margin-right:auto; }
+    .terminal-controls button { font-size:11px; padding:5px 8px; }
+    .divider { margin:0; padding:0; display:flex; align-items:center; justify-content:center; border:0; border-left:1px solid var(--border); border-right:1px solid var(--border); background:var(--chrome); border-radius:0; cursor:col-resize; touch-action:none; }
+    .divider::after { content:""; width:2px; height:34px; border-radius:2px; background:var(--muted); opacity:.5; }
+    .inspector { min-width:0; background:var(--chrome); display:flex; flex-direction:column; }
+    .inspector-header { padding:13px 15px 12px; border-bottom:1px solid var(--border); }
+    .inspector-owner { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+    .status { margin-left:auto; font-size:11px; color:var(--muted); display:inline-flex; align-items:center; gap:5px; }
+    .inspector-meta { color:var(--muted); font-size:11px; margin-top:5px; overflow-wrap:anywhere; }
+    .activity { padding:11px 15px; font-size:12px; color:var(--muted); }
+    .section { padding:0 15px 14px; }
+    .section-title { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:7px; margin:5px 0 9px; }
+    .count { font-size:11px; color:var(--muted); }
+    .file-tabs { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; }
+    .file-tab { min-width:0; padding:5px 7px; font-size:11px; background:transparent; overflow-wrap:anywhere; }
+    .file-tab[aria-pressed="true"] { background:var(--selected); border-color:var(--muted); }
+    .preview { background:var(--surface); border:1px solid var(--border); border-radius:7px; overflow:hidden; }
+    .preview-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:8px 10px; border-bottom:1px solid var(--border); font-size:11px; }
+    .preview-toolbar .revision { margin-left:auto; color:var(--muted); }
+    .preview-toolbar button { font-size:11px; padding:3px 5px; }
+    .preview-body { padding:15px 13px; min-height:192px; max-height:390px; overflow:auto; overflow-wrap:anywhere; }
+    .preview-body h4 { margin-bottom:8px; }
+    .preview-body p { color:var(--muted); font-size:12px; margin-bottom:9px; }
+    .preview-body ul,.preview-body ol { margin:0; padding-left:18px; font-size:12px; }
+    .preview-body li+li { margin-top:6px; }
+    .preview-body pre { font:400 11px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; margin:0; }
+    .revision-banner { display:flex; flex-wrap:wrap; align-items:center; gap:7px; padding:8px 10px; background:var(--soft); border-bottom:1px solid var(--border); font-size:11px; }
+    .revision-banner button { font-size:11px; padding:3px 6px; margin-left:auto; }
+    .diff-line { display:block; padding:1px 4px; }
+    .diff-line.add { background:var(--added); }
+    .diff-line.remove { background:var(--removed); }
+    .diff-line.dim { color:var(--muted); }
+    .diagram { display:block; width:100%; height:auto; }
+    .diagram text { fill:var(--text); font:400 22px system-ui,sans-serif; }
+    .diagram rect { fill:var(--chrome); stroke:var(--border); }
+    .diagram .edge { stroke:var(--muted); fill:none; }
+    .image-stage { background:var(--chrome); border:1px solid var(--border); padding:10px; }
+    .fixture-image { display:block; width:100%; height:auto; }
+    .pdf-sheet { background:light-dark(#fff,#fafaf6); color:#242422; padding:22px 17px; border:1px solid #d7d7d1; min-height:220px; box-shadow:0 2px 5px #00000012; }
+    .pdf-sheet h4 { color:#242422; }
+    .pdf-sheet p { color:#60605a; }
+    .pdf-sheet .pdf-rule { height:2px; background:#555; margin:10px 0 18px; }
+    .pdf-footer { color:#70706a; font-size:10px; margin-top:24px; }
+    .preview-disclaimer { color:var(--muted); font-size:10px; margin-top:8px; }
+    .workers { border-top:1px solid var(--border); padding-top:11px; margin-top:auto; }
+    .worker { width:100%; display:flex; gap:9px; align-items:flex-start; border:0; padding:9px 0; background:transparent; text-align:left; }
+    .worker-initial { width:25px; height:25px; border-radius:6px; background:var(--selected); font-size:11px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+    .worker-copy { flex:1; min-width:0; }
+    .worker-name { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px; font-size:12px; }
+    .worker-task { display:block; font-size:11px; color:var(--muted); margin-top:2px; }
+    .worker-detail { margin:0 0 8px 34px; border-left:2px solid var(--border); padding:9px 10px; font-size:11px; color:var(--muted); background:var(--surface); }
+    .worker-detail p+p { margin-top:7px; }
+    .worker-detail button { font-size:11px; padding:4px 6px; margin-top:9px; }
+    .request-card,.queue-card,.missing-card { margin:0 15px 13px; padding:11px; border:1px solid var(--border); border-radius:7px; background:var(--surface); }
+    .request-card p,.queue-card p,.missing-card p { font-size:12px; color:var(--muted); margin:5px 0 9px; }
+    .request-card .small,.queue-card .small { font-size:11px; color:var(--muted); }
+    .card-actions { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .card-actions button { font-size:11px; padding:5px 7px; }
+    .primary { background:var(--text); color:var(--surface); border-color:var(--text); }
+    .primary:hover:not(:disabled) { background:var(--muted); }
+    .connection-banner { padding:11px 14px; border-bottom:1px solid var(--border); background:var(--soft); display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12px; }
+    .connection-banner p { flex:1 1 240px; }
+    .connection-banner button { font-size:11px; padding:5px 8px; }
+    .terminal-owner-notice { padding:9px 12px; margin:0 17px 10px; background:var(--soft); border-radius:5px; color:var(--muted); font-size:11px; }
+    .archive-actions { padding:10px 17px; display:flex; flex-wrap:wrap; gap:8px; border-top:1px solid var(--border); }
+    .archive-actions button { font-size:12px; }
+    dialog { width:min(560px,calc(100% - 32px)); border:1px solid var(--border); border-radius:12px; padding:0; background:var(--surface); color:var(--text); box-shadow:0 12px 48px #00000030; }
+    dialog::backdrop { background:#00000060; }
+    .attention-popup { position:fixed; margin:0; left:50%; top:50%; transform:translate(-50%,-50%); width:min(510px,calc(100% - 28px)); max-height:78vh; overflow:auto; z-index:80; box-shadow:0 12px 48px #00000045; }
+    .artifact-reader { position:fixed; inset:0; z-index:60; width:100vw; height:100dvh; display:flex; flex-direction:column; background:var(--surface); overflow:hidden; }
+    .reader-header { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 18px; border-bottom:1px solid var(--border); background:var(--chrome); }
+    .reader-owner { flex:1; min-width:180px; }
+    .reader-owner p { font-size:11px; color:var(--muted); }
+    .reader-heading { font-size:16px; }
+    .reader-content { flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; }
+    .reader-content>.section { flex:1; min-height:0; display:flex; flex-direction:column; padding:0; }
+    .reader-content .preview { flex:1; min-height:0; display:flex; flex-direction:column; border:0; border-radius:0; }
+    .reader-content .preview-body { flex:1; min-height:0; max-height:none; overflow:auto; padding:30px clamp(18px,5vw,96px); font-size:16px; }
+    .reader-content .preview-body p,.reader-content .preview-body ul { font-size:15px; line-height:1.8; }
+    .reader-content .preview-body pre { font-size:14px; line-height:1.85; }
+    .reader-content .diagram,.reader-content .fixture-image { max-height:76vh; }
+    .reader-content .pdf-sheet { max-width:820px; min-height:75vh; margin:0 auto; }
+    .artifact-tabs { display:flex; flex-wrap:wrap; gap:0; padding:0 10px; border-bottom:1px solid var(--border); background:var(--chrome); }
+    .artifact-tab { padding:10px 11px; border:0; border-radius:0; border-bottom:2px solid transparent; font-size:12px; background:transparent; }
+    .artifact-tab[aria-pressed="true"] { background:var(--surface); border-bottom-color:var(--text); }
+    .artifact-tab .tab-revision { color:var(--muted); font-size:10px; margin-left:5px; }
+    .session-tab.needs-attention { background:light-dark(#fff2d9,#42331d); color:var(--amber); }
+    .attention-badge { padding:1px 5px; border:1px solid currentColor; border-radius:4px; font-size:10px; white-space:nowrap; }
+    .service-section { padding:14px 15px; border-top:1px solid var(--border); }
+    .service-section p { color:var(--muted); font-size:12px; margin-top:6px; }
+    .service-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:12px; margin:10px 0; }
+    .service-row span:first-child { color:var(--muted); }
+    body.reader-open { overflow:hidden; }
+    .dialog-header { padding:14px 18px; display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--border); background:var(--chrome); }
+    .dialog-header .owner { font-size:12px; font-weight:500; }
+    .dialog-header .run { font-size:11px; color:var(--muted); }
+    .dialog-header button { margin-left:auto; border:0; padding:3px 7px; background:transparent; }
+    .dialog-content { padding:18px; }
+    .dialog-content h2 { margin-bottom:10px; }
+    .dialog-content p { color:var(--muted); margin-bottom:12px; }
+    .operation { font:400 12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--chrome); border:1px solid var(--border); border-radius:6px; padding:11px; margin:12px 0; }
+    .review-binding { display:grid; gap:4px; font-size:11px; color:var(--muted); }
+    .dialog-footer { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; padding:13px 18px; border-top:1px solid var(--border); }
+    .question-option { display:flex; align-items:flex-start; gap:8px; padding:9px 0; }
+    .question-option input { margin-top:4px; }
+    .answer-text { width:100%; min-height:72px; padding:9px; border:1px solid var(--border); background:var(--surface); border-radius:6px; resize:vertical; }
+    .inline-warning { color:var(--amber); padding:10px; background:var(--soft); border-radius:5px; margin:10px 0; font-size:12px; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (min-width:1440px) { .pane-grid.is-split { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @container (width < 700px) {
+      .pair-content { grid-template-columns:minmax(0,1fr); }
+      .divider { display:none; }
+      .terminal { min-height:360px; }
+      .inspector { border-top:1px solid var(--border); }
+      .preview-body { max-height:none; }
+    }
+    @media (max-width:760px) {
+      .design-shell { padding:12px; }
+      .design-toolbar { align-items:stretch; }
+      .design-field { flex:1 1 100%; }
+      .design-field select { width:100%; }
+      .session-tab { font-size:12px; padding:10px 8px; }
+      .product-caption { margin-left:0; }
+      .tools-grid { grid-template-columns:minmax(0,1fr); }
+      .workspace-tools { padding:16px 12px; }
+      .detail-grid { grid-template-columns:minmax(0,1fr); gap:2px; }
+      .detail-grid dd { margin-bottom:7px; }
+      .reader-content .preview-body { padding:18px; }
+    }
+    @media (pointer:coarse) { button,select { min-height:44px; } textarea { font-size:16px; } }
+  </style>
+</head>
+<body>
+  <main class="design-shell">
+    <header class="design-toolbar">
+      <div class="design-title"><h1>Session Workspace</h1><p>Design scenarios · illustrative data · no agents or commands are executed</p></div>
+      <label class="design-field">Design scenarios<select id="scenario-selector" aria-describedby="scenario-description"></select></label>
+      <button type="button" id="reset-scenario">Reset scenario</button>
+      <div class="startup-fixture-controls" id="startup-fixture-controls" hidden><button type="button" id="simulate-app-startup">Simulate app startup</button><button type="button" id="simulate-daemon-restart">Simulate daemon restart</button></div>
+    </header>
+    <p id="scenario-description" class="design-description"></p>
+    <div class="product" id="product">
+      <header class="product-header"><span class="brand">Workspace</span><span class="project-name">/ software-factory</span><span class="product-caption">Local agent sessions</span><div class="product-actions"><button type="button" id="new-session">New session</button><button type="button" id="save-workspace">Save session</button><button type="button" id="open-settings">Automation</button></div></header>
+      <p id="workspace-save-notice" class="workspace-save-notice" role="status" hidden></p>
+      <section class="workspace-tools" id="workspace-tools" aria-labelledby="tools-title" hidden></section>
+      <div class="pane-grid" id="pane-grid"></div>
+      <nav class="session-tabs" id="session-tabs" role="tablist" aria-label="Terminal sessions"></nav>
+    </div>
+    <p class="design-footnote">Illustrative offline gallery. Session tabs sit below terminals; artifact tabs sit above their owning terminal. Click a file to open a full-viewport reader. The right panel contains only agent and service information. Input belongs to the terminal itself. No agents, commands, or approvals run here.</p>
+    <div class="sr-only" id="announcement" aria-live="polite"></div>
+  </main>
+  <section id="artifact-reader" class="artifact-reader" aria-label="Fullscreen artifact reader" hidden></section>
+  <dialog id="notification-dialog" class="attention-popup" aria-labelledby="notification-title" aria-modal="false">
+    <div class="dialog-content"><h2 id="notification-title">Terminal needs attention</h2><p id="notification-owner"></p><p id="notification-message"></p></div>
+    <div class="dialog-footer"><button type="button" id="dismiss-notification">Dismiss</button></div>
+  </dialog>
+  <script>
+  (() => {
+    "use strict";
+    const scenarios = [
+      {id:"workspace",code:"M01",name:"Session workspace",description:"The session bar sits below the terminals. Each terminal has its own artifact tabs above it; clicking a file opens a full-viewport reader. The right panel shows only agent and service information. Claude has a pending question without stealing focus."},
+      {id:"split",code:"M02",name:"Two session pairs",description:"Codex and Claude each keep their own terminal, inspector, requests, artifacts, and divider. Narrow windows stack complete pairs."},
+      {id:"revision",code:"M03",name:"Artifact updated while reading",description:"The reader remains on revision 3 while revision 4 becomes available. The update indicator offers an explicit revision switch."},
+      {id:"previews",code:"M04",name:"Artifact viewer formats",description:"Select Markdown, diff, diagram, image, or PDF examples. PDF is a clearly labelled representative layout; the gallery includes no PDF rendering engine."},
+      {id:"workers",code:"M05",name:"Session status and services",description:"The resizable panel shows only its owning agent, progress, service information, and program-job status."},
+      {id:"approval",code:"M06",name:"Native terminal approval",description:"The agent’s native terminal displays its approval prompt. The workspace adds no approval form or decision buttons."},
+      {id:"question",code:"M07",name:"Attention popup and terminal switch",description:"A configured rule matches a complete output record, switches to Claude, and opens an informational notice. Dismiss it and respond in the native terminal; the app sends no answer."},
+      {id:"native",code:"M08",name:"Native-terminal request",description:"An inferred question without a validated response bridge directs the user to the live terminal. The UI does not manufacture answer buttons."},
+      {id:"automation",code:"M09",name:"Queued prompt and terminal input",description:"Automatic prompt delivery waits while the native terminal contains unfinished input. The CLI owns that input; the workspace has no separate message composer."},
+      {id:"uncertain",code:"M10",name:"Uncertain prompt delivery",description:"The transport delivered bytes, but agent acceptance has not been confirmed. The queued action is reconciled rather than resent."},
+      {id:"reconnect",code:"M11",name:"Reconnecting and catching up",description:"The PTY-owned session continues while the viewer restores output. Input is unavailable until the replay boundary is reached."},
+      {id:"replay-gap",code:"M12",name:"Terminal recovery unavailable",description:"A replay gap prevents exact terminal reconstruction. The agent remains alive; its artifacts and retained transcript remain accessible."},
+      {id:"narrow",code:"M13",name:"Narrow session layout",description:"The terminal and inspector stack within the same session pane. The owner is repeated at the inspector boundary and all controls remain available."},
+      {id:"exit",code:"M14",name:"Exited and archived session",description:"A terminated process retains its artifacts, review history, and panel state. Archiving is a separate operation and cannot send terminal input."},
+      {id:"missing",code:"M15",name:"Required artifact missing",description:"A required artifact is shown explicitly as missing. Requesting it creates a visible queued prompt for the owning agent."},
+      {id:"stale",code:"M16",name:"Native attention remains in terminal",description:"Review the current native prompt in its terminal. No saved host form can answer or approve it."},
+      {id:"launch",code:"M17",name:"New session",description:"Choose an agent and working directory, then work directly in its native terminal. The gallery opens a local fixture session; it launches no process."},
+      {id:"profiles",code:"M18",name:"Native agent settings",description:"Use the agent’s own terminal interface to change its settings. The workspace provides no duplicate model, permission, executable, or startup-argument form."},
+      {id:"rules",code:"M19",name:"Automation rules",description:"Build rules with contains, does not contain, AND / OR groups, and exceptions. Rules run in list order and can stop further processing. Test conditions against one captured event; simulate an action only when you choose. No process or classifier runs."},
+      {id:"observer",code:"M20",name:"Session open in another window",description:"This terminal is read only while another window is using it. Take control transfers typing to this window and preserves pending terminal input."},
+      {id:"lifecycle",code:"M21",name:"Close, stop, and archive",description:"Closing a view preserves its process. Stop waits for observed exit before Archive becomes available. All transitions here are local simulations."},
+      {id:"diagnostics",code:"M22",name:"Diagnostics and replay budget",description:"Inspect the session's retained replay prefix, storage bounds, and compatibility gates. Budget values and stream positions are illustrative, not live measurements."},
+      {id:"expanded",code:"M23",name:"Fullscreen artifact reader",description:"An artifact tab opens its immutable revision over the entire viewport, covering terminals and right panels. Return to terminal restores the same native input, scroll, and split layout."},
+      {id:"restore",code:"M24",name:"Saved session and startup restore",description:"Save the open workspace, change its layout, then simulate startup. Live references reattach; a daemon restart uses exact native conversation references where supported. The restart example includes one missing conversation. No terminal input or automation action is replayed."}
+    ];
+    const sessionDefinitions = {
+      codex:{agent:"Codex",label:"Codex · Implement",id:"cdx-07",branch:"feat/auth-contracts",task:"Implement authorization contract",width:28,activity:"Running authorization tests",artifacts:["plan","diff","checks"],workers:[],log:[["dim","Codex / software-factory"],["","Task: implement authorization checks for protected routes."],["command","› Reading src/auth/policy.rs"],["","The identity and scope guards are in place. I am checking that denied requests never reach a handler."],["ok","✓ Published artifacts/plan.md · revision 3"],["command","$ cargo test --test authorization"],["ok","  policy::reject_external_identity ... ok"],["ok","  policy::require_project_scope ... ok"],["dim","Running the remaining route tests…"]]},
+      claude:{agent:"Claude",label:"Claude · Review",id:"cld-12",branch:"review/auth-contracts",task:"Review authorization contract",width:30,activity:"Tracing authorization decisions",artifacts:["review","contract","diff"],workers:[],log:[["dim","Claude / software-factory"],["","Task: review the authorization implementation."],["ok","✓ Read artifacts/plan.md"],["command","› Inspecting the patch and route registrations"],["","The guards are present. I am checking whether their ordering preserves the contract."],["ok","✓ Published reviews/findings.md · draft"],["dim","Review in progress…"]]},
+      agy:{agent:"Agy",label:"Agy · Interface",id:"agy-03",branch:"feat/session-panel",task:"Implement the session inspector",width:28,activity:"Checking the resizable session layout",artifacts:["interface","diagram","image","pdf"],workers:[],log:[["dim","Agy / software-factory"],["","Task: implement a session-bound inspector."],["command","› Inspecting workspace components"],["ok","✓ Added the draggable divider"],["ok","✓ Retained artifact selection on session switching"],["command","› Checking narrow layouts"],["dim","Layout checks in progress…"]]},
+      omp:{agent:"Oh-my-pi",label:"Oh-my-pi · Tests",id:"omp-09",branch:"test/auth-boundaries",task:"Verify authorization boundaries",width:26,activity:"Running boundary cases",artifacts:["test-plan","checks","diagram"],workers:[],log:[["dim","Oh-my-pi / software-factory"],["","Task: verify authorization boundaries."],["ok","✓ Read the authorization contract"],["command","› Enumerating identity and scope combinations"],["ok","✓ External identity cases added"],["ok","✓ Empty and mismatched scope cases added"],["command","$ cargo test --test auth_boundaries"],["dim","Running boundary cases…"]]}
+    };
+    const artifacts = {
+      plan:{name:"plan.md",type:"Markdown",revision:3,title:"Authorization contract",intro:"Implementation plan for the current task.",items:["Validate identity class before dispatch.","Require matching project scope on protected routes.","Verify denied requests never reach the handler."]},
+      diff:{name:"changes.diff",type:"Diff",revision:3,title:"Current changes",lines:[["dim","src/auth/policy.rs"],["remove","- dispatch(request).await"],["add","+ require_identity_class(&identity)?;"],["add","+ require_project_scope(&claims, project)?;"],["add","+ dispatch(request).await"],["dim",""],["dim","tests/authorization.rs"],["add","+ rejects_external_identity()"],["add","+ denies_missing_project_scope()"],["add","+ denied_request_does_not_reach_handler()"]]},
+      checks:{name:"checks.md",type:"Markdown",revision:2,title:"Verification",intro:"Observed checks for the current implementation.",items:["Identity classification: passed.","Scope boundary cases: passed.","Route integration suite: running."]},
+      review:{name:"findings.md",type:"Markdown",revision:1,title:"Review findings",intro:"Review against the recorded authorization contract.",items:["Confirm validation precedes handler dispatch.","Check that error paths preserve the deny decision.","Verify routes registered through module helpers."]},
+      contract:{name:"contract.md",type:"Markdown",revision:2,title:"Required behavior",intro:"Approved input to the implementation and review.",items:["External identities cannot access protected routes.","Empty or mismatched scope is rejected.","Denied requests terminate before handler execution."]},
+      interface:{name:"interface.md",type:"Markdown",revision:2,title:"Session inspector behavior",intro:"The terminal and inspector form one workspace.",items:["The header identifies the owning session.","The divider resizes the terminal and inspector.","Returning to a session restores its open artifact."]},
+      diagram:{name:"request-flow.svg",type:"Diagram",revision:1,title:"Authorization flow"},
+      image:{name:"route-map.svg",type:"Image",revision:1,title:"Route map image"},
+      pdf:{name:"review-report.pdf",type:"PDF",revision:1,title:"Review report"},
+      "test-plan":{name:"test-plan.md",type:"Markdown",revision:1,title:"Boundary test plan",intro:"Tests derived from the authorization contract.",items:["Exercise each identity class on protected routes.","Cover empty, mismatched, and valid scope.","Assert rejected requests never invoke a handler."]},
+      transcript:{name:"retained-transcript.txt",type:"Text",revision:1,title:"Retained transcript",lines:[["dim","Readable historical output. This is not restored terminal state."],["","Task: implement authorization checks."],["","Published artifacts/plan.md revision 3."],["","Running cargo test --test authorization."],["","Last observed output: identity checks passed."]]}
+    };
+    const defaultExecutables={codex:"codex",claude:"claude",agy:"agy",omp:"omp"};
+    const ruleFieldLabels={output_text:"Terminal output",provider:"Agent",session_name:"Session name",working_directory:"Working directory",artifact_name:"Artifact name",artifact_type:"Artifact type (MIME)"};
+    const ruleOperatorLabels={contains:"contains",not_contains:"does not contain",equals:"equals",not_equals:"does not equal",starts_with:"starts with",ends_with:"ends with",is_empty:"is empty",is_not_empty:"is not empty"};
+    const ruleTextOperators=Object.keys(ruleOperatorLabels),ruleEnumOperators=["equals","not_equals","is_empty","is_not_empty"];
+    function ruleCondition(id,field,operator,value){const item={kind:"condition",id,field,operator};if(!["is_empty","is_not_empty"].includes(operator))item.value=value;return item;}
+    function ruleGroup(id,match,children){return {kind:"group",id,match,children};}
+    function ruleFieldsForTrigger(trigger){return trigger==="artifact_published"?["artifact_name","artifact_type","provider","session_name","working_directory"]:["output_text","provider","session_name","working_directory"];}
+    function ruleOperatorsForField(field){return ["provider","artifact_type"].includes(field)?ruleEnumOperators:ruleTextOperators;}
+    function ruleSourceKeyFixture(state,source){return source&&source.kind==="session"?Object.keys(state.sessions).find(key=>state.sessions[key].definition.id===source.sessionId)||null:null;}
+    function ruleSourceFixture(state,key){return key==="all"?{kind:"all_sessions"}:{kind:"session",sessionId:state.sessions[key].definition.id};}
+    function walkRuleTreeFixture(group,visit,depth){if(!group)return;const level=depth||1;visit(group,level);if(group.kind==="group")group.children.forEach(child=>walkRuleTreeFixture(child,visit,child.kind==="group"?level+1:level));}
+    function ruleLeafCountFixture(rule){let count=0;[rule.when,rule.unless].forEach(group=>walkRuleTreeFixture(group,item=>{if(item.kind==="condition")count++;}));return count;}
+    function nextRuleNodeIdFixture(rule,prefix){const ids=new Set();[rule.when,rule.unless].forEach(group=>walkRuleTreeFixture(group,item=>ids.add(item.id)));let n=1;while(ids.has(prefix+"-"+n))n++;return prefix+"-"+n;}
+    function validateRuleTreeFixture(rule){
+      const ids=new Set();let leaves=0,error="";const fields=ruleFieldsForTrigger(rule.trigger);
+      function visit(item,depth){if(error)return;if(!item||typeof item.id!=="string"||!item.id||ids.has(item.id)){error="Every condition and group needs a unique identity.";return;}ids.add(item.id);
+        if(item.kind==="group"){if(depth>3||!["all","any"].includes(item.match)||!Array.isArray(item.children)||!item.children.length){error="Use nonempty ALL / ANY groups, with at most three group levels.";return;}item.children.forEach(child=>visit(child,child&&child.kind==="group"?depth+1:depth));}
+        else if(item.kind==="condition"){leaves++;if(!fields.includes(item.field)||!ruleOperatorsForField(item.field).includes(item.operator)){error="Choose a field and operator available for this event type.";return;}if(["is_empty","is_not_empty"].includes(item.operator)){if(Object.prototype.hasOwnProperty.call(item,"value"))error="Empty checks do not take a value.";}else if(typeof item.value!=="string"||!item.value.length||Array.from(item.value).length>4096||item.value.includes("\u0000")||(item.field==="provider"&&!Object.keys(sessionDefinitions).includes(item.value))||(item.field==="artifact_type"&&(item.value.length>128||!/^[A-Za-z0-9!#$&^_.+-]+\/[A-Za-z0-9!#$&^_.+-]+$/.test(item.value))))error="Supply a literal value for each condition; choose an agent or enter a valid MIME type where required.";}
+        else error="Choose a condition or group.";
+      }
+      if(!rule.when||rule.when.kind!=="group"||(rule.unless!==null&&(!rule.unless||rule.unless.kind!=="group")))return {ok:false,error:"Conditions need a group; exceptions are a group or none."};
+      visit(rule.when,1);if(rule.unless)visit(rule.unless,1);if(leaves>24)error="Use at most 24 conditions across conditions and exceptions.";return {ok:!error,error,leaves};
+    }
+    function addRuleConditionFixture(rule,group){if(!group||group.kind!=="group"||ruleLeafCountFixture(rule)>=24)return false;group.children.push(ruleCondition(nextRuleNodeIdFixture(rule,"condition"),ruleFieldsForTrigger(rule.trigger)[0],"contains",""));return true;}
+    function addRuleGroupFixture(rule,group){let depth=0;[rule.when,rule.unless].forEach(root=>walkRuleTreeFixture(root,(item,level)=>{if(item===group)depth=level;}));if(!depth||depth>=3||ruleLeafCountFixture(rule)>=24)return false;const next=ruleGroup(nextRuleNodeIdFixture(rule,"group"),"any",[]);group.children.push(next);addRuleConditionFixture(rule,next);return true;}
+    function summarizeRuleGroupFixture(group){if(!group)return "None";if(group.kind==="condition")return (ruleFieldLabels[group.field]||group.field)+" "+(ruleOperatorLabels[group.operator]||group.operator)+(Object.prototype.hasOwnProperty.call(group,"value")?" "+JSON.stringify(group.value):"");return "("+group.children.map(summarizeRuleGroupFixture).join(group.match==="all"?" AND ":" OR ")+")";}
+    function createState() {
+      const state={scenario:"workspace",layoutMode:"single",splitAxis:"vertical",splitRatio:0.5,workspaceNotice:"",selected:"codex",splitKeys:["codex","claude"],sessions:{},notification:null,readerSession:null,toolPanel:null,toolMessage:"",launchCount:0,
+        launchDraft:{agent:"codex",cwd:"/projects/software-factory"},
+        rules:[
+          {id:"rule-1",revision:1,name:"Address completed reviews",enabled:true,trigger:"terminal_output",recordScope:"output_block",source:{kind:"session",sessionId:"cld-12"},when:ruleGroup("review-when","all",[ruleCondition("review-ready","output_text","contains","review-ready")]),unless:null,caseSensitive:true,stopProcessing:false,actionType:"prompt",target:"codex",template:"address_review",program:{executable:"python3",args:["scripts/report.py"],cwd:"/projects/software-factory",timeoutSeconds:60},jevEnabled:false,confidence:0.9,credential:"none"},
+          {id:"rule-2",revision:1,name:"Run verification report script",enabled:false,trigger:"terminal_output",recordScope:"logical_line",source:{kind:"session",sessionId:"omp-09"},when:ruleGroup("tests-when","all",[ruleCondition("tests-complete","output_text","equals","tests-complete")]),unless:null,caseSensitive:true,stopProcessing:false,actionType:"program",target:"omp",template:"publish_report",program:{executable:"python3",args:["scripts/report.py","--format","markdown"],cwd:"/projects/software-factory",timeoutSeconds:60},jevEnabled:false,confidence:0.9,credential:"none"},
+          {id:"rule-3",revision:1,name:"Show Claude when it needs attention",enabled:true,trigger:"terminal_output",recordScope:"output_block",source:{kind:"session",sessionId:"cld-12"},when:ruleGroup("attention-when","all",[ruleGroup("attention-either","any",[ruleCondition("attention-approval","output_text","contains","waiting for approval"),ruleCondition("attention-input","output_text","contains","needs input")]),ruleCondition("attention-example","output_text","not_contains","example")]),unless:ruleGroup("attention-unless","any",[ruleCondition("attention-cancelled","output_text","contains","cancelled")]),caseSensitive:false,stopProcessing:false,actionType:"notify_terminal",target:"claude",template:"address_review",program:{executable:"python3",args:[],cwd:"/projects/software-factory",timeoutSeconds:60},jevEnabled:false,confidence:0.9,credential:"none"}
+        ],nextRuleId:4,editingRuleId:null,ruleDraft:null,ruleSimulation:null,processedRuleEvents:{},processedRuleSetEvents:{},pendingRuleSetEvents:{},automationJobs:[],nextAutomationId:1,
+        diagnostics:{replayMiB:512,artifactMiB:2048,pendingReplayMiB:512,pendingArtifactMiB:2048}};
+      Object.entries(sessionDefinitions).forEach(([key,d])=>{
+        state.sessions[key]={key,providerKey:key,workingDirectory:"/projects/software-factory",nativeConversationRef:key==="agy"?null:key==="omp"?{kind:"file",path:"/projects/software-factory/example-sessions/omp-09.jsonl",expectedSessionId:"fixture-omp-09",source:"native_metadata",observedAt:"2026-12-05T12:00:00Z"}:{kind:"id",id:"fixture-"+d.id,source:"native_event",observedAt:"2026-12-05T12:00:00Z"},restoreStatus:null,attention:false,definition:Object.assign({},d,{workers:d.workers.map(w=>JSON.parse(JSON.stringify(w)))}),runEpoch:1,subagentTelemetry:{coverage:"unavailable",freshness:"unknown",source:null},panelWidth:d.width,panelCollapsed:false,selectedArtifact:d.artifacts[0],viewedRevision:{},scroll:{},expandedWorkers:[],status:"Working",activity:d.activity,connection:"live",request:null,manualDraft:"",queue:[],artifactUpdate:false,pdfPage:1,archived:false,processState:"running",leaseMode:"controller",otherDraft:"",viewClosed:false,reviewMode:false,reviewReturn:null,reviewNavigated:false,terminalScroll:0,inputSelection:[0,0],logs:d.log.map(x=>x.slice())};
+      });
+      return state;
+    }
+    function selectSession(state,key){if(!state.sessions[key])throw new Error("Unknown session");if(state.layoutMode==="split"&&!state.splitKeys.includes(key)){const index=state.splitKeys.indexOf(state.selected);state.splitKeys[index<0?0:index]=key;}state.selected=key;}
+    function selectArtifact(state,key,id){const s=state.sessions[key];if(!s||!artifacts[id]||!s.definition.artifacts.includes(id))throw new Error("Artifact is not associated with this session");s.selectedArtifact=id;if(s.reviewMode)s.reviewNavigated=true;}
+    function resizePanel(state,key,width){state.sessions[key].panelWidth=Math.max(20,Math.min(45,width));}
+    function canDispatch(s){return s.connection==="live"&&s.status==="Ready"&&!s.manualDraft&&!s.otherDraft&&!s.request&&!s.archived&&s.leaseMode==="controller"&&s.processState==="running";}
+    function applyScenario(state,id){
+      if(!scenarios.some(x=>x.id===id))throw new Error("Unknown scenario");
+      const fresh=createState();Object.assign(state,fresh);state.scenario=id;state.layoutMode=["split","restore"].includes(id)?"split":"single";
+      let s=state.sessions.codex;
+      if(["question","native","workers"].includes(id)){state.selected="claude";s=state.sessions.claude;}
+      if(["previews","narrow"].includes(id)){state.selected="agy";s=state.sessions.agy;}
+      if(id==="revision"){s.artifactUpdate=true;s.viewedRevision.plan=3;beginReview(state,"codex","plan",3);}
+      if(id==="previews"){s.definition=Object.assign({},s.definition,{artifacts:["interface","diff","diagram","image","pdf"]});}
+      if(["approval","stale"].includes(id)){
+        s.status="Waiting for you";s.activity="Waiting for command approval";
+        s.request={id:"req-cdx-41",revision:1,artifact:"checks",artifactRevision:2,kind:"approval",changed:id==="stale",command:"cargo test --test authorization",cwd:"/projects/software-factory",scope:"Run once",basis:"abc123 / checks.md revision 2"};
+        s.logs.push(["question","Allow this command?"],["","cargo test --test authorization"],["dim","Waiting for approval…"]);
+      }
+      if(id==="question"){s.status="Waiting for you";s.activity="Waiting for review scope";s.request={id:"req-cld-18",revision:1,artifact:"contract",artifactRevision:2,kind:"question",question:"How broadly should I review?",choices:["Changed routes","All routes"]};s.logs.push(["question","How broadly should I review?"],["","1. Changed routes"],["","2. All routes"]);}
+      if(id==="question"){s.logs.push(["dim","Needs input · choose the review scope in this terminal."]);simulateRuleEventFixture(state,"rule-3",{id:"example-question-attention",origin:"terminal_output",source:"claude",runEpoch:s.runEpoch,text:"Needs input · "+s.request.question,outputTextState:"complete"});}
+      if(id==="native"){s.status="Needs attention";s.activity="Possible question in the terminal";s.request={id:"episode-cld-6",revision:1,kind:"native",inferred:true};s.logs.push(["question","Choose the additional review scope, or enter your own:"],["","  Changed modules"],["","  All modules"],["dim","Use the native terminal to respond."]);}
+      if(id==="automation"){s.status="Ready";s.activity="Ready for the next turn";s.manualDraft="Before changing the policy, check the existing route contract.";s.queue=[{id:"act-r17",template:"Address review findings",state:"queued",reason:"Review R17 completed",text:"Address the findings in reviews/r17.md against revision abc123."}];}
+      if(id==="uncertain"){s.status="State unknown";s.activity="Checking whether the last prompt was accepted";s.queue=[{id:"act-r17",template:"Address review findings",state:"delivery_uncertain",reason:"Connection lost after input delivery",text:"Address the findings in reviews/r17.md against revision abc123."}];}
+      if(id==="reconnect"){s.connection="catching_up";s.activity="Restoring terminal output";s.status="Working";}
+      if(id==="replay-gap"){s.connection="recovery_unavailable";s.activity="Agent still running; terminal restoration unavailable";s.status="Working";s.definition=Object.assign({},s.definition,{artifacts:["plan","checks","transcript"]});}
+      if(id==="exit"){s.processState="exited";s.status="Exited";s.activity="Agent exited with code 0";s.logs.push(["ok","Task completed."],["dim","Process exited · code 0"]);s.definition=Object.assign({},s.definition,{workers:[]});}
+      if(id==="missing"){s.status="Ready";s.activity="Required verification report has not been published";s.missingArtifact=true;}
+      if(id==="expanded")beginReview(state,"codex","diff",3);
+      if(["workspace","split"].includes(id)){const background=state.sessions.claude;background.status="Waiting for you";background.activity="Waiting for review scope";background.request={id:"req-cld-background",revision:1,artifact:"contract",artifactRevision:2,kind:"question",question:"How broadly should I review?",choices:["Changed routes","All routes"]};}
+      const panels={launch:"launch",rules:"rules",lifecycle:"lifecycle",diagnostics:"diagnostics"};state.toolPanel=panels[id]||null;
+      if(id==="observer"){s.status="Ready";s.activity="Open in another window";s.leaseMode="observer";s.otherDraft="Check the remaining route contract before applying the patch.";s.queue=[{id:"act-observer",template:"Address review findings",state:"queued",reason:"Waiting for the current terminal input",text:"Address the recorded review findings."}];}
+    }
+    function beginReview(state,key,artifact,revision){
+      const s=state.sessions[key];if(!s||!artifacts[artifact]||!s.definition.artifacts.includes(artifact))return false;
+      if(state.readerSession&&state.readerSession!==key)endReview(state,state.readerSession);
+      if(!s.reviewMode){s.reviewReturn={selectedArtifact:s.selectedArtifact,viewedRevision:Object.assign({},s.viewedRevision),scroll:Object.assign({},s.scroll),terminalScroll:s.terminalScroll,inputSelection:s.inputSelection.slice(),selectedSession:state.selected,splitKeys:state.splitKeys.slice(),panelWidth:s.panelWidth,panelCollapsed:s.panelCollapsed};s.reviewNavigated=false;}
+      s.reviewMode=true;s.selectedArtifact=artifact;s.viewedRevision[artifact]=revision||s.viewedRevision[artifact]||artifacts[artifact].revision;state.readerSession=key;state.selected=key;return true;
+    }
+    function endReview(state,key){
+      const s=state.sessions[key];if(!s||!s.reviewMode)return false;
+      if(s.reviewReturn){s.terminalScroll=s.reviewReturn.terminalScroll;s.inputSelection=s.reviewReturn.inputSelection;s.panelWidth=s.reviewReturn.panelWidth;s.panelCollapsed=s.reviewReturn.panelCollapsed;state.splitKeys=s.reviewReturn.splitKeys;state.selected=s.reviewReturn.selectedSession;if(!s.reviewNavigated){s.selectedArtifact=s.reviewReturn.selectedArtifact;s.viewedRevision=s.reviewReturn.viewedRevision;s.scroll=s.reviewReturn.scroll;}}
+      s.reviewMode=false;s.reviewReturn=null;state.readerSession=null;return true;
+    }
+    function launchFixture(state,draft){
+      if(!sessionDefinitions[draft.agent])return {ok:false,error:"Choose an available agent."};
+      if(!draft.cwd||!(draft.cwd==="/projects/software-factory"||draft.cwd.startsWith("/projects/software-factory/"))||draft.cwd.split("/").includes(".."))return {ok:false,error:"Use the fixture workspace /projects/software-factory or a child directory."};
+      const base=createState().sessions[draft.agent],n=++state.launchCount,key="new-"+n;
+      base.key=key;base.providerKey=draft.agent;base.workingDirectory=draft.cwd;base.nativeConversationRef=null;base.definition=Object.assign({},base.definition,{id:"sample-"+n,label:base.definition.agent+" · New session",task:"New session",branch:"workspace",workers:[],artifacts:[],width:28});
+      base.launchConfig={agent:draft.agent,executable:defaultExecutables[draft.agent],args:[],cwd:draft.cwd};
+      base.subagentTelemetry={coverage:"unavailable",freshness:"unknown",source:null};base.panelWidth=28;base.selectedArtifact=null;base.status="Ready";base.activity="Ready in terminal";base.logs=[["dim",base.definition.agent+" / "+draft.cwd],["ok","Ready for input."]];
+      state.sessions[key]=base;state.selected=key;state.toolPanel=null;return {ok:true,key};
+    }
+    function reconcileControl(state,key,choice){
+      const s=state.sessions[key];if(!s||s.leaseMode!=="observer"||choice!=="adopt")return false;
+      s.manualDraft=s.otherDraft;s.otherDraft="";s.leaseMode="controller";s.activity="Ready in this window";return true;
+    }
+    function stopFixture(state,key){const s=state.sessions[key];if(!s||s.processState!=="running")return false;s.processState="stopping";s.status="Stopping";s.activity="Stop requested; waiting for process exit";return true;}
+    function observeExitFixture(state,key){const s=state.sessions[key];if(!s||s.processState!=="stopping")return false;s.processState="exited";s.status="Exited";s.activity="Exit observed · code 0";s.request=null;s.queue.forEach(a=>{if(a.state==="queued")a.state="cancelled";});s.logs.push(["dim","Process exit observed · code 0"]);return true;}
+    function archiveFixture(state,key){const s=state.sessions[key];if(!s||!["exited","launch_failed","interrupted"].includes(s.processState))return false;if(s.processState==="interrupted"&&!s.runtimeLossAcknowledged&&!s.residualCleanupVerified)return false;s.processState="archived";s.archived=true;s.status="Archived";s.activity="Archived · artifacts retained";return true;}
+    function editRuleFixture(state,id){const source=id?state.rules.find(r=>r.id===id):{name:"",enabled:false,trigger:"terminal_output",recordScope:"output_block",source:ruleSourceFixture(state,state.selected),when:ruleGroup("when-root","all",[ruleCondition("condition-1","output_text","contains","")]),unless:null,caseSensitive:false,stopProcessing:true,actionType:"prompt",target:state.selected,template:"address_review",program:{executable:"python3",args:["scripts/report.py"],cwd:"/projects/software-factory",timeoutSeconds:60},jevEnabled:false,confidence:0.9,credential:"none"};if(!source)return false;state.editingRuleId=id||"new";state.ruleDraft=JSON.parse(JSON.stringify(source));state.ruleDraft.programArgsText=JSON.stringify(source.program.args);state.ruleSimulation=null;return true;}
+    function cancelRuleFixture(state){state.editingRuleId=null;state.ruleDraft=null;if(state.ruleSimulation&&state.ruleSimulation.draft)state.ruleSimulation=null;}
+    function saveRuleFixture(state,rule){
+      if(typeof rule.name!=="string"||!rule.name.trim()||!["artifact_published","terminal_output"].includes(rule.trigger)||!rule.source||!(rule.source.kind==="all_sessions"||ruleSourceKeyFixture(state,rule.source))||(rule.trigger==="terminal_output"&&!["output_block","logical_line"].includes(rule.recordScope))||!validateRuleTreeFixture(rule).ok||typeof rule.caseSensitive!=="boolean"||typeof rule.stopProcessing!=="boolean"||!["prompt","program","notify_terminal"].includes(rule.actionType)||typeof rule.enabled!=="boolean"||typeof rule.jevEnabled!=="boolean"||!Number.isFinite(rule.confidence)||rule.confidence<0||rule.confidence>1||!["none","demo-reference"].includes(rule.credential))return false;
+      if(rule.actionType==="prompt"&&(!state.sessions[rule.target]||!["address_review","publish_report"].includes(rule.template)))return false;
+      const p=rule.program;if(rule.actionType==="program"&&(!p||typeof p.executable!=="string"||!p.executable.trim()||p.executable.includes("\u0000")||!Array.isArray(p.args)||!p.args.every(a=>typeof a==="string"&&!a.includes("\u0000"))||typeof p.cwd!=="string"||!(p.cwd==="/projects/software-factory"||p.cwd.startsWith("/projects/software-factory/"))||p.cwd.split("/").includes("..")||!Number.isInteger(p.timeoutSeconds)||p.timeoutSeconds<1||p.timeoutSeconds>3600))return false;
+      const index=rule.id?state.rules.findIndex(r=>r.id===rule.id):-1;if(rule.id&&index<0)return false;
+      const saved={id:rule.id||"rule-"+state.nextRuleId,revision:index<0?1:(state.rules[index].revision||1)+1,name:rule.name.trim(),enabled:rule.enabled,trigger:rule.trigger,source:JSON.parse(JSON.stringify(rule.source)),when:JSON.parse(JSON.stringify(rule.when)),unless:rule.unless?JSON.parse(JSON.stringify(rule.unless)):null,caseSensitive:rule.caseSensitive,stopProcessing:rule.stopProcessing,actionType:rule.actionType,target:rule.target,template:rule.template,program:p?JSON.parse(JSON.stringify(p)):{executable:"python3",args:[],cwd:"/projects/software-factory",timeoutSeconds:60},jevEnabled:rule.jevEnabled,confidence:rule.confidence,credential:rule.credential};
+      if(rule.trigger==="terminal_output")saved.recordScope=rule.recordScope;
+      try{if(unescape(encodeURIComponent(JSON.stringify(saved))).length>65536)return false;}catch{return false;}
+      if(index<0){state.nextRuleId++;state.rules.push(saved);}else state.rules[index]=saved;return true;
+    }
+    function setRuleEnabledFixture(state,id,enabled){const rule=state.rules.find(r=>r.id===id);if(!rule||typeof enabled!=="boolean")return false;if(rule.enabled!==enabled){rule.enabled=enabled;rule.revision=(rule.revision||1)+1;}return true;}
+    function deleteRuleFixture(state,id){const index=state.rules.findIndex(r=>r.id===id);if(index<0)return false;state.rules.splice(index,1);if(state.editingRuleId===id)cancelRuleFixture(state);if(state.ruleSimulation&&state.ruleSimulation.ruleId===id)state.ruleSimulation=null;return true;}
+    function moveRuleFixture(state,id,direction){const index=state.rules.findIndex(rule=>rule.id===id),next=index+(direction==="up"?-1:direction==="down"?1:0);if(index<0||next===index||next<0||next>=state.rules.length)return false;const rule=state.rules.splice(index,1)[0];state.rules.splice(next,0,rule);return true;}
+    function captureRuleEventFixture(state,event){
+      const sourceKey=event.source||Object.keys(state.sessions).find(key=>state.sessions[key].definition.id===event.sourceSessionId)||null,owner=state.sessions[sourceKey],eventType=event.eventType||event.origin;
+      const fields={};if(Object.prototype.hasOwnProperty.call(event,"fields")){Object.keys(ruleFieldLabels).forEach(field=>{if(event.fields&&typeof event.fields[field]==="string")fields[field]=event.fields[field];});}
+      else {if(owner){fields.provider=owner.providerKey;fields.session_name=owner.definition.label;fields.working_directory=owner.workingDirectory;}if(typeof event.text==="string")fields.output_text=event.text;if(typeof event.artifactName==="string")fields.artifact_name=event.artifactName;if(typeof event.artifactType==="string")fields.artifact_type=event.artifactType;}
+      const outputTextState=event.truncated===true?"truncated":event.complete===false?"partial":event.outputTextState||(event.complete===true?"complete":"unavailable"),captured={id:event.id,eventType,source:sourceKey,sourceSessionId:event.sourceSessionId||(owner&&owner.definition.id),runEpoch:event.runEpoch,fields:Object.freeze(fields),outputTextState};
+      if(eventType==="terminal_output")captured.recordScope=event.recordScope||"output_block";return Object.freeze(captured);
+    }
+    function evalConditionGroupFixture(group,event,caseSensitive){
+      const rows=[],fold=value=>{const normalized=value.normalize("NFC");return caseSensitive?normalized:normalized.toLowerCase();};
+      function visit(item,depth){if(item.kind==="group"){const row={id:item.id,kind:"group",depth,match:item.match,result:"unknown"};rows.push(row);const values=item.children.map(child=>visit(child,depth+1));row.result=item.match==="all"?(values.includes("false")?"false":values.includes("unknown")?"unknown":"true"):(values.includes("true")?"true":values.includes("unknown")?"unknown":"false");return row.result;}
+        const known=event.fields&&Object.prototype.hasOwnProperty.call(event.fields,item.field)&&typeof event.fields[item.field]==="string",textKnown=item.field!=="output_text"||(event.eventType==="terminal_output"&&event.outputTextState==="complete"&&event.complete!==false&&event.truncated!==true);let result="unknown",reason="The event does not contain this field.";
+        if(known&&textKnown){const raw=event.fields[item.field],actual=fold(raw),value=typeof item.value==="string"?fold(item.value):"";let matched=false;switch(item.operator){case "contains":matched=actual.includes(value);break;case "not_contains":matched=!actual.includes(value);break;case "equals":matched=actual===value;break;case "not_equals":matched=actual!==value;break;case "starts_with":matched=actual.startsWith(value);break;case "ends_with":matched=actual.endsWith(value);break;case "is_empty":matched=raw.length===0;break;case "is_not_empty":matched=raw.length>0;break;default:rows.push({id:item.id,kind:"condition",depth,result,reason:"Unsupported operator."});return result;}result=matched?"true":"false";reason=matched?"Condition matches this record.":"Condition does not match this record.";}else if(item.field==="output_text"&&!textKnown)reason="Terminal text is unavailable, incomplete, or truncated; absence cannot be proved.";
+        rows.push({id:item.id,kind:"condition",depth,field:item.field,operator:item.operator,result,reason});return result;
+      }
+      return {result:visit(group,0),rows};
+    }
+    function evalRuleFixture(state,rule,event){
+      if(!rule)return {matched:false,when:"unknown",unless:null,rows:[],reason:"Rule not found."};const captured=captureRuleEventFixture(state,event),source=state.sessions[captured.source],base={matched:false,when:"unknown",unless:null,rows:[],sourceKey:captured.source,event:captured},validation=validateRuleTreeFixture(rule);
+      if(!validation.ok)return Object.assign(base,{reason:"Complete the conditions before testing: "+validation.error});
+      if(!source||captured.sourceSessionId!==source.definition.id||captured.runEpoch!==source.runEpoch||!rule.source||(rule.source.kind!=="all_sessions"&&rule.source.sessionId!==captured.sourceSessionId))return Object.assign(base,{reason:"Ignored: event is outside the selected source session and run."});
+      if(captured.eventType!==rule.trigger)return Object.assign(base,{reason:"Ignored: event type does not match this rule."});
+      if(rule.trigger==="terminal_output"&&(captured.recordScope!==rule.recordScope||(captured.recordScope==="logical_line"&&/[\r\n]/.test(captured.fields.output_text||""))))return Object.assign(base,{reason:"Ignored: output record scope does not match this rule."});
+      const when=evalConditionGroupFixture(rule.when,captured,rule.caseSensitive),unless=rule.unless?evalConditionGroupFixture(rule.unless,captured,rule.caseSensitive):null,matched=when.result==="true"&&(!unless||unless.result==="false");
+      return Object.assign(base,{matched,when:when.result,unless:unless?unless.result:null,rows:when.rows.map(row=>Object.assign({section:"when"},row)).concat(unless?unless.rows.map(row=>Object.assign({section:"unless"},row)):[]),reason:unless&&unless.result!=="false"?(unless.result==="true"?"Suppressed: an exception matched.":"Suppressed: an exception is unknown."):when.result==="unknown"?"No action: conditions are unknown for this event.":matched?"Conditions match and no exception applies.":"Conditions do not match this event."});
+    }
+    function simulateRuleEventFixture(state,id,event,options){
+      const o=options||{},liveRule=state.rules.find(r=>r.id===id),rule=o.ruleSnapshot||liveRule;
+      if(o.ruleSnapshot&&(!liveRule||liveRule.revision!==rule.revision||(rule.enabled&&!liveRule.enabled)))return {status:"cancelled",accepted:false,message:"The rule was disabled, edited, or deleted before its action was accepted."};
+      const match=evalRuleFixture(state,rule,event);if(!match.matched)return {status:"no_match",accepted:false,message:match.reason};if(!rule.enabled)return {status:"disabled",accepted:false,message:"Conditions match, but this rule is off."};
+      const captured=match.event,sourceKey=match.sourceKey;if(typeof captured.id!=="string"||!captured.id)return {status:"invalid",accepted:false,message:"The event needs an identity."};
+      const eventKey=JSON.stringify([id,rule.revision||1,captured.sourceSessionId,captured.runEpoch,captured.id]),previous=state.processedRuleEvents[eventKey];if(previous)return {status:"duplicate",accepted:true,stopProcessing:previous.stopProcessing,actionId:previous.actionId,jobId:state.automationJobs.some(job=>job.id===previous.actionId)?previous.actionId:undefined,message:"This event was already handled. No duplicate action was created."};
+      if(rule.jevEnabled&&!o.jevOutcome)return {status:"classifier_pending",accepted:false,message:"Conditions match. Jev is pending; processing of this event pauses here. This simulation does not call a classifier."};
+      if(rule.jevEnabled&&o.jevOutcome!=="accepted")return {status:"classifier_"+o.jevOutcome,accepted:false,message:"The simulated Jev gate did not accept an action; later rules may continue."};
+      if(rule.actionType==="program"&&state.automationJobs.some(job=>job.ruleId===id&&job.state==="running"))return {status:"busy",message:"This rule already has a running program job. The simulation permits one at a time."};
+      if(rule.actionType==="prompt"&&!state.sessions[rule.target])return {status:"invalid",accepted:false,message:"The target agent session is unavailable."};
+      const actionId="sim-"+state.nextAutomationId++,accepted={accepted:true,stopProcessing:rule.stopProcessing,actionId};state.processedRuleEvents[eventKey]={actionId,stopProcessing:rule.stopProcessing};
+      if(rule.actionType==="notify_terminal"){state.toolPanel=null;state.toolMessage="";if(state.readerSession)endReview(state,state.readerSession);selectSession(state,sourceKey);const owner=state.sessions[sourceKey];owner.attention=true;state.notification={source:sourceKey,sessionId:captured.sourceSessionId,runEpoch:captured.runEpoch,ruleId:rule.id,message:"Rule “"+rule.name+"” flagged this terminal for attention."};return Object.assign(accepted,{status:"notified",message:"Source terminal selected and notification shown. No answer, approval, or terminal input was sent."});}
+      if(rule.actionType==="prompt"){const target=state.sessions[rule.target],text=rule.template==="address_review"?"Address the findings in the latest published review.":"Publish the verification report for the current task.";target.queue.push({id:actionId,template:rule.template==="address_review"?"Address review findings":"Publish verification report",state:"queued",reason:"Rule “"+rule.name+"” matched "+state.sessions[sourceKey].definition.label,text});return Object.assign(accepted,{status:"queued",message:"Conditions match. A registered prompt is queued for "+target.definition.label+"; the usual input checks still apply."});}
+      const job={id:actionId,ruleId:id,source:sourceKey,sourceSessionId:captured.sourceSessionId,runEpoch:captured.runEpoch,state:"running",program:JSON.parse(JSON.stringify(rule.program)),artifactId:null};state.automationJobs.push(job);return Object.assign(accepted,{status:"running",jobId:job.id,message:"Conditions match. Separate program job simulated; the agent terminal received no input."});
+    }
+    function simulateRuleSetFixture(state,event,options){
+      const o=options||{},incoming=captureRuleEventFixture(state,event),eventKey=JSON.stringify([incoming.eventType,incoming.sourceSessionId,incoming.runEpoch,incoming.id]);
+      if(incoming.id&&state.processedRuleSetEvents[eventKey])return Object.assign({duplicate:true,message:"This event already used its recorded rule order."},JSON.parse(JSON.stringify(state.processedRuleSetEvents[eventKey])));
+      const pending=state.pendingRuleSetEvents[eventKey],captured=pending?captureRuleEventFixture(state,pending.event):incoming,rules=pending?pending.rules:JSON.parse(JSON.stringify(state.rules)),jevOutcomes=Object.assign({},pending&&pending.jevOutcomes,o.jevOutcomes),results=[];let stoppedBy=null;
+      for(const rule of rules){const result=simulateRuleEventFixture(state,rule.id,captured,{ruleSnapshot:rule,jevOutcome:jevOutcomes[rule.id]});results.push(Object.assign({ruleId:rule.id},result));
+        if(result.status==="classifier_pending"){if(captured.id)state.pendingRuleSetEvents[eventKey]={event:captured,rules,jevOutcomes};return {duplicate:false,pending:true,suspendedBy:rule.id,stoppedBy:null,results};}
+        if(result.accepted&&result.stopProcessing){stoppedBy=rule.id;break;}
+      }
+      const finished={pending:false,suspendedBy:null,stoppedBy,results};if(captured.id){state.processedRuleSetEvents[eventKey]=JSON.parse(JSON.stringify(finished));delete state.pendingRuleSetEvents[eventKey];}return Object.assign({duplicate:false},finished);
+    }
+    function completeProgramJobFixture(state,id){const job=state.automationJobs.find(j=>j.id===id);if(!job||job.state!=="running")return false;const owner=state.sessions[job.source];job.state="succeeded";job.exitCode=0;job.artifactId="job-"+id+"-log";artifacts[job.artifactId]={name:"program-"+id+".log",type:"Text",revision:1,title:"Program job output · simulated",ownerSessionId:job.sourceSessionId,ownerRunEpoch:job.runEpoch,jobId:job.id,lines:[["dim","Local simulation only. No program was executed."],["dim","Source: "+job.sourceSessionId+" · run "+job.runEpoch],["","Executable: "+job.program.executable],["","Arguments: "+JSON.stringify(job.program.args)],["","Working directory: "+job.program.cwd],["ok","Illustrative completion · exit code 0"]]};if(owner){owner.jobArtifactsByRun=owner.jobArtifactsByRun||{};owner.jobArtifactsByRun[job.runEpoch]=(owner.jobArtifactsByRun[job.runEpoch]||[]).concat(job.artifactId);if(owner.runEpoch===job.runEpoch)owner.definition=Object.assign({},owner.definition,{artifacts:owner.definition.artifacts.concat(job.artifactId)});}return true;}
+    function saveBudgetFixture(state,replay,artifacts){if(!Number.isInteger(replay)||replay<64||replay>8192||!Number.isInteger(artifacts)||artifacts<256||artifacts>32768)return false;state.diagnostics.replayMiB=replay;state.diagnostics.artifactMiB=artifacts;return true;}
+    function canonicalFixtureJson(value){if(Array.isArray(value))return "["+value.map(canonicalFixtureJson).join(",")+"]";if(value&&typeof value==="object")return "{"+Object.keys(value).sort().map(k=>JSON.stringify(k)+":"+canonicalFixtureJson(value[k])).join(",")+"}";return JSON.stringify(value);}
+    function fixtureSha256(text){
+      const bytes=Array.from(unescape(encodeURIComponent(text)),c=>c.charCodeAt(0)),bits=bytes.length*8;bytes.push(128);while(bytes.length%64!==56)bytes.push(0);for(let i=7;i>=0;i--)bytes.push(Math.floor(bits/Math.pow(256,i))&255);
+      const K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],ror=(x,n)=>(x>>>n)|(x<<(32-n));
+      for(let offset=0;offset<bytes.length;offset+=64){const w=[];for(let i=0;i<16;i++)w[i]=(bytes[offset+4*i]<<24)|(bytes[offset+4*i+1]<<16)|(bytes[offset+4*i+2]<<8)|bytes[offset+4*i+3];for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=(w[i-16]+(ror(a,7)^ror(a,18)^(a>>>3))+w[i-7]+(ror(b,17)^ror(b,19)^(b>>>10)))|0;}let [a,b,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t1=(h+(ror(e,6)^ror(e,11)^ror(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0,t2=((ror(a,2)^ror(a,13)^ror(a,22))+((a&b)^(a&c)^(b&c)))|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;}[a,b,c,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)|0);}
+      return "sha256:"+H.map(v=>(v>>>0).toString(16).padStart(8,"0")).join("");
+    }
+    function snapshotDigestFixture(snapshot){const body=Object.assign({},snapshot);delete body.contentDigest;return fixtureSha256(canonicalFixtureJson(body));}
+    function createWorkspaceSaveStore(){return {latest:null,nextId:1,storage:"memory"};}
+    function artifactRevisionRefFixture(sessionId,id,revision){return id?"rev_"+sessionId+"_"+id+"_r"+revision:null;}
+    function resolveArtifactRefFixture(sessionId,ref){if(!ref)return null;for(const id of Object.keys(artifacts)){const prefix="rev_"+sessionId+"_"+id+"_r";if(ref.startsWith(prefix)&&/^[1-9][0-9]*$/.test(ref.slice(prefix.length))){const revision=Number(ref.slice(prefix.length));if(artifacts[id].type!=="Unavailable"&&(revision===artifacts[id].revision||id==="plan"&&revision===4))return {id,revision};}}return null;}
+    function unavailableArtifactFixture(sessionId,ref){const id="unavailable-"+ref;artifacts[id]={name:"Saved artifact unavailable",type:"Unavailable",revision:1,title:"Saved artifact unavailable",ownerSessionId:sessionId,savedRevisionId:ref};return {id,revision:1};}
+    function snapshotLayoutLeavesFixture(layout){return layout.kind==="session"?[layout.sessionId]:snapshotLayoutLeavesFixture(layout.first).concat(snapshotLayoutLeavesFixture(layout.second));}
+    function validateWorkspaceSnapshotFixture(snapshot){
+      const object=v=>!!v&&typeof v==="object"&&!Array.isArray(v),id=v=>typeof v==="string"&&/^[A-Za-z0-9_-]{1,128}$/.test(v),number=v=>Number.isFinite(v)&&v>=0&&v<=1000000000,date=v=>typeof v==="string"&&Number.isFinite(Date.parse(v)),path=v=>typeof v==="string"&&v.length<=4096&&/^(\/|[A-Za-z]:[\\/])/.test(v)&&!v.includes("\u0000");
+      if(!object(snapshot)||snapshot.schemaVersion!==1||!id(snapshot.snapshotId)||!id(snapshot.workspaceId)||!id(snapshot.saveOperationId)||!date(snapshot.createdAt)||!Array.isArray(snapshot.sessions)||snapshot.sessions.length<1||snapshot.sessions.length>64||!Array.isArray(snapshot.tabOrder))return {ok:false,error:"Saved workspace format is unsupported or invalid."};
+      if(canonicalFixtureJson(snapshot).length>1048576)return {ok:false,error:"Saved workspace exceeds the preview size limit."};
+      const ids=new Set();for(const entry of snapshot.sessions){const view=entry.viewState,e=entry.cwdEvidence;if(!id(entry.sessionId)||ids.has(entry.sessionId)||!sessionDefinitions[entry.provider]||!path(entry.cwd)||!Number.isSafeInteger(entry.savedGeneration)||entry.savedGeneration<1||!object(e)||!path(e.canonicalPath)||e.canonicalPath!==entry.cwd||!["launch_config","native_event","os_process"].includes(e.source)||!date(e.observedAt)||!(e.filesystemIdentity===null||typeof e.filesystemIdentity==="string")||!object(view)||!Number.isFinite(view.panelWidthPercent)||view.panelWidthPercent<20||view.panelWidthPercent>45||typeof view.panelCollapsed!=="boolean"||!(view.selectedArtifactRevisionId===null||id(view.selectedArtifactRevisionId))||!(view.terminalScrollAnchor===null||typeof view.terminalScrollAnchor==="string"))return {ok:false,error:"A saved session or its view metadata is invalid."};ids.add(entry.sessionId);if(view.artifactViewport&&(!number(view.artifactViewport.scrollTop)||(view.artifactViewport.zoom!==undefined&&(!Number.isFinite(view.artifactViewport.zoom)||view.artifactViewport.zoom<0.25||view.artifactViewport.zoom>4))))return {ok:false,error:"Saved artifact viewport is invalid."};const ref=entry.nativeConversationRef;if(ref){if(!["native_api","native_event","native_metadata"].includes(ref.source)||!date(ref.observedAt)||!(ref.kind==="id"&&typeof ref.id==="string"&&ref.id.length>0&&ref.id.length<=512||ref.kind==="file"&&entry.provider==="omp"&&path(ref.path)&&typeof ref.expectedSessionId==="string"&&ref.expectedSessionId.length>0))return {ok:false,error:"Saved native conversation identity is invalid."};}if(entry.resumeDescriptor&&(!ref||entry.resumeDescriptor.mode!=="native_resume"||!id(entry.resumeDescriptor.adapterId)||typeof entry.resumeDescriptor.adapterRevision!=="string"||typeof entry.resumeDescriptor.providerVersion!=="string"||!/^sha256:[a-f0-9]{64}$/.test(entry.resumeDescriptor.launchDescriptorDigest)))return {ok:false,error:"Saved resume descriptor is invalid."};}
+      if(snapshot.tabOrder.length!==ids.size||new Set(snapshot.tabOrder).size!==ids.size||!snapshot.tabOrder.every(key=>ids.has(key))||!ids.has(snapshot.selectedSessionId))return {ok:false,error:"Saved tab ownership is invalid."};
+      const leaves=[],visit=(node,depth)=>{if(!object(node)||depth>16||leaves.length>64)return false;if(node.kind==="session"){if(!ids.has(node.sessionId)||leaves.includes(node.sessionId))return false;leaves.push(node.sessionId);return true;}return node.kind==="split"&&["horizontal","vertical"].includes(node.axis)&&Number.isFinite(node.ratio)&&node.ratio>=0.1&&node.ratio<=0.9&&visit(node.first,depth+1)&&visit(node.second,depth+1);};if(!visit(snapshot.layout,0)||!leaves.includes(snapshot.selectedSessionId))return {ok:false,error:"Saved split layout is invalid."};
+      if(snapshot.readerState&&(!ids.has(snapshot.readerState.sessionId)||!id(snapshot.readerState.artifactRevisionId)||!number(snapshot.readerState.scrollTop)))return {ok:false,error:"Saved reader ownership is invalid."};
+      if(snapshot.contentDigest!==snapshotDigestFixture(snapshot))return {ok:false,error:"Saved workspace integrity check failed."};return {ok:true};
+    }
+    function saveWorkspaceFixture(store,state,createdAt){
+      const open=Object.entries(state.sessions).filter(([,s])=>!s.viewClosed),time=createdAt||new Date().toISOString();if(!open.length)return {ok:false,error:"There are no open sessions to save."};
+      const sessions=open.map(([key,s])=>{const id=s.selectedArtifact,revision=id?(s.viewedRevision[id]||artifacts[id].revision):null,cwd=s.workingDirectory||(s.launchConfig&&s.launchConfig.cwd)||"/projects/software-factory",entry={sessionId:s.definition.id,provider:s.providerKey||key,cwd,savedGeneration:s.runEpoch,cwdEvidence:{source:"launch_config",canonicalPath:cwd,filesystemIdentity:null,observedAt:time},viewState:{panelWidthPercent:s.panelWidth,panelCollapsed:s.panelCollapsed,selectedArtifactRevisionId:id&&artifacts[id].savedRevisionId?artifacts[id].savedRevisionId:artifactRevisionRefFixture(s.definition.id,id,revision),terminalScrollAnchor:"mock-scroll-"+Math.round(s.terminalScroll)}};if(id)entry.viewState.artifactViewport={scrollTop:s.scroll[id+"@"+revision]||0,zoom:1};if(s.nativeConversationRef){entry.nativeConversationRef=JSON.parse(JSON.stringify(s.nativeConversationRef));entry.resumeDescriptor={adapterId:entry.provider+"_fixture",adapterRevision:"fixture-only",providerVersion:"not-probed",launchDescriptorDigest:fixtureSha256(canonicalFixtureJson({provider:entry.provider,cwd,nativeConversationRef:entry.nativeConversationRef})),mode:"native_resume"};}return entry;});
+      const keys=new Set(open.map(([key])=>key)),selected=keys.has(state.selected)?state.selected:open[0][0],visible=state.layoutMode==="split"?state.splitKeys.filter(key=>keys.has(key)):[selected];if(!visible.includes(selected))visible[0]=selected;const leaf=key=>({kind:"session",sessionId:state.sessions[key].definition.id}),layout=visible.length>1?{kind:"split",axis:state.splitAxis,ratio:state.splitRatio,first:leaf(visible[0]),second:leaf(visible[1])}:leaf(selected),snapshot={schemaVersion:1,snapshotId:"snapshot_workspace_"+store.nextId,workspaceId:"workspace_software_factory",saveOperationId:"save_workspace_"+store.nextId,createdAt:time,sessions,tabOrder:sessions.map(s=>s.sessionId),layout,selectedSessionId:state.sessions[selected].definition.id};
+      if(state.readerSession&&keys.has(state.readerSession)){const s=state.sessions[state.readerSession],id=s.selectedArtifact,revision=s.viewedRevision[id]||artifacts[id].revision;snapshot.readerState={sessionId:s.definition.id,artifactRevisionId:artifacts[id].savedRevisionId||artifactRevisionRefFixture(s.definition.id,id,revision),scrollTop:s.scroll[id+"@"+revision]||0,zoom:1};}
+      snapshot.contentDigest=snapshotDigestFixture(snapshot);const valid=validateWorkspaceSnapshotFixture(snapshot);if(!valid.ok)return valid;store.latest=JSON.parse(JSON.stringify(snapshot));store.nextId++;return {ok:true,snapshot:store.latest};
+    }
+    function restoreWorkspaceFixture(state,snapshot,options){
+      const valid=validateWorkspaceSnapshotFixture(snapshot);if(!valid.ok)return valid;const o=Object.assign({daemonAlive:true,resumeCapabilities:{codex:true,claude:true,omp:true,agy:false},missingNativeRefs:[]},options||{}),leaves=snapshotLayoutLeavesFixture(snapshot.layout);if(leaves.length>2)return {ok:false,error:"This preview restores at most two visible panes; saved data was not changed."};
+      const current=Object.entries(state.sessions),next=createState(),keysById={},results=[];next.sessions={};next.scenario="restore";next.layoutMode=snapshot.layout.kind==="split"?"split":"single";next.splitAxis=snapshot.layout.kind==="split"?snapshot.layout.axis:"vertical";next.splitRatio=snapshot.layout.kind==="split"?snapshot.layout.ratio:0.5;
+      ["rules","nextRuleId","processedRuleEvents","processedRuleSetEvents","pendingRuleSetEvents","nextAutomationId","launchCount","diagnostics"].forEach(key=>next[key]=JSON.parse(JSON.stringify(state[key])));next.automationJobs=state.automationJobs.map(job=>Object.assign({},job,{state:!o.daemonAlive&&job.state==="running"?"interrupted":job.state}));
+      for(const sessionId of snapshot.tabOrder){const saved=snapshot.sessions.find(s=>s.sessionId===sessionId),existing=current.find(([,s])=>s.definition.id===sessionId),key=existing?existing[0]:Object.keys(sessionDefinitions).find(k=>sessionDefinitions[k].id===sessionId)||"restored-"+sessionId;keysById[sessionId]=key;let s,mode,message;
+        if(o.daemonAlive&&existing&&existing[1].runEpoch===saved.savedGeneration&&existing[1].providerKey===saved.provider&&existing[1].processState==="running"){s=JSON.parse(JSON.stringify(existing[1]));mode="reattached";message="Reattached to the existing agent session. No second process was started.";}
+        else {s=createState().sessions[saved.provider];s.key=key;s.providerKey=saved.provider;s.definition=Object.assign({},s.definition,{id:sessionId,label:existing?existing[1].definition.label:s.definition.agent+" · Restored",workers:[]});s.nativeConversationRef=saved.nativeConversationRef?JSON.parse(JSON.stringify(saved.nativeConversationRef)):null;s.manualDraft="";s.otherDraft="";s.queue=[];s.request=null;s.runEpoch=Math.max(saved.savedGeneration,existing?existing[1].runEpoch:0);const ref=saved.nativeConversationRef,nativeKey=ref?(ref.kind==="id"?ref.id:ref.path):null;
+          if(o.daemonAlive){mode="pending";message=existing?"The saved run is no longer the active run. Restore is pending; no duplicate agent was started.":"Saved runtime not found. Restore is pending; no new conversation was substituted.";}
+          else if(!o.resumeCapabilities[saved.provider]){mode="pending";message="Native resume is unavailable for this provider in the fixture. The saved session is retained.";}
+          else if(!nativeKey){mode="pending";message="No native conversation reference was saved. Restore is pending; a new conversation was not substituted.";}
+          else if(o.missingNativeRefs.includes(nativeKey)){mode="pending";message="The exact saved native conversation is missing. Restore is pending; no recent conversation was used.";}
+          else {mode="resumed";message="Native conversation resumed in a new run · simulation only.";s.runEpoch=Math.max(saved.savedGeneration,existing?existing[1].runEpoch:0)+1;}
+          s.processState=mode==="resumed"?"running":"restore_pending";s.status=mode==="resumed"?"Ready":"Restore pending";s.activity=mode==="resumed"?"Restored native conversation":"Waiting for native session recovery";s.connection=mode==="resumed"?"live":"restore_pending";s.logs=[["dim",message]];if(mode==="resumed")s.logs.push(["dim","Exact native reference: "+nativeKey],["ok","Ready in the native terminal. No saved prompt was replayed."]);
+        }
+        s.workingDirectory=saved.cwd;s.panelWidth=saved.viewState.panelWidthPercent;s.panelCollapsed=saved.viewState.panelCollapsed;s.viewClosed=false;s.reviewMode=false;s.reviewReturn=null;s.expandedWorkers=[];s.subagentTelemetry={coverage:s.subagentTelemetry.coverage,freshness:"unknown",source:s.subagentTelemetry.source};s.terminalScroll=mode==="reattached"?Number((saved.viewState.terminalScrollAnchor||"").replace("mock-scroll-",""))||0:0;s.restoreStatus={mode,message};s.scroll=mode==="reattached"?s.scroll:{};
+        const artifact=resolveArtifactRefFixture(sessionId,saved.viewState.selectedArtifactRevisionId);if(artifact&&(!artifacts[artifact.id].ownerSessionId||artifacts[artifact.id].ownerSessionId===sessionId)){if(!s.definition.artifacts.includes(artifact.id))s.definition=Object.assign({},s.definition,{artifacts:s.definition.artifacts.concat(artifact.id)});s.selectedArtifact=artifact.id;s.viewedRevision[artifact.id]=artifact.revision;s.scroll[artifact.id+"@"+artifact.revision]=saved.viewState.artifactViewport?saved.viewState.artifactViewport.scrollTop:0;}else if(saved.viewState.selectedArtifactRevisionId){const unavailable=unavailableArtifactFixture(sessionId,saved.viewState.selectedArtifactRevisionId);if(!s.definition.artifacts.includes(unavailable.id))s.definition=Object.assign({},s.definition,{artifacts:s.definition.artifacts.concat(unavailable.id)});s.selectedArtifact=unavailable.id;s.viewedRevision[unavailable.id]=1;s.scroll[unavailable.id+"@1"]=saved.viewState.artifactViewport?saved.viewState.artifactViewport.scrollTop:0;s.restoreStatus.message+=" The saved artifact revision is unavailable.";}else s.selectedArtifact=null;
+        next.sessions[key]=s;results.push({sessionId,mode,generation:s.runEpoch});
+      }
+      next.selected=keysById[snapshot.selectedSessionId];next.splitKeys=leaves.map(id=>keysById[id]);next.workspaceNotice="Restored saved workspace · "+results.filter(r=>r.mode==="reattached").length+" reattached · "+results.filter(r=>r.mode==="resumed").length+" resumed · "+results.filter(r=>r.mode==="pending").length+" pending. Automation actions were not replayed.";
+      if(snapshot.readerState){const key=keysById[snapshot.readerState.sessionId],a=resolveArtifactRefFixture(snapshot.readerState.sessionId,snapshot.readerState.artifactRevisionId)||unavailableArtifactFixture(snapshot.readerState.sessionId,snapshot.readerState.artifactRevisionId),owner=next.sessions[key];if(!owner.definition.artifacts.includes(a.id))owner.definition=Object.assign({},owner.definition,{artifacts:owner.definition.artifacts.concat(a.id)});owner.scroll[a.id+"@"+a.revision]=snapshot.readerState.scrollTop;beginReview(next,key,a.id,a.revision);}
+      Object.keys(state).forEach(key=>delete state[key]);Object.assign(state,next);return {ok:true,results};
+    }
+    function startFreshSessionFixture(state,key){const s=state.sessions[key];if(!s||!s.restoreStatus||s.restoreStatus.mode!=="pending"||s.processState!=="restore_pending")return false;s.runEpoch++;s.nativeConversationRef=null;s.conversationStart="fresh";s.processState="running";s.status="Ready";s.connection="live";s.leaseMode="controller";s.manualDraft="";s.otherDraft="";s.queue=[];s.request=null;s.attention=false;s.activity="Ready in a fresh session";s.subagentTelemetry={coverage:"unavailable",freshness:"unknown",source:null};s.definition=Object.assign({},s.definition,{workers:[]});s.restoreStatus={mode:"fresh",message:"Started a fresh native session. The saved conversation was not resumed."};s.logs=[["dim",s.definition.agent+" / "+s.workingDirectory],["ok","Fresh native session ready."]];return true;}
+    const model={scenarios,artifacts,createState,applyScenario,selectSession,selectArtifact,resizePanel,canDispatch,beginReview,endReview,launchFixture,reconcileControl,stopFixture,observeExitFixture,archiveFixture,editRuleFixture,cancelRuleFixture,saveRuleFixture,setRuleEnabledFixture,deleteRuleFixture,moveRuleFixture,ruleCondition,ruleGroup,ruleSourceFixture,ruleSourceKeyFixture,ruleFieldsForTrigger,ruleOperatorsForField,ruleLeafCountFixture,validateRuleTreeFixture,addRuleConditionFixture,addRuleGroupFixture,summarizeRuleGroupFixture,captureRuleEventFixture,evalConditionGroupFixture,evalRuleFixture,simulateRuleEventFixture,simulateRuleSetFixture,completeProgramJobFixture,saveBudgetFixture,canonicalFixtureJson,fixtureSha256,snapshotDigestFixture,createWorkspaceSaveStore,validateWorkspaceSnapshotFixture,saveWorkspaceFixture,restoreWorkspaceFixture,startFreshSessionFixture};
+    if(typeof document==="undefined"){globalThis.SessionGalleryModel=model;return;}
+    const state=createState(),workspaceSaves=createWorkspaceSaveStore(),workspaceStorageKey="session-workspace-mockup-snapshot-v1";
+    let savedLoadError="";
+    try{const raw=window.localStorage&&window.localStorage.getItem(workspaceStorageKey);if(raw){const saved=JSON.parse(raw),valid=validateWorkspaceSnapshotFixture(saved);if(valid.ok){workspaceSaves.latest=saved;workspaceSaves.nextId=Number(saved.snapshotId.split("_").pop())+1||1;workspaceSaves.storage="browser";}else savedLoadError=valid.error;}}catch{workspaceSaves.storage="memory";}
+    function saveWorkspaceFromUI(){rememberScroll();const result=saveWorkspaceFixture(workspaceSaves,state);if(!result.ok){state.workspaceNotice=result.error;render();return result;}try{if(!window.localStorage)throw new Error("Unavailable");window.localStorage.setItem(workspaceStorageKey,JSON.stringify(result.snapshot));workspaceSaves.storage="browser";}catch{workspaceSaves.storage="memory";}state.workspaceNotice="software-factory saved · "+result.snapshot.sessions.length+" sessions · "+new Date(result.snapshot.createdAt).toLocaleTimeString()+" · "+result.snapshot.snapshotId+(workspaceSaves.storage==="memory"?" · saved in this preview only":"");render();return result;}
+    function loadGalleryScenario(id){if(notificationDialog.open)notificationDialog.close();applyScenario(state,id);if(id==="restore"&&!workspaceSaves.latest){state.sessions.codex.panelWidth=35;state.sessions.claude.panelWidth=31;saveWorkspaceFixture(workspaceSaves,state,"2026-12-05T12:45:00Z");state.workspaceNotice="Example saved workspace ready · 4 sessions. Save session records your current layout; startup controls below the scenario picker are simulations.";}render();}
+    function simulateWorkspaceStartup(daemonRestart){if(!workspaceSaves.latest){state.workspaceNotice="Save a session workspace first.";render();return {ok:false};}const missing=daemonRestart?workspaceSaves.latest.sessions.filter(s=>s.provider==="claude"&&s.nativeConversationRef).map(s=>s.nativeConversationRef.kind==="id"?s.nativeConversationRef.id:s.nativeConversationRef.path):[],result=restoreWorkspaceFixture(state,workspaceSaves.latest,{daemonAlive:!daemonRestart,missingNativeRefs:missing});if(!result.ok)state.workspaceNotice=result.error;render();if(result.ok&&!state.readerSession)restoreTerminal(state.selected);return result;}
+
+    const product=document.getElementById("product"),tabs=document.getElementById("session-tabs"),grid=document.getElementById("pane-grid"),selector=document.getElementById("scenario-selector"),description=document.getElementById("scenario-description"),notificationDialog=document.getElementById("notification-dialog"),announce=document.getElementById("announcement"),reader=document.getElementById("artifact-reader");
+    function node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+    function button(label,fn,cls){const b=node("button",cls||"",label);b.type="button";b.addEventListener("click",fn);return b;}
+    function dot(status){return node("span","dot "+(/Waiting|attention|Restore pending/.test(status)?"waiting":/Exited|Archived|Finished|Unknown|unknown/.test(status)?"stopped":""));}
+    function say(text){announce.textContent=text;}
+    function rememberScroll(){document.querySelectorAll(".preview-body").forEach(e=>{const s=state.sessions[e.dataset.session];s.scroll[e.dataset.artifact+"@"+e.dataset.revision]=e.scrollTop;});grid.querySelectorAll(".terminal-output").forEach(e=>{state.sessions[e.dataset.session].terminalScroll=e.scrollTop;});}
+    function focusRecord(){const a=document.activeElement;if(!a)return null;const owner=a.closest(".session-pane");return {id:a.id,owner:owner?owner.dataset.owner:null,tag:a.tagName,text:a.textContent,terminal:a.classList.contains("terminal-output"),divider:a.classList.contains("divider"),pairButton:!!a.closest(".pair-title")};}
+    function restoreFocus(f){
+      if(!f||notificationDialog.open)return;const scope=f.owner?grid.querySelector('[data-owner="'+f.owner+'"]'):document;if(!scope)return;
+      let target=f.id?document.getElementById(f.id):null;
+      if(!target&&f.terminal)target=scope.querySelector(".terminal-output");
+      if(!target&&f.divider)target=scope.querySelector(".divider");
+      if(!target&&f.pairButton)target=scope.querySelector(".pair-title button");
+      if(!target)target=Array.from(scope.querySelectorAll("button")).find(b=>b.textContent===f.text&&!b.disabled);
+      if((!target||target.disabled)&&f.owner)target=scope.querySelector(".terminal-output");
+      if(target&&!target.disabled)target.focus({preventScroll:true});
+    }
+    function goSession(key){if(notificationDialog.open)dismissNotification();rememberScroll();if(state.selected!==key&&state.sessions[state.selected].reviewMode)endReview(state,state.selected);selectSession(state,key);render();document.getElementById("tab-"+key).focus({preventScroll:true});say(state.sessions[key].definition.label+" selected. Its terminal and inspector are displayed together.");}
+    function goArtifact(key,id){rememberScroll();const s=state.sessions[key];if(s.reviewMode){selectArtifact(state,key,id);s.reviewNavigated=true;}beginReview(state,key,id,s.viewedRevision[id]||artifacts[id].revision);renderReader();const selected=reader.querySelector('[data-artifact="'+id+'"]');if(selected)selected.focus({preventScroll:true});say(artifacts[id].name+" opened fullscreen for "+s.definition.label);}
+    function returnToTerminal(key){rememberScroll();endReview(state,key);renderReader();restoreTerminal(key);}
+    function restoreTerminal(key){const pane=grid.querySelector('[data-owner="'+key+'"]');if(!pane)return;const output=pane.querySelector(".terminal-output"),s=state.sessions[key];if(output){output.scrollTop=s.terminalScroll;output.focus({preventScroll:true});}}
+    function clearAndRender(fn){const f=focusRecord();rememberScroll();fn();render();restoreFocus(f);}
+    function renderDiagram(owner){
+      const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 600 360");svg.setAttribute("class","diagram");svg.setAttribute("role","img");svg.setAttribute("aria-label","A request passes identity and scope checks before reaching its handler; either check can reject it.");
+      function part(tag,attrs,text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;svg.append(e);return e;}
+      const boxes=[[190,10,220,54,"Request"],[190,100,220,54,"Identity check"],[190,190,220,54,"Scope check"],[190,280,220,54,"Handler"],[10,145,132,54,"Reject"]];
+      part("path",{d:"M300 64 V100 M300 154 V190 M300 244 V280 M190 127 H76 V145 M190 217 H76 V199",class:"edge","stroke-width":"2"});
+      boxes.forEach(([x,y,w,h,t])=>{part("rect",{x,y,width:w,height:h,rx:"7"});part("text",{x:x+w/2,y:y+34,"text-anchor":"middle"},t);});
+      return svg;
+    }
+    function renderFixtureImage(){
+      const stage=node("div","image-stage");const ns="http://www.w3.org/2000/svg";const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 600 310");svg.setAttribute("class","fixture-image");svg.setAttribute("role","img");svg.setAttribute("aria-label","Illustrative route map image: three protected routes connected to an authorization guard.");
+      function item(tag,attrs,text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;svg.append(e);return e;}
+      item("rect",{x:0,y:0,width:600,height:310,rx:8,fill:"#f4f4ed"});
+      item("text",{x:28,y:43,fill:"#30302a","font-size":23,"font-family":"system-ui"},"Protected route map");
+      item("rect",{x:28,y:95,width:176,height:130,rx:8,fill:"#d8e8df"});
+      item("text",{x:116,y:150,fill:"#30302a","font-size":21,"font-family":"system-ui","text-anchor":"middle"},"Authorization");
+      item("text",{x:116,y:181,fill:"#30302a","font-size":21,"font-family":"system-ui","text-anchor":"middle"},"guard");
+      ["/projects/:id","/reports/:id","/settings"].forEach((t,i)=>{const y=80+i*72;item("path",{d:"M204 160 H260 V"+(y+24)+" H302",fill:"none",stroke:"#777a71","stroke-width":2});item("rect",{x:302,y,width:270,height:48,rx:6,fill:"#e6e6dd"});item("text",{x:322,y:y+31,fill:"#30302a","font-size":21,"font-family":"monospace"},t);});
+      item("text",{x:28,y:284,fill:"#6b6e64","font-size":17,"font-family":"system-ui"},"Illustrative SVG artifact");
+      stage.append(svg);return stage;
+    }
+    function renderArtifact(key){
+      const s=state.sessions[key];
+      if(!s.selectedArtifact||!s.definition.artifacts.length){const empty=node("section","section");empty.append(node("h3","","Artifacts"),node("p","count","No artifacts published for this new session. Published outputs will appear here."));return empty;}
+      const a=artifacts[s.selectedArtifact],revision=s.viewedRevision[s.selectedArtifact]||a.revision;
+      const section=node("section","section");
+      const preview=node("article","preview"),toolbar=node("div","preview-toolbar");toolbar.append(node("span","",a.name),node("span","revision",a.type==="Unavailable"?"Saved revision unavailable":a.type+" · immutable revision "+revision));preview.append(toolbar);
+      if(a.type==="PDF"){const next=button(s.pdfPage===1?"Next page":"Previous page",()=>clearAndRender(()=>s.pdfPage=s.pdfPage===1?2:1));toolbar.append(next);}
+      if(s.artifactUpdate&&s.selectedArtifact==="plan"&&revision===3){const update=node("div","revision-banner");update.append(node("span","","Viewing revision 3 · revision 4 available"),button("Open revision 4",()=>clearAndRender(()=>{s.viewedRevision.plan=4;if(s.reviewMode)s.reviewNavigated=true;})));preview.append(update);}
+      const body=node("div","preview-body");body.dataset.session=key;body.dataset.artifact=s.selectedArtifact;body.dataset.revision=revision;
+      if(a.type==="Unavailable"){body.append(node("h4","",a.title),node("p","","The exact saved revision is not available. No other file was opened."),node("pre","operation",a.savedRevisionId));}
+      else if(a.type==="Markdown"){
+        body.append(node("h4","",a.title),node("p","",a.intro));const ul=node("ul");a.items.forEach(t=>ul.append(node("li","",t)));if(revision===4)ul.append(node("li","","Record the exact revision reviewed before approval."));body.append(ul);
+      } else if(a.type==="Diff"||a.type==="Text"){
+        body.append(node("h4","",a.title));const pre=node("pre");a.lines.forEach(([cls,text])=>pre.append(node("span","diff-line "+cls,text||" ")));body.append(pre);
+      } else if(a.type==="Diagram"){body.append(node("h4","",a.title),renderDiagram(key));}
+      else if(a.type==="Image"){body.append(node("h4","",a.title),renderFixtureImage(),node("div","preview-disclaimer","Embedded SVG fixture. Product image viewers also support raster formats."));}
+      else if(a.type==="PDF"){
+        const sheet=node("div","pdf-sheet");sheet.append(node("h4","","Authorization review"),node("div","pdf-rule"),node("p","","Page "+s.pdfPage+" of 2"));
+        sheet.append(node("h4","",s.pdfPage===1?"Scope and contract":"Verification evidence"),node("p","",s.pdfPage===1?"Review the identity classification and project-scope checks on protected routes.":"The recorded checks cover rejected identities, absent scope, and denied handler execution."),node("div","pdf-footer","Illustrative report · page "+s.pdfPage));
+        body.append(sheet,node("div","preview-disclaimer","Representative PDF page layout. This gallery does not parse or render a PDF file."));
+      }
+      body.addEventListener("scroll",()=>{s.scroll[s.selectedArtifact+"@"+revision]=body.scrollTop;});preview.append(body);section.append(preview);
+      requestAnimationFrame(()=>{body.scrollTop=s.scroll[s.selectedArtifact+"@"+revision]||0;});return section;
+    }
+    function dismissNotification(){const notice=state.notification;notificationDialog.close();state.notification=null;if(notice){const owner=state.sessions[notice.source];if(owner&&owner.definition.id===notice.sessionId&&owner.runEpoch===notice.runEpoch)restoreTerminal(notice.source);}say("Notice dismissed. Any response belongs in the native terminal.");}
+    function renderNotification(){const notice=state.notification;if(!notice){if(notificationDialog.open)notificationDialog.close();return;}const owner=state.sessions[notice.source];if(!owner||owner.definition.id!==notice.sessionId||owner.runEpoch!==notice.runEpoch){state.notification=null;if(notificationDialog.open)notificationDialog.close();return;}document.getElementById("notification-owner").textContent=owner.definition.label;document.getElementById("notification-message").textContent=notice.message;if(!notificationDialog.open)notificationDialog.show();restoreTerminal(notice.source);const pane=grid.querySelector('[data-owner="'+notice.source+'"]');if(pane&&typeof pane.scrollIntoView==="function")pane.scrollIntoView({block:"nearest"});}
+    function renderQueue(key){
+      const s=state.sessions[key];if(!s.queue.length)return null;
+      const a=s.queue[0],card=node("div","queue-card");card.append(node("h3","","Prompt queue"),node("p","",a.template),node("span","small",a.reason));
+      if(a.state==="queued"){
+        const eligibility=node("p","",s.manualDraft?"Waiting for you to finish input.":canDispatch(s)?"Ready for the next prompt.":"Waiting for the agent.");eligibility.dataset.queueEligibility=key;card.append(eligibility);
+        const b=button("Deliver queued prompt",()=>clearAndRender(()=>{if(!canDispatch(s))return;a.state="accepted";s.logs.push(["","› "+a.text],["command","Addressing the review findings…"]);s.status="Working";s.activity="Addressing review findings";}),"primary");b.disabled=!canDispatch(s);const actions=node("div","card-actions");actions.append(b);card.append(actions);
+      } else if(a.state==="delivery_uncertain"){
+        card.append(node("p","","Delivery uncertain. Agent acceptance has not been confirmed. The action will not be automatically resent."));
+        const actions=node("div","card-actions");actions.append(button("Reconcile delivery",()=>clearAndRender(()=>{a.state="accepted";s.status="Working";s.activity="Correlated agent receipt found";s.logs.push(["command","Matched fixture native message msg-review-17 to this action's submitted content digest."]);})));card.append(actions);
+      } else card.append(node("p","",a.state==="accepted"?"Accepted by the agent · one action recorded.":a.state==="cancelled"?"Cancelled before delivery · the agent exited.":"Current action state: "+a.state));
+      return card;
+    }
+    function renderMissing(key){
+      const s=state.sessions[key];if(!s.missingArtifact)return null;
+      const card=node("div","missing-card");card.append(node("h3","","Required artifact missing"),node("p","","verification-report.md has not been published for this task."));
+      const actions=node("div","card-actions");actions.append(button("Request artifact",()=>clearAndRender(()=>{s.missingArtifact=false;s.queue.push({id:"act-report",template:"Publish verification report",state:"queued",reason:"Required task artifact missing",text:"Publish verification-report.md with check results and unresolved failures for the current task."});})));card.append(actions);return card;
+    }
+    function renderArtifactTabs(key,inReader){
+      const s=state.sessions[key],nav=node("nav","artifact-tabs "+(inReader?"reader-artifact-tabs":"terminal-artifact-tabs"));nav.dataset.session=key;nav.setAttribute("aria-label",s.definition.label+" terminal and artifacts");
+      const terminal=button("Terminal",()=>inReader?returnToTerminal(key):restoreTerminal(key),"artifact-tab");terminal.setAttribute("aria-pressed",String(!inReader));nav.append(terminal);
+      s.definition.artifacts.forEach(id=>{const a=artifacts[id],revision=s.viewedRevision[id]||a.revision,b=button("",()=>goArtifact(key,id),"artifact-tab");b.dataset.artifact=id;b.dataset.revision=revision;b.setAttribute("aria-pressed",String(!!inReader&&s.selectedArtifact===id));b.append(node("span","",a.name),node("span","tab-revision","v"+revision+(s.artifactUpdate&&id==="plan"&&revision===3?" · updated":"")));nav.append(b);});
+      if(s.missingArtifact){const missing=button("verification-report.md · missing",()=>{},"artifact-tab");missing.disabled=true;nav.append(missing);}return nav;
+    }
+    function renderReader(){
+      const key=state.readerSession;reader.hidden=!key;document.body.classList.toggle("reader-open",!!key);document.querySelector(".design-shell").inert=!!key;reader.replaceChildren();if(!key)return;
+      const s=state.sessions[key],header=node("header","reader-header"),owner=node("div","reader-owner"),heading=node("h2","reader-heading",s.definition.label+" · "+artifacts[s.selectedArtifact].name);heading.tabIndex=-1;owner.append(heading,node("p","",s.definition.id+" · run "+s.runEpoch+" · "+s.definition.task));header.append(owner);
+      header.append(button("Return to terminal",()=>returnToTerminal(key)),button("Close",()=>returnToTerminal(key)));const content=node("div","reader-content");content.append(renderArtifact(key));reader.append(header,renderArtifactTabs(key,true),content);reader.dataset.session=key;
+    }
+    function renderServiceInfo(key){const s=state.sessions[key],section=node("section","service-section");section.append(node("h3","","Service health"));const rows=[["Terminal connection",s.connection==="live"?"Connected":s.connection==="catching_up"?"Catching up":s.connection==="restore_pending"?"Pending restore":"Recovery unavailable"],["Agent process",s.processState],["Terminal access",s.leaseMode==="observer"?"Read only":"This window"],["Automation",s.manualDraft||s.otherDraft?"Waiting for user input":s.queue.length?"Queue active":"Idle"]];const jobs=state.automationJobs.filter(j=>j.source===key&&j.runEpoch===s.runEpoch);if(jobs.length)rows.push(["Program jobs",jobs.filter(j=>j.state==="running").length+" running · "+jobs.filter(j=>j.state==="succeeded").length+" completed"]);rows.forEach(([k,v])=>{const row=node("div","service-row");row.append(node("span","",k),node("span","",v));section.append(row);});return section;}
+    function toolInput(id,value,change,type){const input=node("input");input.id=id;input.type=type||"text";input.value=value;input.addEventListener("input",()=>change(input.value));return input;}
+    function toolSelect(id,options,value,change){const select=node("select");select.id=id;options.forEach(([v,t])=>{const option=node("option","",t);option.value=v;select.append(option);});select.value=value;select.addEventListener("change",()=>change(select.value));return select;}
+    function toolField(label,control,hint){const wrap=node("div","tool-field"),l=node("label","",label);l.htmlFor=control.id;wrap.append(l,control);if(hint)wrap.append(node("small","",hint));return wrap;}
+    function toolCheck(id,label,checked,change){const l=node("label","tool-check"),input=node("input");input.type="checkbox";input.id=id;input.checked=checked;input.addEventListener("change",()=>change(input.checked));l.append(input,node("span","",label));return l;}
+    function detailsList(rows){const list=node("dl","detail-grid");rows.forEach(([k,v])=>list.append(node("dt","",k),node("dd","",v)));return list;}
+    function openTools(kind){clearAndRender(()=>{state.toolPanel=kind;state.toolMessage="";if(kind==="rules")cancelRuleFixture(state);});const h=document.getElementById("tools-title");if(h)h.focus({preventScroll:true});}
+    function openRuleEditor(id){clearAndRender(()=>{editRuleFixture(state,id);state.toolMessage="";});const name=document.getElementById("rule-name");if(name)name.focus({preventScroll:true});}
+    function ruleSourceLabel(rule){const key=ruleSourceKeyFixture(state,rule.source);return rule.source.kind==="all_sessions"?"All sessions":key?state.sessions[key].definition.label:rule.source.sessionId;}
+    function ruleReadableText(rule){return "If "+summarizeRuleGroupFixture(rule.when)+(rule.unless?"\nExcept if "+summarizeRuleGroupFixture(rule.unless):"\nNo exceptions")+"\n"+(rule.caseSensitive?"Case sensitive":"Ignore case")+" · "+(rule.stopProcessing?"Stop after an accepted action":"Continue to later rules");}
+    function refreshRuleReadable(rule){const summary=document.getElementById("rule-readable-summary");if(summary)summary.textContent=ruleReadableText(rule);if(state.ruleSimulation&&state.ruleSimulation.draft){state.ruleSimulation.evaluation=null;const evaluation=document.getElementById("rule-test-evaluation");if(evaluation)evaluation.replaceChildren(node("p","","Draft changed. Check conditions again."));}}
+    function renderRuleGroupEditor(rule,group,section,depth,parent){
+      const box=node("section","rule-group");box.id="rule-group-"+group.id;box.dataset.groupId=group.id;box.dataset.groupSection=section;box.setAttribute("aria-label",(section==="when"?"Conditions":"Exceptions")+" group, level "+depth);
+      const heading=node("div","rule-group-heading");heading.append(toolField("Match",toolSelect("rule-match-"+group.id,[["all","ALL conditions (AND)"],["any","ANY condition (OR)"]],group.match,v=>{group.match=v;refreshRuleReadable(rule);})),node("span","rule-limit","Group level "+depth+" of 3"));
+      if(parent)heading.append(button("Remove group",()=>clearAndRender(()=>{parent.children.splice(parent.children.indexOf(group),1);}),"remove-group"));
+      if(!parent&&section==="unless")heading.append(button("Remove exceptions",()=>clearAndRender(()=>rule.unless=null),"remove-exceptions"));box.append(heading);
+      if(!group.children.length)box.append(node("p","rule-limit","This group needs a condition or another group before it can be saved."));
+      group.children.forEach(condition=>{
+        if(condition.kind==="group"){box.append(renderRuleGroupEditor(rule,condition,section,depth+1,group));return;}
+        const validFields=ruleFieldsForTrigger(rule.trigger),compatible=validFields.includes(condition.field),row=node("div","rule-condition"+(compatible?"":" invalid"));row.dataset.conditionId=condition.id;
+        const fields=validFields.map(field=>[field,ruleFieldLabels[field]]);if(!compatible)fields.unshift([condition.field,ruleFieldLabels[condition.field]+" (unavailable for this event)"]);
+        row.append(toolField("Field",toolSelect("rule-field-"+condition.id,fields,condition.field,v=>clearAndRender(()=>{condition.field=v;if(!ruleOperatorsForField(v).includes(condition.operator))condition.operator="equals";if(["is_empty","is_not_empty"].includes(condition.operator))delete condition.value;else if(v==="provider"&&!Object.keys(sessionDefinitions).includes(condition.value))condition.value="codex";else if(typeof condition.value!=="string")condition.value="";}))));
+        row.append(toolField("Operator",toolSelect("rule-operator-"+condition.id,ruleOperatorsForField(condition.field).map(operator=>[operator,ruleOperatorLabels[operator]]),condition.operator,v=>clearAndRender(()=>{condition.operator=v;if(["is_empty","is_not_empty"].includes(v))delete condition.value;else if(condition.value===undefined)condition.value=condition.field==="provider"?"codex":"";}))));
+        if(["is_empty","is_not_empty"].includes(condition.operator))row.append(node("span","unary-value","No value required"));
+        else {const input=condition.field==="provider"?toolSelect("rule-value-"+condition.id,Object.entries(sessionDefinitions).map(([key,definition])=>[key,definition.agent]),condition.value,v=>{condition.value=v;refreshRuleReadable(rule);}):toolInput("rule-value-"+condition.id,condition.value||"",v=>{condition.value=v;refreshRuleReadable(rule);});const valueField=toolField("Value",input,condition.field==="artifact_type"?"MIME type, for example text/markdown":undefined);valueField.classList.add("condition-value");row.append(valueField);}
+        const remove=button("Remove",()=>clearAndRender(()=>group.children.splice(group.children.indexOf(condition),1)),"remove-condition");remove.setAttribute("aria-label","Remove condition "+condition.id);row.append(remove);box.append(row);
+      });
+      const actions=node("div","tool-actions"),addCondition=button("Add condition",()=>clearAndRender(()=>addRuleConditionFixture(rule,group)),"add-condition"),addGroup=button("Add group",()=>clearAndRender(()=>addRuleGroupFixture(rule,group)),"add-group");addCondition.disabled=ruleLeafCountFixture(rule)>=24;addGroup.disabled=depth>=3||ruleLeafCountFixture(rule)>=24;actions.append(addCondition,addGroup);box.append(actions);return box;
+    }
+    function resetRuleTestExample(rule,test,sample){
+      const sourceKey=ruleSourceKeyFixture(state,rule.source)||state.selected,other=Object.keys(state.sessions).find(key=>key!==sourceKey)||sourceKey,positive=[];let exact=null,artifactName="report.md",artifactType="text/markdown";
+      walkRuleTreeFixture(rule.when,condition=>{if(condition.kind!=="condition"||typeof condition.value!=="string")return;if(condition.field==="output_text"&&["contains","equals","starts_with","ends_with"].includes(condition.operator)){positive.push(condition.value);if(condition.operator==="equals")exact=condition.value;}if(condition.field==="artifact_name"&&["contains","equals"].includes(condition.operator))artifactName=condition.value;if(condition.field==="artifact_type"&&condition.operator==="equals")artifactType=condition.value;});
+      let text=exact===null?positive.join(" · ")||"Agent output":exact;
+      if(sample==="no_match")text="Still working; no configured completion marker.";
+      if(sample==="exception"&&rule.unless)walkRuleTreeFixture(rule.unless,condition=>{if(condition.kind==="condition"&&condition.field==="output_text"&&["contains","equals"].includes(condition.operator))text+=" "+condition.value;});
+      Object.assign(test,{sample,sourceKey:sample==="other_source"?other:sourceKey,text,artifactName,artifactType,outputTextState:sample==="partial"?"partial":sample==="truncated"?"truncated":sample==="missing"?"unavailable":"complete",textProvided:sample!=="missing",eventRevision:(test.eventRevision||0)+1,result:null,evaluation:null});
+    }
+    function ruleTestEvent(rule,test){const source=state.sessions[test.sourceKey],fields={provider:source.providerKey,session_name:source.definition.label,working_directory:source.workingDirectory};if(rule.trigger==="terminal_output"&&test.textProvided)fields.output_text=test.text;if(rule.trigger==="artifact_published"){fields.artifact_name=test.artifactName;fields.artifact_type=test.artifactType;}return captureRuleEventFixture(state,{id:"example-"+rule.id+"-"+test.eventRevision,eventType:test.sample==="program_log"?"program_log":rule.trigger,source:test.sourceKey,sourceSessionId:source.definition.id,runEpoch:source.runEpoch,recordScope:rule.recordScope,fields,outputTextState:test.outputTextState});}
+    function renderRuleEvaluation(rule,evaluation){const box=node("div","rule-evaluation");box.id="rule-test-evaluation";box.setAttribute("role","status");box.append(node("p","",evaluation.reason));const items={};[rule.when,rule.unless].forEach(group=>walkRuleTreeFixture(group,item=>items[item.id]=item));let section=null;evaluation.rows.forEach(result=>{if(result.section!==section){section=result.section;box.append(node("h4","",section==="when"?"If":"Except if"));}const row=node("div","rule-evaluation-row"),item=items[result.id];row.dataset.result=result.result;if(result.kind==="condition")row.dataset.conditionId=result.id;else row.dataset.groupId=result.id;row.style.marginLeft=result.depth*14+"px";const label=result.kind==="group"?(item.match==="all"?"ALL (AND)":"ANY (OR)"):summarizeRuleGroupFixture(item);row.append(node("span","",label+(result.result==="unknown"&&result.reason?" — "+result.reason:"")),node("span","rule-result "+result.result,result.result==="true"?"MATCH":result.result==="false"?"NO MATCH":"UNKNOWN"));box.append(row);});return box;}
+    function renderRuleSimulation(rule){
+      const test=state.ruleSimulation,box=node("section","rule-test"),signature=JSON.stringify([rule.trigger,rule.recordScope,rule.source,rule.when,rule.unless,rule.caseSensitive]);if(!test.eventRevision)resetRuleTestExample(rule,test,"match");if(test.signature!==signature){test.evaluation=null;test.result=null;test.signature=signature;}
+      box.append(node("h3","",test.draft?"Check unsaved conditions":"Test rule"),node("p","",test.draft?"Check the current draft without saving it or running an action. This sample belongs only to the rule test.":"Check conditions evaluates only this rule and changes no terminal, queue, or job. Simulate event demonstrates its action locally."));
+      const controls=node("div","test-controls"),samples=[["match","Rule example"],["no_match","Unrelated output"],["other_source","Same text, another session"],["exception","Example with exception text"],["program_log","Program log (excluded)"],["partial","Incomplete terminal record"],["truncated","Truncated terminal record"],["missing","Missing terminal text"],["custom","Custom sample"]];
+      const editSample=fn=>{fn();test.eventRevision++;test.sample="custom";test.result=null;test.evaluation=null;const picker=document.getElementById("rule-test-sample"),evaluation=document.getElementById("rule-test-evaluation"),previousAction=document.getElementById("rule-test-action-result");if(picker)picker.value="custom";if(evaluation)evaluation.replaceChildren(node("p","","Sample changed. Check conditions again."));if(previousAction)previousAction.textContent="Sample changed; the previous simulation used an earlier event.";};
+      controls.append(toolField("Example event",toolSelect("rule-test-sample",samples,test.sample,v=>clearAndRender(()=>resetRuleTestExample(rule,test,v)))),toolField("Event source",toolSelect("rule-test-source",Object.entries(state.sessions).map(([key,source])=>[key,source.definition.label]),test.sourceKey,v=>clearAndRender(()=>editSample(()=>test.sourceKey=v)))));box.append(controls);
+      if(rule.trigger==="terminal_output"){const sample=node("textarea");sample.id="rule-test-output";sample.value=test.text;sample.addEventListener("input",()=>editSample(()=>{test.text=sample.value;test.textProvided=true;}));const output=toolField("Sample terminal output (test only)",sample,"One captured "+(rule.recordScope==="logical_line"?"logical line":"output block")+". This is test data, not input to the agent.");output.classList.add("test-output");box.append(output,toolField("Text completeness",toolSelect("rule-test-output-state",[["complete","Complete"],["partial","Incomplete"],["truncated","Truncated"],["unavailable","Unavailable"]],test.outputTextState,v=>clearAndRender(()=>editSample(()=>{test.outputTextState=v;test.textProvided=v!=="unavailable";})))));}
+      else box.append(toolField("Sample artifact name",toolInput("rule-test-artifact-name",test.artifactName,v=>editSample(()=>test.artifactName=v))),toolField("Sample MIME type",toolInput("rule-test-artifact-type",test.artifactType,v=>editSample(()=>test.artifactType=v))));
+      const actions=node("div","tool-actions"),check=button("Check conditions",()=>clearAndRender(()=>{test.signature=JSON.stringify([rule.trigger,rule.recordScope,rule.source,rule.when,rule.unless,rule.caseSensitive]);test.evaluation=evalRuleFixture(state,rule,ruleTestEvent(rule,test));test.result=null;}),"primary"),simulate=button("Simulate event",()=>clearAndRender(()=>{const event=ruleTestEvent(rule,test);test.evaluation=evalRuleFixture(state,rule,event);test.result=simulateRuleEventFixture(state,rule.id,event);}));check.id="rule-test-conditions";simulate.id="rule-simulate-event";actions.append(check);if(!test.draft)actions.append(simulate);actions.append(button("Close test",()=>clearAndRender(()=>state.ruleSimulation=null)));box.append(actions);
+      if(test.evaluation)box.append(renderRuleEvaluation(rule,test.evaluation));
+      if(test.result){const status=node("p","",test.result.message);status.id="rule-test-action-result";status.setAttribute("role","status");box.append(status);if(test.result.jobId){const job=state.automationJobs.find(j=>j.id===test.result.jobId);if(job&&job.state==="running")actions.append(button("Simulate completion",()=>clearAndRender(()=>{completeProgramJobFixture(state,job.id);const source=state.sessions[job.source];test.result={status:"succeeded",jobId:job.id,message:"Simulated program finished. Its output log is in "+(source?source.definition.label:job.sourceSessionId)+" artifact tabs."};})));}}
+      box.append(node("p","dim",test.draft?"Checking does not save this draft, send terminal input, or run an action.":"No live process or classifier runs here. Repeating the same simulated event cannot create another action. The real rule list evaluates events from top to bottom."));return box;
+    }
+    function renderRuleList(container){
+      const list=node("section","rules-list"),header=node("div","rules-header"),add=button("Add rule",()=>openRuleEditor(null),"primary");add.id="add-rule";header.append(node("h3","","Rules ("+state.rules.length+")"),add);list.append(header,node("p","rules-order-note","Run enabled rules from top to bottom. A rule can stop later rules after its action is accepted."));
+      if(!state.rules.length)list.append(node("p","rules-empty","No automation rules yet. Add a rule to choose a source, trigger, and action."));
+      state.rules.forEach((r,index)=>{const row=node("article","rule-row"),heading=node("div","rule-header"),actions=node("div","rule-actions"),toggle=node("label","rule-toggle"),input=node("input");row.dataset.ruleId=r.id;input.type="checkbox";input.id="rule-enable-"+r.id;input.checked=r.enabled;input.setAttribute("role","switch");input.setAttribute("aria-checked",String(r.enabled));input.setAttribute("aria-label","Enable "+r.name);input.addEventListener("change",()=>clearAndRender(()=>{setRuleEnabledFixture(state,r.id,input.checked);state.toolMessage="";}));toggle.append(input,node("span","",r.enabled?"On":"Off"));
+        const edit=button("Edit",()=>openRuleEditor(r.id)),remove=button("Delete",()=>{clearAndRender(()=>{deleteRuleFixture(state,r.id);state.toolMessage="Deleted “"+r.name+"”.";});const next=container.querySelector(".rule-row button")||document.getElementById("add-rule");if(next)next.focus({preventScroll:true});});edit.setAttribute("aria-label","Edit "+r.name);remove.setAttribute("aria-label","Delete "+r.name);actions.append(toggle,edit,button("Test rule",()=>clearAndRender(()=>state.ruleSimulation={ruleId:r.id,sample:"match",result:null})),remove);
+        const order=node("span","rule-order"),up=button("Up",()=>clearAndRender(()=>moveRuleFixture(state,r.id,"up"))),down=button("Down",()=>clearAndRender(()=>moveRuleFixture(state,r.id,"down")));up.id="rule-up-"+r.id;down.id="rule-down-"+r.id;up.disabled=index===0;down.disabled=index===state.rules.length-1;up.setAttribute("aria-label","Move "+r.name+" up");down.setAttribute("aria-label","Move "+r.name+" down");order.append(up,down);actions.append(order);heading.append(node("h3","",(index+1)+". "+r.name),actions);row.append(heading);
+        const summary=node("div","rule-summary"),target=state.sessions[r.target],action=r.actionType==="notify_terminal"?"Show popup and switch to source terminal":r.actionType==="program"?"Run program · "+r.program.executable+" "+JSON.stringify(r.program.args):"Send agent prompt → "+(target?target.definition.label:r.target)+" · "+(r.template==="address_review"?"Address review findings":"Publish verification report");summary.append(node("span","","Watch: "+ruleSourceLabel(r)),node("span","","When: "+(r.trigger==="artifact_published"?"Artifact published":r.recordScope==="logical_line"?"Terminal output · logical line":"Terminal output · captured block")),node("span","rule-expression","If "+summarizeRuleGroupFixture(r.when)));if(r.unless)summary.append(node("span","rule-expression","Except if "+summarizeRuleGroupFixture(r.unless)));summary.append(node("span","","Do this: "+action),node("span","",r.stopProcessing?"Stop processing further rules":"Continue to later rules"),node("span","",r.caseSensitive?"Case sensitive":"Ignore case"),node("span","","Jev: "+(r.jevEnabled?"On":"Off")));row.append(summary);if(state.ruleSimulation&&state.ruleSimulation.ruleId===r.id)row.append(renderRuleSimulation(r));list.append(row);
+      });container.append(list);
+    }
+    function renderTools(){
+      const container=document.getElementById("workspace-tools");container.hidden=!state.toolPanel;container.replaceChildren();if(!state.toolPanel)return;
+      const titles={launch:"New session",rules:state.editingRuleId?(state.editingRuleId==="new"?"Add rule":"Edit rule"):"Automation",lifecycle:"Session lifecycle",diagnostics:"Diagnostics and storage"};
+      const descriptions={launch:"Choose an agent and working directory, then work directly in its terminal.",rules:state.editingRuleId?"Choose what to watch, combine conditions, add exceptions, then choose an action.":"Rules work like mailbox rules: conditions, exceptions, and an action. Enabled rules run from top to bottom. Jev is optional.",lifecycle:"The view, live process, and retained session record have distinct lifetimes.",diagnostics:"Understand this session's recoverability and storage bounds without exposing credentials or raw classified input."};
+      const header=node("div","tools-header"),copy=node("div","tools-heading"),heading=node("h2","",titles[state.toolPanel]);heading.id="tools-title";heading.tabIndex=-1;copy.append(heading,node("p","",descriptions[state.toolPanel]));header.append(copy,button("Close",()=>clearAndRender(()=>state.toolPanel=null)));container.append(header);
+      const shortcuts=node("div","tool-actions");[["rules","Automation"],["lifecycle","Lifecycle"],["diagnostics","Diagnostics"]].forEach(([id,label])=>{const b=button(label,()=>openTools(id));b.setAttribute("aria-pressed",String(id===state.toolPanel));shortcuts.append(b);});
+      if(state.toolMessage){const notice=node("p","tools-notice",state.toolMessage);notice.setAttribute("role","status");container.append(notice);}
+      if(state.toolPanel==="rules"&&!state.editingRuleId){renderRuleList(container);container.append(shortcuts);return;}
+      const layout=node("div","tools-grid"+(state.toolPanel==="rules"?" rule-editor":"")),left=node("div"),right=node("div","tool-detail");layout.append(left);if(state.toolPanel==="launch")left.classList.add("full");else layout.append(right);container.append(layout);
+      if(state.toolPanel==="launch"){
+        const d=state.launchDraft;
+        left.append(toolField("Agent",toolSelect("launch-agent",Object.entries(sessionDefinitions).map(([k,v])=>[k,v.agent]),d.agent,v=>d.agent=v)),toolField("Working directory",toolInput("launch-cwd",d.cwd,v=>d.cwd=v),"Project: software-factory"));
+        const actions=node("div","tool-actions");actions.append(button("Start session",()=>{const result=launchFixture(state,d);if(!result.ok){state.toolMessage=result.error;render();return;}render();restoreTerminal(result.key);say("A local fixture session and its paired panel were created. No program was launched.");},"primary"));left.append(actions);
+      } else if(state.toolPanel==="rules"){
+        const r=state.ruleDraft,draft=r,sessionOptions=Object.entries(state.sessions).map(([k,v])=>[k,v.definition.label+" / "+v.definition.id]);
+        left.append(toolField("Rule name",toolInput("rule-name",r.name,v=>draft.name=v)),toolField("Watch",toolSelect("rule-source",[["all","All sessions"]].concat(sessionOptions),r.source.kind==="all_sessions"?"all":ruleSourceKeyFixture(state,r.source),v=>clearAndRender(()=>draft.source=ruleSourceFixture(state,v)))),toolField("When",toolSelect("rule-trigger",[["terminal_output","Terminal output arrives"],["artifact_published","Artifact is published"]],r.trigger,v=>clearAndRender(()=>{draft.trigger=v;if(v==="terminal_output")draft.recordScope="output_block";else delete draft.recordScope;state.toolMessage="Check the conditions below: fields must be available for the selected event.";}))));
+        if(r.trigger==="terminal_output")left.append(toolField("Check one",toolSelect("rule-record-scope",[["output_block","Captured output block"],["logical_line","Complete logical line"]],r.recordScope,v=>clearAndRender(()=>draft.recordScope=v)),"Each condition checks the same new output record. Earlier scrollback is not combined with it."));
+        const conditions=node("section","rule-editor-section"),exceptions=node("section","rule-editor-section");conditions.append(node("h3","","If"),renderRuleGroupEditor(r,r.when,"when",1,null));exceptions.append(node("h3","","Except if"));
+        if(r.unless)exceptions.append(renderRuleGroupEditor(r,r.unless,"unless",1,null));else {const addException=button("Add exceptions",()=>clearAndRender(()=>{r.unless=ruleGroup(nextRuleNodeIdFixture(r,"exceptions"),"any",[]);addRuleConditionFixture(r,r.unless);}));addException.id="rule-add-exceptions";addException.disabled=ruleLeafCountFixture(r)>=24;exceptions.append(node("p","rule-limit","No exceptions. Add a condition or group that should prevent this rule from running."),addException);}
+        left.append(conditions,exceptions,node("p","rule-limit",ruleLeafCountFixture(r)+" of 24 conditions · maximum 3 group levels"),toolCheck("rule-case-sensitive","Case sensitive",r.caseSensitive,v=>{draft.caseSensitive=v;refreshRuleReadable(r);}),node("h3","rule-editor-section","Do this"),toolField("Action",toolSelect("rule-action-type",[["prompt","Send agent prompt"],["program","Run program"],["notify_terminal","Show popup and switch to terminal"]],r.actionType,v=>clearAndRender(()=>draft.actionType=v))));
+        if(r.actionType==="prompt")left.append(toolField("Target agent session",toolSelect("rule-target",sessionOptions,r.target,v=>draft.target=v)),toolField("Registered prompt",toolSelect("rule-template",[["address_review","Address review findings"],["publish_report","Publish verification report"]],r.template,v=>draft.template=v)));
+        else if(r.actionType==="program")left.append(toolField("Executable",toolInput("rule-program-executable",r.program.executable,v=>draft.program.executable=v),"For a script, choose its interpreter, such as python3, and put the script path in Arguments."),toolField("Arguments (JSON array)",toolInput("rule-program-args",r.programArgsText,v=>draft.programArgsText=v),"Separate argument strings are passed directly; no shell command is assembled."),toolField("Working directory",toolInput("rule-program-cwd",r.program.cwd,v=>draft.program.cwd=v)),toolField("Timeout (seconds)",toolInput("rule-program-timeout",r.program.timeoutSeconds,v=>draft.program.timeoutSeconds=Number(v),"number"),"1–3600 seconds. Runs as a separate job associated with the source session."));
+        if(r.actionType==="notify_terminal")left.append(node("p","count","Shows a notification and focuses the triggering source terminal. Answers and approvals stay in the native terminal."));
+        left.append(toolCheck("rule-stop-processing","Stop processing further rules",r.stopProcessing,v=>{draft.stopProcessing=v;refreshRuleReadable(r);}),toolCheck("rule-enabled","Enable this rule",r.enabled,v=>draft.enabled=v));
+        const readable=node("p","rule-readable",ruleReadableText(r));readable.id="rule-readable-summary";right.append(node("h3","","Rule summary"),readable,node("p","","Every condition and exception uses the same captured event. Missing or incomplete text cannot prove that a phrase is absent. An unknown exception suppresses the action."),node("h3","","Optional Jev classifier"),toolCheck("jev-enabled","Use Jev after the conditions match",r.jevEnabled,v=>draft.jevEnabled=v),node("p","","Leave Jev off for deterministic rules. A pending classifier pauses this event’s rule processing."),toolField("Confidence threshold",toolInput("jev-confidence",r.confidence,v=>draft.confidence=Number(v),"number")),toolField("Credential reference",toolSelect("jev-credential",[["none","No credential selected"],["demo-reference","Saved reference · demo only"]],r.credential,v=>draft.credential=v)),node("p","","This gallery does not contact a classifier. Program jobs run separately; their output becomes an artifact."));
+        const actions=node("div","tool-actions"),testDraft=button("Test draft",()=>clearAndRender(()=>state.ruleSimulation={ruleId:r.id||"draft",draft:true,sample:"match",result:null}));testDraft.id="rule-test-draft";actions.append(button("Save rule",()=>{if(draft.actionType==="program"){try{draft.program.args=JSON.parse(draft.programArgsText);}catch{state.toolMessage="Arguments must be a JSON array of strings.";render();return;}}if(!saveRuleFixture(state,draft)){const valid=validateRuleTreeFixture(draft);state.toolMessage=valid.ok?"Check the rule name, source, action, and program fields. The saved rule must fit within 64 KiB; program timeout is 1–3600 seconds.":valid.error;}else {cancelRuleFixture(state);state.toolMessage="Rule saved.";}render();},"primary"),testDraft,button("Cancel",()=>clearAndRender(()=>{cancelRuleFixture(state);state.toolMessage="";})));left.append(actions);if(state.ruleSimulation&&state.ruleSimulation.draft)left.append(renderRuleSimulation(r));
+      } else if(state.toolPanel==="lifecycle"){
+        const s=state.sessions[state.selected];left.append(node("h3","",s.definition.label),detailsList([["Session",s.definition.id],["Generation",String(s.runEpoch)],["Process",s.processState],["View",s.viewClosed?"Closed":"Open"],["Artifacts",s.definition.artifacts.length+" retained fixture files"]]));
+        right.append(node("h3","","Choose the lifetime to change"),node("p","","Close view removes only this presentation. Stop targets the current process generation. Archive requires observed exit and retains its historical artifacts."));
+        const actions=node("div","tool-actions"),close=button(s.viewClosed?"Reopen view":"Close view",()=>clearAndRender(()=>s.viewClosed=!s.viewClosed)),stop=button("Stop agent",()=>clearAndRender(()=>{stopFixture(state,state.selected);state.toolMessage="Stop requested for this generation. Waiting for observed exit; Archive is still unavailable.";})),archive=button("Archive session",()=>clearAndRender(()=>{archiveFixture(state,state.selected);state.toolMessage="Session archived. Artifacts and history remain available.";}));stop.disabled=s.processState!=="running";archive.disabled=!["exited","interrupted","launch_failed"].includes(s.processState);actions.append(close,stop,archive);
+        if(s.processState==="stopping")actions.append(button("Simulate observed exit",()=>clearAndRender(()=>{observeExitFixture(state,state.selected);state.toolMessage="Exit observed in the fixture. Archive is now available.";}),"primary"));right.append(actions);
+      } else if(state.toolPanel==="diagnostics"){
+        const d=state.diagnostics,s=state.sessions[state.selected];left.append(node("h3","","Replay and session state"),detailsList([["Session",s.definition.id+" / run "+s.runEpoch],["Agent process",s.processState],["Viewer",s.connection],["Retained stream","Sequences 1–762 / 108 MiB fixture"],["Complete prefix",s.connection==="recovery_unavailable"?"Missing · restoration unavailable":"Available in fixture"],["Snapshot support","No snapshot path assumed"],["Compatibility","Origin-aware terminal adapter gate not exercised"]]));
+        right.append(node("h3","","Storage budgets"),toolField("Replay budget (MiB)",toolInput("budget-replay",d.replayMiB,v=>d.pendingReplayMiB=Number(v),"number"),"Fixture configuration. Prefix eviction can prevent a new viewer from restoring a terminal."),toolField("Artifact budget (MiB)",toolInput("budget-artifacts",d.artifactMiB,v=>d.pendingArtifactMiB=Number(v),"number")),node("p","","Illustrative usage: replay 108 MiB; artifacts 64 MiB. These are sample values, not product defaults or live measurements."));
+        const actions=node("div","tool-actions");actions.append(button("Save budgets",()=>clearAndRender(()=>{state.toolMessage=saveBudgetFixture(state,d.pendingReplayMiB,d.pendingArtifactMiB)?"Fixture budgets saved. No replay or artifact data was evicted.":"Use replay 64–8192 MiB and artifacts 256–32768 MiB for this fixture.";})),button("Show diagnostic summary",()=>clearAndRender(()=>state.toolMessage="Diagnostic fixture: direct PTY ownership, complete prefix present, no daemon restart recovery, capability gates unexecuted. No credentials or raw classifier input are included.")));right.append(actions);
+      }
+      container.append(shortcuts);
+    }
+    function renderPane(key){
+      const s=state.sessions[key],d=s.definition,pane=node("section","session-pane");pane.dataset.owner=key;pane.setAttribute("aria-label",d.label+" terminal and inspector");
+      if(s.viewClosed){const closed=node("div","closed-view");closed.append(node("h2","",d.label+" view closed"),node("p","","The session remains "+s.status.toLowerCase()+". Its process and retained data are separate from this view."),button("Reopen this session pair",()=>clearAndRender(()=>s.viewClosed=false)));pane.append(closed);return pane;}
+      const title=node("header","pair-title");title.append(node("span","owner",d.label),node("span","run",d.id+" · run "+s.runEpoch),button(s.panelCollapsed?"Show session panel":"Collapse panel",()=>clearAndRender(()=>s.panelCollapsed=!s.panelCollapsed)));pane.append(title);
+      if(s.restoreStatus){const restored=node("div","connection-banner restore-banner");restored.append(node("p","",s.restoreStatus.message));if(s.restoreStatus.mode==="pending")restored.append(button("Start fresh",()=>{clearAndRender(()=>startFreshSessionFixture(state,key));restoreTerminal(key);}));pane.append(restored);}
+      if(s.leaseMode==="observer"){const banner=node("div","connection-banner observer-banner"),takeControl=button("Take control",()=>{clearAndRender(()=>reconcileControl(state,key,"adopt"));restoreTerminal(key);},"primary");takeControl.disabled=s.connection!=="live"||s.processState!=="running";banner.append(node("p","","Session open in another window. This terminal is read only; artifacts remain available here."),takeControl);pane.append(banner);}
+      if(s.connection!=="live"&&s.connection!=="restore_pending"){
+        const banner=node("div","connection-banner");
+        if(s.connection==="catching_up"){banner.append(node("p","","Reconnecting · restoring output 51–76. The agent is still running. Input resumes after catch-up."),button("Finish catch-up",()=>clearAndRender(()=>{s.connection="live";s.activity=d.activity;})));}
+        else {banner.append(node("p","","Terminal restoration unavailable: required replay data is missing. The agent remains running; terminal input is disabled."),button("View retained transcript",()=>goArtifact(key,"transcript")));}
+        pane.append(banner);
+      }
+      const pair=node("div","pair-content"+(s.panelCollapsed?" panel-collapsed":""));pair.style.setProperty("--panel-width",s.panelWidth+"%");
+      const terminal=node("section","terminal"),top=node("div","terminal-top");top.append(node("span","",d.agent),node("span","dim",d.branch));terminal.append(renderArtifactTabs(key,false),top);
+      [renderQueue(key),renderMissing(key)].filter(Boolean).forEach(e=>terminal.append(e));
+      const output=node("div","terminal-output");output.dataset.session=key;output.tabIndex=0;output.setAttribute("role","region");output.setAttribute("aria-label",d.agent+" terminal");output.addEventListener("scroll",()=>s.terminalScroll=output.scrollTop);s.logs.forEach(([cls,text])=>output.append(node("p",cls,text)));
+      if(s.processState==="running"){const nativePrompt=node("p","native-prompt","› "+s.manualDraft);nativePrompt.append(node("span","terminal-cursor","▌"));output.append(nativePrompt);}
+      terminal.append(output);requestAnimationFrame(()=>output.scrollTop=s.terminalScroll);
+      if(["Exited","Archived"].includes(s.status)){const actions=node("div","archive-actions");actions.append(button(s.archived?"Archived":"Archive session",()=>clearAndRender(()=>archiveFixture(state,key))));if(s.archived)actions.firstChild.disabled=true;terminal.append(actions);}
+      pair.append(terminal);
+      if(!s.panelCollapsed){
+        const divider=node("button","divider");divider.type="button";divider.setAttribute("role","separator");divider.setAttribute("aria-orientation","vertical");divider.setAttribute("aria-label","Resize "+d.label+" session panel");divider.setAttribute("aria-valuemin","20");divider.setAttribute("aria-valuemax","45");divider.setAttribute("aria-valuenow",s.panelWidth);
+        function setWidth(v){const w=pair.getBoundingClientRect().width;const lower=Math.max(20,Math.ceil(240/w*100)),upper=Math.min(45,Math.floor((w-330)/w*100));resizePanel(state,key,Math.max(lower,Math.min(upper,v)));pair.style.setProperty("--panel-width",s.panelWidth+"%");divider.setAttribute("aria-valuenow",s.panelWidth);}
+        let activePointer=null;
+        divider.addEventListener("pointerdown",e=>{if(e.button!==0)return;activePointer=e.pointerId;divider.setPointerCapture(e.pointerId);divider.focus({preventScroll:true});e.preventDefault();});
+        divider.addEventListener("pointermove",e=>{if(!divider.hasPointerCapture(e.pointerId))return;const rect=pair.getBoundingClientRect();const min=Math.max(20,240/rect.width*100),max=Math.min(45,(rect.width-320)/rect.width*100);setWidth(Math.round(Math.max(min,Math.min(max,(rect.right-e.clientX)/rect.width*100))));});
+        divider.addEventListener("pointerup",e=>{if(divider.hasPointerCapture(e.pointerId))divider.releasePointerCapture(e.pointerId);activePointer=null;});
+        divider.addEventListener("keydown",e=>{if(e.key==="Escape"&&activePointer!==null){if(divider.hasPointerCapture(activePointer))divider.releasePointerCapture(activePointer);activePointer=null;e.preventDefault();}if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();setWidth(e.key==="Home"?20:e.key==="End"?45:s.panelWidth+(e.key==="ArrowLeft"?2:-2));}});
+        pair.append(divider);
+        const inspector=node("aside","inspector");inspector.setAttribute("aria-label","Session panel for "+d.label);const ih=node("header","inspector-header"),owner=node("div","inspector-owner"),status=node("span","status");status.append(dot(s.status),node("span","",s.status));owner.append(node("strong","",d.label),status);ih.append(owner,node("div","inspector-meta",d.id+" · "+d.branch));inspector.append(ih,node("div","activity",s.activity));
+        inspector.append(renderServiceInfo(key));pair.append(inspector);
+      }
+      pane.append(pair);return pane;
+    }
+    function render(){
+      renderTools();
+      const saveNotice=document.getElementById("workspace-save-notice"),startupControls=document.getElementById("startup-fixture-controls");saveNotice.hidden=!state.workspaceNotice&&!workspaceSaves.latest;saveNotice.textContent=state.workspaceNotice||(workspaceSaves.latest?"Last save · software-factory · "+workspaceSaves.latest.sessions.length+" sessions · "+workspaceSaves.latest.createdAt:"");startupControls.hidden=state.scenario!=="restore";document.getElementById("simulate-app-startup").disabled=!workspaceSaves.latest;document.getElementById("simulate-daemon-restart").disabled=!workspaceSaves.latest;
+
+      const scenario=scenarios.find(x=>x.id===state.scenario);selector.value=state.scenario;description.textContent=scenario.code+" — "+scenario.description;product.classList.toggle("is-narrow",state.scenario==="narrow");
+      tabs.replaceChildren();
+      Object.entries(state.sessions).forEach(([key,s])=>{const b=button("",()=>goSession(key),"session-tab"+((s.attention||s.request)?" needs-attention":""));b.id="tab-"+key;b.setAttribute("role","tab");b.setAttribute("aria-selected",String(key===state.selected));b.setAttribute("aria-controls","pane-grid");b.append(dot(s.status),node("span","",s.definition.label));if(s.attention||s.request)b.append(node("span","attention-badge","Attention"));tabs.append(b);});
+      grid.setAttribute("role","tabpanel");grid.setAttribute("aria-labelledby","tab-"+state.selected);grid.replaceChildren();const split=state.layoutMode==="split";grid.classList.toggle("is-split",split);grid.style.gridTemplateColumns=split&&state.splitAxis==="horizontal"?"minmax(0,"+state.splitRatio+"fr) minmax(0,"+(1-state.splitRatio)+"fr)":"minmax(0,1fr)";
+      const keys=split?state.splitKeys:[state.selected];keys.forEach(key=>grid.append(renderPane(key)));renderReader();renderNotification();
+    }
+    scenarios.forEach(s=>{const option=node("option","",s.code+" · "+s.name);option.value=s.id;selector.append(option);});
+    tabs.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;const keys=Object.keys(state.sessions),i=keys.indexOf(state.selected);const next=e.key==="Home"?0:e.key==="End"?keys.length-1:(i+(e.key==="ArrowRight"?1:-1)+keys.length)%keys.length;e.preventDefault();goSession(keys[next]);});
+    selector.addEventListener("change",()=>{loadGalleryScenario(selector.value);say("Design scenario "+scenarios.find(s=>s.id===state.scenario).name+" loaded.");});
+    document.getElementById("new-session").addEventListener("click",()=>openTools("launch"));
+    document.getElementById("open-settings").addEventListener("click",()=>openTools("rules"));
+    document.getElementById("reset-scenario").addEventListener("click",()=>loadGalleryScenario(state.scenario));
+    document.getElementById("dismiss-notification").addEventListener("click",dismissNotification);
+    notificationDialog.addEventListener("cancel",e=>{e.preventDefault();dismissNotification();});
+    notificationDialog.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();dismissNotification();}});
+    reader.addEventListener("keydown",e=>{if(e.key==="Escape"&&state.readerSession){e.preventDefault();returnToTerminal(state.readerSession);}});
+    document.getElementById("save-workspace").addEventListener("click",saveWorkspaceFromUI);
+    document.getElementById("simulate-app-startup").addEventListener("click",()=>simulateWorkspaceStartup(false));
+    document.getElementById("simulate-daemon-restart").addEventListener("click",()=>simulateWorkspaceStartup(true));
+    window.SessionWorkspaceGallery={model,state,workspaceSaves,selectScenario:loadGalleryScenario,selectSession:goSession,saveWorkspace:saveWorkspaceFromUI,simulateStartup:simulateWorkspaceStartup};
+    const requestedScenario=window.location.hash.slice(1);
+    const initialScenario=scenarios.find(s=>s.id===requestedScenario||s.code===requestedScenario);
+    applyScenario(state,initialScenario?initialScenario.id:"workspace");
+    if(!initialScenario&&workspaceSaves.latest){const restored=restoreWorkspaceFixture(state,workspaceSaves.latest,{daemonAlive:true});if(!restored.ok)state.workspaceNotice=restored.error;}
+    if(savedLoadError)state.workspaceNotice=savedLoadError;
+    if(initialScenario&&initialScenario.id==="restore")loadGalleryScenario("restore");else render();
+  })();
+  </script>
+</body>
+</html>

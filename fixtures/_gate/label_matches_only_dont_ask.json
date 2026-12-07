@@ -1,0 +1,11 @@
+{
+ "command": "p_dontask",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 2,
+ "expect": {
+  "rule": "dontask",
+  "action": "answer",
+  "result": "refused:dont_ask_option"
+ }
+}

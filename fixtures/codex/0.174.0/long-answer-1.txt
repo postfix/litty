@@ -1,0 +1,40 @@
+› Explain in about 60 lines how tmux control mode works. Do not run any commands or edit files.
+    ⌕ 2 tool calls · Searched the web
+
+• ## What control mode does
+
+  • Control mode gives a program a long-lived connection to a tmux server through a tmux client.
+  • The program writes tmux commands to the client’s standard input and reads replies and events from standard output.
+  • The server still manages sessions, windows, panes, and the programs running inside them.
+  • A control client attaches to one session at a time and can coexist with ordinary terminal clients. tmux Control Mode
+  guide (https://github.com/tmux/tmux/wiki/Control-Mode)
+
+  ## Opening and closing the connection
+
+  • tmux -C attach-session -t work illustrates attaching to an existing session named work.
+  • new-session can create a session and attach the control client in one step.
+  • A single -C leaves terminal settings such as echo alone, which makes it convenient for typing by hand.
+  • -CC disables terminal echo and canonical input processing and adds terminal escape sequences around the protocol
+    stream.
+  • An empty input line detaches the client. An %exit notification can carry a reason for disconnection. Entering
+    control mode (https://github.com/tmux/tmux/wiki/Control-Mode#entering-control-mode)
+
+  ## Commands and replies
+
+  • Send ordinary tmux commands, such as list-panes or split-window, followed by a newline.
+  • Each command gets a reply block that opens with %begin and closes with %end on success or %error on failure.
+  • The opening and closing markers carry an epoch timestamp, a command number, and a flags field.
+  • The body can contain zero or more lines. Asynchronous notifications arrive only outside reply blocks. tmux manual
+    (https://man.openbsd.org/tmux#CONTROL_MODE)
+
+  Here is an illustrative exchange. The first line goes to tmux, and the remaining lines come back.
+
+  list-panes -F '#{pane_id} #{pane_width}x#{pane_height}'
+  %begin 1700000000 42 1
+  • refresh-client -B subscribes to a
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+› Ask Codex to do anything
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  GPT-6.2-Sol medium · ~/WorkSpace/.litty-agents-scratch/repo · Explain tmux control mode
+  ← for agents · esc to interrupt                                                              ⚠ 1 warning · f2 to view

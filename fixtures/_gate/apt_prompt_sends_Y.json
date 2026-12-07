@@ -1,0 +1,11 @@
+{
+ "command": "p_apt",
+ "cwd": "/w/proj",
+ "project": "/w/proj",
+ "cursor_row": 0,
+ "expect": {
+  "rule": "apt",
+  "action": "answer",
+  "result": "sent"
+ }
+}

@@ -1,0 +1,40 @@
+ The client must be a real terminal emulator per pane: feed each pane's %output bytes into an emulator instance, and
+ render its grid into a sub-window. It also does clipboard, mouse, scrollback, and selection. That is why control-mode
+ support is a terminal feature, not a tmux feature — and why it works so well in iTerm2 (native split panes and
+ scrollback for tmux sessions) and less well in simple wrappers.
+
+ Everything else still works normally: you send commands to the server by writing them as plain lines on stdin (the
+ same commands you'd type at the tmux prompt). The server executes them and wraps the reply in %begin…%end. So the
+ client drives tmux entirely by text, e.g. sending split-window -h and receiving %layout-change plus the new pane id.
+
+ Flow control
+
+ A client that renders slowly (or is blocked) must not let the server's buffer grow without bound. The client sends
+ refresh-client -A "%3:off" (or the server sends %pause) to tell the server to stop sending that pane's output;
+ %continue / re-enabling resumes it, optionally replaying what was missed. This is per pane, peer-to-peer backpressure.
+ Without it, a burst of output (a build log) would flood the pipe.
+
+ What you give up and gain
+
+ Gained: native terminal integration — the outer terminal's own scrollback, copy/paste, font rendering, splits,
+ hotkeys, and performance for large outputs. The outer program owns the pixels.
+
+ Given up / to be careful about: the client must implement enough VT to be correct (alternate screen, wide chars,
+ sixel/kitty graphics); protocol bytes and pane output share one channel so escaping must be exact; commands and output
+ are asynchronous, so a naive reader that assumes "the next line is my answer" will break. Also, the DCS wrapper only
+ exists for -CC; embedding control mode over a non-DCS transport (a socket, a pty, a web view) is done with -C and your
+ own framing.
+
+ Mental model
+
+ Normal mode: tmux is a server-side screen renderer, the client is a dumb glass TTY.
+ Control mode: the server is a multiplexed byte router, and the client is N terminal emulators plus a small
+ tmux-command shell. The protocol is tiny — line-oriented commands in, %-prefixed records out, output bracketed by
+ %begin/%end, panes identified by %N, and pause/continue for flow control — which is exactly why it is easy to
+ implement against and why editors and terminals use it as the integration point.
+
+ 2026-12-07 14:45:00  ⤵ 173  ⤴ 1.5K  💾 13K  ⏱ 0.9s  ⚡ 155.6/s
+
+╭── π > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/WorkSpace/.litty-agents-scratch/repo > ⑂ main ▶─1%─┃─1M─◀ 🖥️ TMUX… ──╮
+╰─ Now show me a minimal Python client that parses the %begin/%end framing.                                           ─╯
+min: full

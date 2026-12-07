@@ -1,0 +1,2835 @@
+clear
+agy
+[?2004h[01;32mjohn@localhost[00m:[01;34m~/WorkSpace/.litty-agents-scratch/repo[00m$ clear
+[?2004l[H[J[3J[?2004h[01;32mjohn@localhost[00m:[01;34m~/WorkSpace/.litty-agents-scratch/repo[00m$ agy
+[?2004l[?2026$p[?2027$p]7501;?]11;?[?5W[?2004h[>4;2m[>5u[?u[0 q[J
+[6C[38;5;179m▄[38;5;208;48;5;208m▀[38;5;203;48;5;209m▀[49m▄[m [7b[94;1mAntigravity CLI 1.5.25[m
+[35D[38;5;149;48;5;113m▀[38;5;143;48;5;107m▀[38;5;173;48;5;173m▀[38;5;209;48;5;209m▀[38;5;203;48;5;167m▀▀[m [6b[90muser@example.test0[m
+[32D[38;5;107;48;5;113m▀[38;5;71;48;5;72m▀[38;5;72;48;5;68m▀[38;5;67;49m▀[38;5;103m▀[38;5;98;48;5;68m▀[38;5;97;48;5;62m▀[38;5;132;48;5;97m▀[m [5b[90m~/WorkSpace/.litty-agents-scratch/repo[m
+   [38;5;78m▄[48;5;74m▀[38;5;73m▀[m    [38;5;68;48;5;69m▀▀[49m▄[m
+  [38;5;75m▄[38;5;79;48;5;75m▀[38;5;75;49m▀[m [5b[38;5;69m▀[48;5;69m▀[49m▄[m
+
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90m? for shortcuts[m[2A[13D[?25h[?25l[5A		  [90mGemini 4 Neon (High)[m[K
+[20D[90m~/WorkSpace/.litty-agents-scratch/repo[m
+
+
+
+
+
+[44C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[6A[34C[90m (Google AI Ultra)[m
+
+
+
+
+
+[52D[?25h[?25l[90mAuto mode: edits & safe commands auto-approved (shift+tab to cycle)[m
+
+[24C[33mauto[39;2m · [m[2A[98D[?25h[?2004h[>4;2m[?2004h[>4;2m[?2004h[>4;2m[?25l[90mPlan mode: research & plan only [m[15P
+
+[59C[94mplan[m[2A[95D[?25h[?2004h[>4;2m[?25l[K
+
+[91C [6b[2A[98D[?25h[?2004h[>4;2m[?25lE[?25h[?25lxplain in about 60
+
+[78C[1K [2mG[m[2A[80D[?25h[?25l lines how tmu[?25h[?25lx control[C[?25h[?25lmode works.[C[?25h[?25lDo not run a[?25h[?25lny commands[?25h[?25l or edit fil[?25h[?25les.[?25h[?25l[93D[K[?25h[?25l
+
+[90m? for shortcuts[m[2A[13D[?25h[?25lM[58C[K
+[34;1m> Explain in about 60 lines how tmux control mode works. Do not run any commands or edit files.[m
+⣷  [90mGenerating...[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[2A⣯ 
+
+[?25h[?25l[2A⣟ 
+
+[?25h[?25l[2A⡿ 
+
+[?25h[?25l[2A⢿  [94mG[m
+
+[?25h[?25l[2A⣻  [94mGe[m
+
+[?25h[?25l[2A⣽  [94mGene[m
+
+[5D[?25h[?25l[2A⣾  [94mGener[m
+
+[6D[?25h[?2004h[>4;2m[?25l[2A⣷  [90mG[94menera[m
+
+[7D[?25h[?25l[2A⣯  [90mGe[94mnerat[m
+
+[8D[?25h[?25l[2A⣟  [90mGen[94merati[m
+
+[9D[?25h[?25l[2A[4C[90me[94mratin[m
+
+[10D[?25h[?25l[2A⡿  [90mGener[94mating[m
+
+[11D[?25h[?25l[2A⢿  [90mGenera[94mting.[m
+
+[12D[?25h[?25l[2A⣻  [90mGenerat[94ming..[m
+
+[13D[?25h[?25l[2A⣽  [90mGenerati[94mng...[m
+
+[14D[?25h[?25l[2A⣾  [90mGenerating[m
+
+[11D[?25h[?25l[2A⣷  [90mGenerating.[m
+
+[12D[?25h[?25l[2A⣯  [90mGenerating..[m
+
+[13D[?25h[?25l[2A⣟  [90mGenerating...[m
+
+[14D[?25h[?25l[2A⡿ 
+
+[?25h[?25l[2A⢿ 
+
+[?25h[?25l[2A⣻ 
+
+[?25h[?25l[2A⣽ 
+
+[?25h[?25l[2A⣾  [94mG[m
+
+[?25h[?25l[2A⣷  [94mGe[m
+
+[?25h[?25l[2A⣯  [94mGen[m
+
+[4D[?25h[?25l[2A⣟  [94mGener[m
+
+[6D[?25h[?25l[2A⡿  [90mG[94menera[m
+
+[7D[?25h[?25l[2A⢿  [90mGe[94mnerat[m
+
+[8D[?25h[?2004h[>4;2m[?25l[2A⣻  [90mGen[94merati[m
+
+[9D[?25h[?25l[2A⣽  [90mGener[94mating[m
+
+[11D[?25h[?25l[2A⣾  [90mGenera[94mting.[m
+
+[12D[?25h[?25l[2A⣷  [90mGenerat[94ming..[m
+
+[13D[?25h[?25l[2A⣯  [90mGenerati[94mng...[m
+
+[14D[?25h[?25l[2A⣟  [90mGenerating[m
+
+[11D[?25h[?25l[2A⡿  [90mGenerating.[m
+
+[12D[?25h[?25l[2A⢿  [90mGenerating..[m
+
+[13D[?25h[?25l[2A⣻  [90mGenerating...[m
+
+[14D[?25h[?25l[2A⣽ 
+
+[?25h[?25l[2A⣾ 
+
+[?25h[?25l[2A⣷ 
+
+[?25h[?25l[2A⣯ 
+
+[?25h[?25l[2A⣟  [94mG[m
+
+[?25h[?25l[2A⡿  [94mGe[m
+
+[?25h[?25l[2A⢿  [94mGen[m
+
+[4D[?25h[?25l[2A⣻  [94mGene[m
+
+[5D[?25h[?25l[2A⣽  [90mG[94menera[m
+
+[7D[?25h[?25l[2A⣾  [90mGe[94mnerat[m
+
+[8D[?25h[?25l[2A⣷  [90mGen[94merati[m
+
+[9D[?25h[?2004h[>4;2m[?25l[2A⣯  [90mGene[94mratin[m
+
+[10D[?25h[?25l[2A [90mConstraint dict[94mates [90mavoiding all tool usage and file modifications. Targeting a precise line count of around sixty...[m
+
+[2C[?25h[?25l[2A⣟  [90mConstraint dic[94mtates[90m [m
+
+[21D[?25h[?25l[2A⡿  [90mConstraint d[94mictat[90mes[m
+
+[20D[?25h[?25l[2A⢿  [90mConstrain[94mt dic[90mtat[m
+
+[18D[?25h[?25l[2A⣻  [90mConstra[94mint d[90mic[m
+
+[15D[?25h[?25l[2A⣽  [90mCons[94mtrain[90mt d[m
+
+[13D[?25h[?25l[2A⣾  [90mCo[94mnstra[90min[m
+
+[10D[?25h[?25l[2A⣷  [94mCons[90mtra[m
+
+[8D[?25h[?25l[2A⣯  [94mCo[90mns[m
+
+[5D[?25h[?25l[2A⣟  [90mCo[m
+
+[?25h[?25l[2A⡿
+
+[C[?25h[?25l[2A⢿  [90mConstraint dictates avoiding all tool usage and file modifications. Targeting a precise line count of around si... 1s[m
+
+[2C[?25h[?25l[2A⣻  [94mCo[m
+
+[?25h[?25l[2A⣽  [94mConst[m
+
+[6D[?25h[?25l[2A⣾  [90mCo[94mnstra[m
+
+[8D[?25h[?25l[2A⣷  [90mConst[94mraint[m
+
+[11D[?25h[?25l[2A⣯  [90mConstra[94mint d[m
+
+[13D[?25h[?25l[2A⣟  [90mConstraint[94m dict[m
+
+[16D[?25h[?25l[2A⡿  [90mConstraint d[94mictat[m
+
+[18D[?25h[?25l[2A⢿  [90mConstraint dict[94mates [m
+
+[21D[?25h[?2004h[>4;2m[?25l[2A⣻  [90mConstraint dictat[94mes av[m
+
+[23D[?25h[?25l[2A[18C[90mes [94mavoid[90ming all tool usage and file modifications. Targeting a precise line count of around si... 2[m
+
+[2C[?25h[?25l[2A⣽
+
+[C[?25h[?25l[2A⣾  [90mConstraint dictates av[94moidin[m
+
+[28D[?25h[?25l[2A⣷  [90mConstraint dictates avoid[94ming a[m
+
+[31D[?25h[?25l[2A⣯  [90mConstraint dictates avoidin[94mg all[m
+
+[33D[?25h[?25l[2A⣟  [90mConstraint dictates avoiding a[94mll to[m
+
+[36D[?25h[?25l[2A⡿  [90mConstraint dictates avoiding all[94m tool[m
+
+[38D[?25h[?25l[2A⢿  [90mConstraint dictates avoiding all to[94mol us[m
+
+[41D[?25h[?25l[2A⣻  [90mConstraint dictates avoiding all tool[94m usag[m
+
+[43D[?25h[?25l[2A⣽  [90mConstraint dictates avoiding all tool us[94mage a[m
+
+[46D[?25h[?25l[2A⣾  [90mConstraint dictates avoiding all tool usag[94me and[m
+
+[48D[?25h[?25l[2A⣷  [90mConstraint dictates avoiding all tool usage a[94mnd fi[90mle modifications. Targeting a precise line count of around si... 3[m
+
+[2C[?25h[?25l[2A⣯  [90mConstraint dictates avoiding all tool usage and[94m file[m
+
+[53D[?25h[?25l[2A⣟  [90mConstraint dictates avoiding all tool usage and fi[94mle mo[m
+
+[56D[?25h[?25l[2A⡿  [90mConstraint dictates avoiding all tool usage and file[94m modi[m
+
+[58D[?25h[?25l[2A⢿  [90mConstraint dictates avoiding all tool usage and file mo[94mdific[m
+
+[61D[?25h[?25l[2A⣻  [90mConstraint dictates avoiding all tool usage and file modi[94mficat[m
+
+[63D[?25h[?25l[2A⣽  [90mConstraint dictates avoiding all tool usage and file modific[94mation[m
+
+[66D[?25h[?25l[2A⣾  [90mConstraint dictates avoiding all tool usage and file modificat[94mions.[m
+
+[68D[?25h[?25l[2A⣷  [90mConstraint dictates avoiding all tool usage and file modification[94ms. Ta[m
+
+[71D[?25h[?2004h[>4;2m[?25l[2A⣯  [90mConstraint dictates avoiding all tool usage and file modifications.[94m Targ[m
+
+[73D[?25h[?25l[2A⣟  [90mConstraint dictates avoiding all tool usage and file modifications. Ta[94mrgeti[90mng a precise line count of around si... 4[m
+
+[2C[?25h[?25l[2A⡿  [90mConstraint dictates avoiding all tool usage and file modifications. Targ[94meting[m
+
+[78D[?25h[?25l[2A [90mProtocol documentation needs precise coverage of the control mode flags and[94m comm[90mand framing mechanics. Initial [m
+
+[2C[?25h[?25l[2A⢿
+
+[C[?25h[?25l[2A⣻  [90mProtocol documentation needs precise coverage of the control mode flags and c[94momman[m
+
+[83D[?25h[?25l[2A⣽  [90mProtocol documentation needs precise coverage of the control mode flags and comm[94mand f[m
+
+[86D[?25h[?25l[2A⣾  [90mProtocol documentation needs precise coverage of the control mode flags and comman[94md fra[m
+
+[88D[?25h[?25l[2A⣷  [90mProtocol documentation needs precise coverage of the control mode flags and command f[94mramin[m
+
+[91D[?25h[?25l[2A⣯  [90mProtocol documentation needs precise coverage of the control mode flags and command fra[94mming [m
+
+[93D[?25h[?25l[2A⣟  [90mProtocol documentation needs precise coverage of the control mode flags and command framin[94mg mec[m
+
+[96D[?25h[?25l[2A⡿  [90mProtocol documentation needs precise coverage of the control mode flags and command framing [94mmecha[m
+
+[98D[?25h[?25l[2A⢿  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mec[94mhanic[90ms. Initial ... 5[m
+
+[2C[?25h[?25l[2A⣻  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mecha[94mnics.[m
+
+[2C[?25h[?25l[2A⣽  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanic[94ms. In[m
+
+[2C[?25h[?25l[2A⣾  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics.[94m Init[m
+
+[2C[?25h[?25l[2A⣷  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. In[94mitial[m
+
+[2C[?25h[?25l[2A⣯  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Init[94mial .[m
+
+[2C[?25h[?25l[2A⣟  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initial[94m ... [m
+
+[2C[?25h[?25l[2A⡿  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initial .[94m.. 5s[m
+
+[2C[?25h[?25l[2A⢿  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initial ... [m
+
+[2C[?25h[?2004h[>4;2m[?25l[2A⣻  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initial ... 5s[m
+
+[2C[?25h[?25l[2A⣽  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initial ... 6[m
+
+[2C[?25h[?25l[2A⣾  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initial ... 6[94ms[m
+
+[2C[?25h[?25l[2A⣷  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initial ..[94m. 6[m
+
+[2C[?25h[?25l[2A⣯  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initial [94m... 6[90ms[m
+
+[2C[?25h[?25l[2A⣟  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Initi[94mal ..[90m. 6[m
+
+[2C[?25h[?25l[2A⡿  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. Ini[94mtial [90m..[m
+
+[2C[?25h[?25l[2A⢿  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics. [94mIniti[90mal [m
+
+[2C[?25h[?25l[2A⣻  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechanics[94m. Ini[90mti[m
+
+[2C[?25h[?25l[2A⣽  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mechan[94mics. [90mIni[m
+
+[2C[?25h[?25l[2A⣾  [90mProtocol documentation needs precise coverage of the control mode flags and command framing mech[94manics[90m. [m
+
+[2C[?25h[?25l[2A⣷  [90mProtocol documentation needs precise coverage of the control mode flags and command framing m[94mechan[90mics. Initial ... 7[m
+
+[2C[?25h[?25l[2A⣯  [90mProtocol documentation needs precise coverage of the control mode flags and command framing[94m mech[90man[m
+
+[99D[?25h[?25l[2A⣟  [90mProtocol documentation needs precise coverage of the control mode flags and command fram[94ming m[90mech[m
+
+[97D[?25h[?25l[2A⡿  [90mProtocol documentation needs precise coverage of the control mode flags and command fr[94maming[90m m[m
+
+[94D[?25h[?25l[2A⢿  [90mProtocol documentation needs precise coverage of the control mode flags and command[94m fram[90ming[m
+
+[92D[?25h[?25l[2A⣻  [90mProtocol documentation needs precise coverage of the control mode flags and comma[94mnd fr[90mam[m
+
+[89D[?25h[?25l[2A⣽  [90mProtocol documentation needs precise coverage of the control mode flags and co[94mmmand[90m fr[m
+
+[87D[?25h[?25l[2A⣾  [90mProtocol documentation needs precise coverage of the control mode flags and [94mcomma[90mnd[m
+
+[84D[?25h[?25l[2A⣷  [90mProtocol documentation needs precise coverage of the control mode flags a[94mnd co[90mmma[m
+
+[82D[?25h[?2004h[>4;2m[?25l[2A⣯  [90mProtocol documentation needs precise coverage of the control mode flags[94m and [90mco[m
+
+[79D[?25h[?25l[2A⣟  [90mProtocol documentation needs precise coverage of the control mode fl[94mags a[90mnd command framing mechanics. Initial ... 8[m
+
+[2C[?25h[?25l[2A⡿  [90mProtocol documentation needs precise coverage of the control mode [94mflags[90m a[m
+
+[74D[?25h[?25l[2A⢿  [90mProtocol documentation needs precise coverage of the control mo[94mde fl[90mags[m
+
+[72D[?25h[?25l[2A⣻  [90mProtocol documentation needs precise coverage of the control [94mmode [90mfl[m
+
+[69D[?25h[?25l[2A⣽  [90mProtocol documentation needs precise coverage of the contr[94mol mo[90mde [m
+
+[67D[?25h[?25l[2A⣾  [90mProtocol documentation needs precise coverage of the con[94mtrol [90mmo[m
+
+[64D[?25h[?25l[2A [90mDetailed sequence and lifecycle notification formatting[94m requ[90mires outlining exact event names alongside their pa[m
+[90m└ Tip: Use /feedback to share your experience with the team.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[3A⣷  [90mDetailed sequence and lifecycle notification formatti[94mng re[90mqu[m
+
+
+[61D[?25h[?25l[3A⣯  [90mDetailed sequence and lifecycle notification format[94mting [90mre[m
+
+
+[59D[?25h[?25l[3A⣟  [90mDetailed sequence and lifecycle notification for[94mmatti[90mng [m
+
+
+[57D[?25h[?25l[3A⡿  [90mDetailed sequence and lifecycle notification f[94mormat[90mti[m
+
+
+[54D[?25h[?25l[3A⢿  [90mDetailed sequence and lifecycle notificatio[94mn for[90mmatting requires outlining exact event names alongside their pa... 9[m
+
+
+[2C[?25h[?25l[3A⣻  [90mDetailed sequence and lifecycle notificat[94mion f[90mor[m
+
+
+[49D[?25h[?25l[3A⣽  [90mDetailed sequence and lifecycle notifi[94mcatio[90mn f[m
+
+
+[47D[?25h[?25l[3A⣾  [90mDetailed sequence and lifecycle noti[94mficat[90mio[m
+
+
+[44D[?25h[?25l[3A⣷  [90mDetailed sequence and lifecycle n[94motifi[90mcat[m
+
+
+[42D[?25h[?25l[3A⣯  [90mDetailed sequence and lifecycle[94m noti[90mfi[m
+
+
+[39D[?25h[?25l[3A⣟  [90mDetailed sequence and lifecy[94mcle n[90moti[m
+
+
+[37D[?25h[?25l[3A⡿  [90mDetailed sequence and life[94mcycle[90m n[m
+
+
+[34D[?25h[?25l[3A⢿  [90mDetailed sequence and l[94mifecy[90mcle[m
+
+
+[32D[?25h[?2004h[>4;2m[?25l[3A⣻  [90mDetailed sequence and[94m life[90mcy[m
+
+
+[29D[?25h[?25l[3A⣽  [90mDetailed sequence [94mand l[90mifecycle notification formatting requires outlining exact event names alongside their p... 10[m
+
+
+[2C[?25h[?25l[3A⣾  [90mDetailed sequenc[94me and[90m l[m
+
+
+[24D[?25h[?25l[3A⣷  [90mDetailed sequ[94mence [90mand[m
+
+
+[22D[?25h[?25l[3A⣯  [90mDetailed se[94mquenc[90me [m
+
+
+[19D[?25h[?25l[3A⣟  [90mDetailed[94m sequ[90menc[m
+
+
+[17D[?25h[?25l[3A⡿  [90mDetail[94med se[90mqu[m
+
+
+[14D[?25h[?25l[3A⢿  [90mDet[94mailed[90m se[m
+
+
+[12D[?25h[?25l[3A⣻  [90mD[94metail[90med[m
+
+
+[9D[?25h[?25l[3A⣽  [94mDet[90mail[m
+
+
+[7D[?25h[?25l[3A⣾  [94mD[90met[m
+
+
+[4D[?25h[?25l[3A⣷  [90mDetailed sequence and lifecycle notification formatting requires outlining exact event names alongside their p... 11[m
+
+
+[2C[?25h[?25l[3A⣯
+
+
+[C[?25h[?25l[3A⣟  [94mD[m
+
+
+[?25h[?25l[3A⡿  [94mDet[m
+
+
+[4D[?25h[?25l[3A⢿  [90mD[94metail[m
+
+
+[7D[?25h[?25l[3A⣻  [90mDet[94mailed[m
+
+
+[9D[?25h[?25l[3A⣽  [90mDetail[94med se[m
+
+
+[12D[?25h[?25l[3A⣾  [90mDetailed[94m sequ[m
+
+
+[14D[?25h[?25l[3A⣷  [90mDetailed se[94mquenc[m
+
+
+[17D[?25h[?2004h[>4;2m[?25l[3A⣯  [90mDetailed sequ[94mence [m
+
+
+[19D[?25h[?25l[3A⣟  [90mDetailed sequenc[94me and[90m lifecycle notification formatting requires outlining exact event names alongside their p... 12[m
+
+
+[2C[?25h[?25l[3A⡿  [90mDetailed sequence [94mand l[m
+
+
+[24D[?25h[?25l[3A⢿  [90mDetailed sequence and[94m life[m
+
+
+[27D[?25h[?25l[3A⣻  [90mDetailed sequence and l[94mifecy[m
+
+
+[29D[?25h[?25l[3A⣽  [90mDetailed sequence and life[94mcycle[m
+
+
+[32D[?25h[?25l[3A[5C[90mching cleanly requires i[94mssuin[90mg empty lines or EOF signals to trigger session exit notifications and framin[m
+
+
+[2C[?25h[?25l[3A⣾
+
+
+[C[?25h[?25l[3A⣷  [90mDetaching cleanly requires issu[94ming e[m
+
+
+[37D[?25h[?25l[3A⣯  [90mDetaching cleanly requires issuin[94mg emp[m
+
+
+[39D[?25h[?25l[3A⣟  [90mDetaching cleanly requires issuing e[94mmpty [m
+
+
+[42D[?25h[?25l[3A⡿  [90mDetaching cleanly requires issuing emp[94mty li[m
+
+
+[44D[?25h[?25l[3A⢿  [90mDetaching cleanly requires issuing empty [94mlines[90m or EOF signals to trigger session exit notifications and framin... 13[m
+
+
+[2C[?25h[?25l[3A⣻  [90mDetaching cleanly requires issuing empty li[94mnes o[m
+
+
+[49D[?25h[?25l[3A⣽  [90mDetaching cleanly requires issuing empty lines[94m or E[m
+
+
+[52D[?25h[?25l[3A⣾  [90mDetaching cleanly requires issuing empty lines o[94mr EOF[m
+
+
+[54D[?25h[?25l[3A⣷  [90mDetaching cleanly requires issuing empty lines or E[94mOF si[m
+
+
+[57D[?25h[?25l[3A⣯  [90mDetaching cleanly requires issuing empty lines or EOF[94m sign[m
+
+
+[59D[?25h[?25l[3A⣟  [90mDetaching cleanly requires issuing empty lines or EOF si[94mgnals[m
+
+
+[62D[?25h[?25l[3A⡿  [90mDetaching cleanly requires issuing empty lines or EOF sign[94mals t[m
+
+
+[64D[?25h[?25l[3A⢿  [90mDetaching cleanly requires issuing empty lines or EOF signals[94m to t[m
+
+
+[67D[?25h[?2004h[>4;2m[?25l[3A⣻  [90mDetaching cleanly requires issuing empty lines or EOF signals to[94m trig[m
+
+
+[70D[?25h[?25l[3A⣽  [90mDetaching cleanly requires issuing empty lines or EOF signals to t[94mrigge[90mr session exit notifications and framin... 14[m
+
+
+[2C[?25h[?25l[3A⣾  [90mDetaching cleanly requires issuing empty lines or EOF signals to tri[94mgger [m
+
+
+[74D[?25h[?25l[3A⣷  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigge[94mr ses[m
+
+
+[77D[?25h[?25l[3A⣯  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger [94msessi[m
+
+
+[79D[?25h[?25l[3A⣟  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger ses[94msion [m
+
+
+[82D[?25h[?25l[3A⡿  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger sessi[94mon ex[m
+
+
+[84D[?25h[?25l[3A⢿  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session [94mexit [m
+
+
+[87D[?25h[?25l[3A⣻  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exi[94mt not[m
+
+
+[90D[?25h[?25l[3A⣽  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit [94mnotif[m
+
+
+[92D[?25h[?25l[3A⣾  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit not[94mifica[m
+
+
+[95D[?25h[?25l[3A⣷  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notif[94micati[90mons and framin... 15[m
+
+
+[2C[?25h[?25l[3A⣯  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notific[94mation[m
+
+
+[99D[?25h[?25l[3A⣟  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notificati[94mons a[m
+
+
+[2C[?25h[?25l[3A⡿  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notification[94ms and[m
+
+
+[2C[?25h[?25l[3A⢿  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications a[94mnd fr[m
+
+
+[2C[?25h[?25l[3A⣻  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications and [94mframi[m
+
+
+[2C[?25h[?25l[3A⣽  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications and fr[94mamin.[m
+
+
+[2C[?25h[?25l[3A⣾  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications and frami[94mn... [m
+
+
+[2C[?25h[?25l[3A⣷  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications and framin.[94m.. 15[m
+
+
+[2C[?25h[?2004h[>4;2m[?25l[3A⣯  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications and framin... [94m15s[m
+
+
+[2C[?25h[?25l[3A[115C[90m16[m
+
+
+[2C[?25h[?25l[3A⣟
+
+
+[C[?25h[?25l[3A⡿  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications and framin... 16s[m
+
+
+[2C[?25h[?25l[3A⢿
+
+
+[C[?25h[?25l[3A⣻  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications and framin... [94m16s[m
+
+
+[2C[?25h[?25l[3A⣽  [90mDetaching cleanly requires issuing empty lines or EOF signals to trigger session exit notifications and framin..[94m. [m
+
+
+[2C[?25h[?25l[3A [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongside error replaceme.[94m.. 16[90ms[m
+
+
+[2C[?25h[?25l[3A⣾  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongside error replacem[94me... [90m16[m
+
+
+[2C[?25h[?25l[3A⣷  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongside error replac[94meme..[90m. [m
+
+
+[2C[?25h[?25l[3A⣯  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongside error rep[94mlacem[90me..[m
+
+
+[2C[?25h[?25l[3A⣟  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongside error r[94meplac[90mem[m
+
+
+[2C[?25h[?25l[3A⡿  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongside erro[94mr rep[90mlac[m
+
+
+[2C[?25h[?25l[3A⢿  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongside er[94mror r[90meplaceme... 17[m
+
+
+[2C[?25h[?25l[3A⣻  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongside[94m erro[90mr r[m
+
+
+[2C[?25h[?25l[3A⣽  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alongsi[94mde er[90mro[m
+
+
+[2C[?25h[?25l[3A⣾  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters alon[94mgside[90m er[m
+
+
+[98D[?25h[?25l[3A⣷  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters al[94mongsi[90mde[m
+
+
+[95D[?25h[?25l[3A⣯  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimiters[94m alon[90mgsi[m
+
+
+[93D[?25h[?25l[3A⣟  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delimite[94mrs al[90mon[m
+
+
+[90D[?25h[?25l[3A⡿  [90mGuard block framing mechanics require documenting the `%begin` and `%end` delim[94miters[90m al[m
+
+
+[88D[?25h[?25l[3A⢿  [90mGuard block framing mechanics require documenting the `%begin` and `%end` del[94mimite[90mrs[m
+
+
+[85D[?25h[?2004h[>4;2m[?25l[3A⣻  [90mGuard block framing mechanics require documenting the `%begin` and `%end` [94mdelim[90mite[m
+
+
+[83D[?25h[?25l[3A⣽  [90mGuard block framing mechanics require documenting the `%begin` and `%end[94m` del[90mimiters alongside error replaceme... 18[m
+
+
+[2C[?25h[?25l[3A⣾  [90mGuard block framing mechanics require documenting the `%begin` and `%[94mend` [90mdel[m
+
+
+[78D[?25h[?25l[3A⣷  [90mGuard block framing mechanics require documenting the `%begin` and [94m`%end[90m` [m
+
+
+[75D[?25h[?25l[3A⣯  [90mGuard block framing mechanics require documenting the `%begin` a[94mnd `%[90mend[m
+
+
+[73D[?25h[?25l[3A⣟  [90mGuard block framing mechanics require documenting the `%begin`[94m and [90m`%[m
+
+
+[70D[?25h[?25l[3A⡿  [90mGuard block framing mechanics require documenting the `%beg[94min` a[90mnd [m
+
+
+[68D[?25h[?25l[3A⢿  [90mGuard block framing mechanics require documenting the `%b[94megin`[90m a[m
+
+
+[65D[?25h[?25l[3A⣻  [90mGuard block framing mechanics require documenting the [94m`%beg[90min`[m
+
+
+[63D[?25h[?25l[3A⣽  [90mGuard block framing mechanics require documenting th[94me `%b[90meg[m
+
+
+[60D[?25h[?25l[3A⣾  [90mGuard block framing mechanics require documenting[94m the [90m`%b[m
+
+
+[58D[?25h[?25l[3A⣷  [90mGuard block framing mechanics require documenti[94mng th[90me `%begin` and `%end` delimiters alongside error replaceme... 19[m
+
+
+[2C[?25h[?25l[3A⣯  [90mGuard block framing mechanics require docume[94mnting[90m th[m
+
+
+[53D[?25h[?25l[3A⣟  [90mGuard block framing mechanics require docu[94mmenti[90mng[m
+
+
+[50D[?25h[?25l[3A⡿  [90mGuard block framing mechanics require d[94mocume[90mnti[m
+
+
+[48D[?25h[?25l[3A⢿  [90mGuard block framing mechanics require[94m docu[90mme[m
+
+
+[45D[?25h[?25l[3A⣻  [90mGuard block framing mechanics requ[94mire d[90mocu[m
+
+
+[43D[?25h[?25l[3A⣽  [90mGuard block framing mechanics re[94mquire[90m d[m
+
+
+[40D[?25h[?25l[3A⣾  [90mGuard block framing mechanics[94m requ[90mire[m
+
+
+[38D[?25h[?25l[3A⣷  [90mGuard block framing mechani[94mcs re[90mqu[m
+
+
+[35D[?25h[?2004h[>4;2m[?25l[3A⣯  [90mGuard block framing mech[94manics[90m re[m
+
+
+[33D[?25h[?25l[3A⣟  [90mGuard block framing me[94mchani[90mcs require documenting the `%begin` and `%end` delimiters alongside error replaceme... 20[m
+
+
+[2C[?25h[?25l[3A⡿  [90mGuard block framing[94m mech[90mani[m
+
+
+[28D[?25h[?25l[3A⢿  [90mGuard block frami[94mng me[90mch[m
+
+
+[25D[?25h[?25l[3A⣻  [90mGuard block fr[94maming[90m me[m
+
+
+[23D[?25h[?25l[3A⣽  [90mGuard block [94mframi[90mng[m
+
+
+[20D[?25h[?25l[3A⣾  [90mGuard blo[94mck fr[90mami[m
+
+
+[18D[?25h[?25l[3A⣷  [90mGuard b[94mlock [90mfr[m
+
+
+[15D[?25h[?25l[3A⣯  [90mGuar[94md blo[90mck [m
+
+
+[13D[?25h[?25l[3A⣟  [90mGu[94mard b[90mlo[m
+
+
+[10D[?25h[?25l[3A [94mEvent[90m subscription updates, dimension signaling via refresh commands, and flow control pause flags require exp[m
+
+
+[2C[?25h[?25l[3A⡿  [94mEven[90mt[m
+
+
+[6D[?25h[?25l[3A⢿  [94mEv[90ment subscription updates, dimension signaling via refresh commands, and flow control pause flags require exp... 21[m
+
+
+[2C[?25h[?25l[3A⣻  [90mEv[m
+
+
+[?25h[?25l[3A⣽
+
+
+[C[?25h[?25l[3A⣾
+
+
+[C[?25h[?25l[3A⣷  [94mEv[m
+
+
+[?25h[?25l[3A⣯  [94mEvent[m
+
+
+[6D[?25h[?25l[3A⣟  [90mEv[94ment s[m
+
+
+[8D[?25h[?25l[3A⡿  [90mEvent[94m subs[m
+
+
+[11D[?25h[?25l[3A⢿  [90mEvent s[94mubscr[m
+
+
+[13D[?25h[?2004h[>4;2m[?25l[3A⣻  [90mEvent subs[94mcript[m
+
+
+[16D[?25h[?25l[3A⣽  [90mEvent subscr[94miptio[90mn updates, dimension signaling via refresh commands, and flow control pause flags require exp... 22[m
+
+
+[2C[?25h[?25l[3A⣾  [90mEvent subscript[94mion u[m
+
+
+[21D[?25h[?25l[3A⣷  [90mEvent subscriptio[94mn upd[m
+
+
+[23D[?25h[?25l[3A⣯  [90mEvent subscription u[94mpdate[m
+
+
+[26D[?25h[?25l[3A⣟  [90mEvent subscription upd[94mates,[m
+
+
+[28D[?25h[?25l[3A⡿  [90mEvent subscription update[94ms, di[m
+
+
+[31D[?25h[?25l[3A⢿  [90mEvent subscription updates,[94m dime[m
+
+
+[33D[?25h[?25l[3A⣻  [90mEvent subscription updates, di[94mmensi[m
+
+
+[36D[?25h[?25l[3A⣽  [90mEvent subscription updates, dime[94mnsion[m
+
+
+[38D[?25h[?25l[3A⣾  [90mEvent subscription updates, dimensi[94mon si[m
+
+
+[41D[?25h[?25l[3A⣷  [90mEvent subscription updates, dimension[94m sign[90maling via refresh commands, and flow control pause flags require exp... 23[m
+
+
+[2C[?25h[?25l[3A⣯  [90mEvent subscription updates, dimension si[94mgnali[m
+
+
+[46D[?25h[?25l[3A⣟  [90mEvent subscription updates, dimension sign[94maling[m
+
+
+[48D[?25h[?25l[3A⡿  [90mEvent subscription updates, dimension signali[94mng vi[m
+
+
+[51D[?25h[?25l[3A⢿  [90mEvent subscription updates, dimension signaling[94m via [m
+
+
+[53D[?25h[?25l[3A⣻  [90mEvent subscription updates, dimension signaling vi[94ma ref[m
+
+
+[56D[?25h[?25l[3A⣽  [90mEvent subscription updates, dimension signaling via [94mrefre[m
+
+
+[58D[?25h[?25l[3A⣾  [90mEvent subscription updates, dimension signaling via ref[94mresh [m
+
+
+[61D[?25h[?25l[3A⣷  [90mEvent subscription updates, dimension signaling via refre[94msh co[m
+
+
+[63D[?25h[?2004h[>4;2m[?25l[3A⣯  [90mEvent subscription updates, dimension signaling via refresh [94mcomma[m
+
+
+[66D[?25h[?25l[3A⣟  [90mEvent subscription updates, dimension signaling via refresh co[94mmmand[90ms, and flow control pause flags require exp... 24[m
+
+
+[2C[?25h[?25l[3A⡿  [90mEvent subscription updates, dimension signaling via refresh comma[94mnds, [m
+
+
+[71D[?25h[?25l[3A⢿  [90mEvent subscription updates, dimension signaling via refresh command[94ms, an[m
+
+
+[73D[?25h[?25l[3A⣻  [90mEvent subscription updates, dimension signaling via refresh commands, [94mand f[m
+
+
+[76D[?25h[?25l[3A⣽  [90mEvent subscription updates, dimension signaling via refresh commands, an[94md flo[m
+
+
+[78D[?25h[?25l[3A⣾  [90mEvent subscription updates, dimension signaling via refresh commands, and f[94mlow c[m
+
+
+[81D[?25h[?25l[3A⣷  [90mEvent subscription updates, dimension signaling via refresh commands, and flo[94mw con[m
+
+
+[83D[?25h[?25l[3A⣯  [90mEvent subscription updates, dimension signaling via refresh commands, and flow c[94montro[m
+
+
+[86D[?25h[?25l[3A⣟  [90mEvent subscription updates, dimension signaling via refresh commands, and flow con[94mtrol [m
+
+
+[88D[?25h[?25l[3A⡿  [90mEvent subscription updates, dimension signaling via refresh commands, and flow contro[94ml pau[m
+
+
+[91D[?25h[?25l[3A⢿  [90mEvent subscription updates, dimension signaling via refresh commands, and flow control [94mpause[90m flags require exp... 25[m
+
+
+[2C[?25h[?25l[3A⣻  [90mEvent subscription updates, dimension signaling via refresh commands, and flow control pau[94mse fl[m
+
+
+[96D[?25h[?25l[3A⣽  [90mEvent subscription updates, dimension signaling via refresh commands, and flow control pause[94m flag[m
+
+
+[98D[?25h[?25l[3A⣾  [90mEvent subscription updates, dimension signaling via refresh commands, and flow control pause fl[94mags r[m
+
+
+[2C[?25h[?25l[3A⣷  [90mEvent subscription updates, dimension signaling via refresh commands, and flow control pause flag[94ms req[m
+
+
+[2C[?25h[?25l[3A⣯  [90mEvent subscription updates, dimension signaling via refresh commands, and flow control pause flags r[94mequir[m
+
+
+[2C[?25h[?25l[3A⣟  [90mEvent subscription updates, dimension signaling via refresh commands, and flow control pause flags req[94muire [m
+
+
+[2C[?25h[?25l[3A⡿  [90mEvent subscription updates, dimension signaling via refresh commands, and flow control pause flags requir[94me exp[m
+
+
+[2C[?25h[?25l[3A [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achie[94mves t[m
+[101D[90mbtw to ask a question without breaking context.[m[K
+
+[57D[?25h[?25l[3A⢿  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieve[94ms t..[m
+
+
+[2C[?25h[?2004h[>4;2m[?25l[3A⣻  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieves t[94m... 2[m
+
+
+[2C[?25h[?25l[3A⣽  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieves t..[94m. 26s[m
+
+
+[2C[?25h[?25l[3A⣾  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieves t... 2[m
+
+
+[2C[?25h[?25l[3A⣷  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieves t... 26s[m
+
+
+[2C[?25h[?25l[3A⣯
+
+
+[C[?25h[?25l[3A⣟  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieves t... 26[94ms[m
+
+
+[2C[?25h[?25l[3A⡿  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieves t...[94m 26[m
+
+
+[2C[?25h[?25l[3A⢿  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieves t.[94m.. 26[90ms[m
+
+
+[2C[?25h[?25l[3A⣻  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achieves[94m t...[90m 26[m
+
+
+[2C[?25h[?25l[3A⣽  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block achiev[94mes t.[90m..[m
+
+
+[2C[?25h[?25l[3A⣾  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block ach[94mieves[90m t.[m
+
+
+[2C[?25h[?25l[3A⣷  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text block a[94mchiev[90mes t... 27[m
+
+
+[2C[?25h[?25l[3A⣯  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text bloc[94mk ach[90miev[m
+
+
+[2C[?25h[?25l[3A⣟  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text bl[94mock a[90mch[m
+
+
+[2C[?25h[?25l[3A⡿  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the text[94m bloc[90mk a[m
+
+
+[2C[?25h[?25l[3A⢿  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the te[94mxt bl[90moc[m
+
+
+[99D[?25h[?25l[3A⣻  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting the[94m text[90m bl[m
+
+
+[97D[?25h[?25l[3A⣽  [90mLine-count estimation initially missed the trailing teardown commands, but adjusting t[94mhe te[90mxt[m
+
+
+[94D[?25h[?25l[3A⣾  [90mLine-count estimation initially missed the trailing teardown commands, but adjustin[94mg the[90m te[m
+
+
+[92D[?25h[?25l[3A⣷  [90mLine-count estimation initially missed the trailing teardown commands, but adjust[94ming t[90mhe[m
+
+
+[89D[?25h[?2004h[>4;2m[?25l[3A⣯  [90mLine-count estimation initially missed the trailing teardown commands, but adj[94mustin[90mg t[m
+
+
+[87D[?25h[?25l[3A⣟  [90mLine-count estimation initially missed the trailing teardown commands, but a[94mdjust[90ming the text block achieves t... 28[m
+
+
+[2C[?25h[?25l[3A⡿  [90mLine-count estimation initially missed the trailing teardown commands, bu[94mt adj[90must[m
+
+
+[82D[?25h[?25l[3A⢿  [90mLine-count estimation initially missed the trailing teardown commands, [94mbut a[90mdj[m
+
+
+[79D[?25h[?25l[3A⣻  [90mLine-count estimation initially missed the trailing teardown command[94ms, bu[90mt a[m
+
+
+[77D[?25h[?25l[3A⣽  [90mLine-count estimation initially missed the trailing teardown comma[94mnds, [90mbu[m
+
+
+[74D[?25h[?25l[3A⣾  [90mLine-count estimation initially missed the trailing teardown co[94mmmand[90ms, [m
+
+
+[72D[?25h[?25l[3A⣷  [90mLine-count estimation initially missed the trailing teardown [94mcomma[90mnd[m
+
+
+[69D[?25h[?25l[3A⣯  [90mLine-count estimation initially missed the trailing teardo[94mwn co[90mmma[m
+
+
+[67D[?25h[?25l[3A⣟  [90mLine-count estimation initially missed the trailing tear[94mdown [90mco[m
+
+
+[64D[?25h[?25l[3A⡿  [90mLine-count estimation initially missed the trailing t[94meardo[90mwn [m
+
+
+[62D[?25h[?25l[3A⢿  [90mLine-count estimation initially missed the trailing[94m tear[90mdown commands, but adjusting the text block achieves t... 29[m
+
+
+[2C[?25h[?25l[3A⣻  [90mLine-count estimation initially missed the trail[94ming t[90mear[m
+
+
+[57D[?25h[?25l[3A⣽  [90mLine-count estimation initially missed the tra[94miling[90m t[m
+
+
+[54D[?25h[?25l[3A⣾  [90mLine-count estimation initially missed the [94mtrail[90ming[m
+
+
+[52D[?25h[?25l[3A [90mFinal line-count validation ensures the st[94mructu[90mral flow meets the exact sixty-line target without truncation. [m
+
+
+[2C[?25h[?25l[3A⣷  [90mFinal line-count validation ensures the s[94mtruct[90mu[m
+
+
+[48D[?25h[?25l[3A⣯  [90mFinal line-count validation ensures th[94me str[90muct[m
+
+
+[47D[?25h[?25l[3A⣟  [90mFinal line-count validation ensures [94mthe s[90mtr[m
+
+
+[44D[?25h[?25l[3A⡿  [90mFinal line-count validation ensur[94mes th[90me s[m
+
+
+[42D[?25h[?25l[3A⢿  [90mFinal line-count validation ens[94mures [90mth[m
+
+
+[39D[?25h[?2004h[>4;2m[?25l[3A⣻  [90mFinal line-count validation [94mensur[90mes [m
+
+
+[37D[?25h[?25l[3A⣽  [90mFinal line-count validatio[94mn ens[90mures the structural flow meets the exact sixty-line target without truncation. ... 30[m
+
+
+[2C[?25h[?25l[3A⣾  [90mFinal line-count valida[94mtion [90mens[m
+
+
+[32D[?25h[?25l[3A⣷  [90mFinal line-count vali[94mdatio[90mn [m
+
+
+[29D[?25h[?25l[3A⣯  [90mFinal line-count v[94malida[90mtio[m
+
+
+[27D[?25h[?25l[3A⣟  [90mFinal line-count[94m vali[90mda[m
+
+
+[24D[?25h[?25l[3A⡿  [90mFinal line-co[94munt v[90mali[m
+
+
+[22D[?25h[?25l[3A⢿  [90mFinal line-[94mcount[90m v[m
+
+
+[19D[?25h[?25l[3A⣻  [90mFinal li[94mne-co[90munt[m
+
+
+[17D[?25h[?25l[3A⣽  [90mFinal [94mline-[90mco[m
+
+
+[14D[?25h[?25l[3A⣾  [90mFin[94mal li[90mne-[m
+
+
+[12D[?25h[?25l[3A⣷  [90mF[94minal [90mline-count validation ensures the structural flow meets the exact sixty-line target without truncation. ... 31[m
+
+
+[2C[?25h[?25l[3A⣯  [94mFin[90mal [m
+
+
+[7D[?25h[?25l[3A⣟  [94mF[90min[m
+
+
+[4D[?25h[?25l[3A⡿  [90mF[m
+
+
+[?25h[?25l[3A⢿
+
+
+[C[?25h[?25l[3A⣻  [94mF[m
+
+
+[?25h[?25l[3A⣽  [94mFin[m
+
+
+[4D[?25h[?25l[3A⣾  [90mF[94minal [m
+
+
+[7D[?25h[?25l[3A⣷  [90mFin[94mal li[m
+
+
+[9D[?25h[?2004h[>4;2m[?25l[3A⣯  [90mFinal [94mline-[m
+
+
+[12D[?25h[?25l[3A[7C[90mli[94mne-co[90munt validation ensures the structural flow meets the exact sixty-line target without truncation. ... 32[m
+
+
+[2C[?25h[?25l[3A⣟
+
+
+[C[?25h[?25l[3A⡿  [90mFinal line-[94mcount[m
+
+
+[17D[?25h[?25l[3A⢿  [90mFinal line-co[94munt v[m
+
+
+[19D[?25h[?25l[3A⣻  [90mFinal line-count[94m vali[m
+
+
+[22D[?25h[?25l[3A⣽  [90mFinal line-count v[94malida[m
+
+
+[24D[?25h[?25l[3A⣾  [90mFinal line-count vali[94mdatio[m
+
+
+[27D[?25h[?25l[3A⣷  [90mFinal line-count valida[94mtion [m
+
+
+[29D[?25h[?25l[3A⣯  [90mFinal line-count validatio[94mn ens[m
+
+
+[32D[?25h[?25l[3A⣟  [90mFinal line-count validation [94mensur[m
+
+
+[34D[?25h[?25l[3A [90mDetailed stream multiplexing [94mmecha[90mnics require outlining the DCS sequence wrapping behavior, command correlati[m
+
+
+[2C[?25h[?25l[3A⡿  [90mDetailed stream multiplexing me[94mchani[m
+
+
+[37D[?25h[?25l[3A⢿  [90mDetailed stream multiplexing mech[94manics[90m require outlining the DCS sequence wrapping behavior, command correlati... 33[m
+
+
+[2C[?25h[?25l[3A⣻  [90mDetailed stream multiplexing mechani[94mcs re[m
+
+
+[42D[?25h[?25l[3A⣽  [90mDetailed stream multiplexing mechanics[94m requ[m
+
+
+[44D[?25h[?25l[3A⣾  [90mDetailed stream multiplexing mechanics re[94mquire[m
+
+
+[47D[?25h[?25l[3A⣷  [90mDetailed stream multiplexing mechanics requ[94mire o[m
+
+
+[49D[?25h[?25l[3A⣯  [90mDetailed stream multiplexing mechanics require[94m outl[m
+
+
+[52D[?25h[?25l[3A⣟  [90mDetailed stream multiplexing mechanics require o[94mutlin[m
+
+
+[54D[?25h[?25l[3A⡿  [90mDetailed stream multiplexing mechanics require outl[94mining[m
+
+
+[57D[?25h[?25l[3A⢿  [90mDetailed stream multiplexing mechanics require outlin[94ming t[m
+
+
+[59D[?25h[?25l[3A⣻  [90mDetailed stream multiplexing mechanics require outlining[94m the [m
+
+
+[62D[?25h[?2004h[>4;2m[?25l[3A⣽  [90mDetailed stream multiplexing mechanics require outlining th[94me DCS[90m sequence wrapping behavior, command correlati... 34[m
+
+
+[2C[?25h[?25l[3A⣾  [90mDetailed stream multiplexing mechanics require outlining the [94mDCS s[m
+
+
+[67D[?25h[?25l[3A⣷  [90mDetailed stream multiplexing mechanics require outlining the DC[94mS seq[m
+
+
+[69D[?25h[?25l[3A⣯  [90mDetailed stream multiplexing mechanics require outlining the DCS s[94mequen[m
+
+
+[72D[?25h[?25l[3A⣟  [90mDetailed stream multiplexing mechanics require outlining the DCS sequ[94mence [m
+
+
+[75D[?25h[?25l[3A⡿  [90mDetailed stream multiplexing mechanics require outlining the DCS sequen[94mce wr[m
+
+
+[77D[?25h[?25l[3A⢿  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence [94mwrapp[m
+
+
+[80D[?25h[?25l[3A⣻  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wr[94mappin[m
+
+
+[82D[?25h[?25l[3A⣽  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapp[94ming b[m
+
+
+[85D[?25h[?25l[3A⣾  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrappin[94mg beh[m
+
+
+[87D[?25h[?25l[3A⣷  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping b[94mehavi[90mor, command correlati... 35[m
+
+
+[2C[?25h[?25l[3A⣯  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping beh[94mavior[m
+
+
+[92D[?25h[?25l[3A⣟  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behav[94mior, [m
+
+
+[94D[?25h[?25l[3A⡿  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior[94m, com[m
+
+
+[97D[?25h[?25l[3A⢿  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior, c[94momman[m
+
+
+[2C[?25h[?25l[3A⣻  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior, com[94mmand [m
+
+
+[2C[?25h[?25l[3A⣽  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior, comman[94md cor[m
+
+
+[2C[?25h[?25l[3A⣾  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior, command [94mcorre[m
+
+
+[2C[?25h[?25l[3A⣷  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior, command cor[94mrelat[m
+
+
+[2C[?25h[?25l[3A⣯  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior, command corre[94mlati.[m
+
+
+[2C[?25h[?2004h[>4;2m[?25l[3A⣟  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior, command correlat[94mi... [90m36[m
+
+
+[2C[?25h[?25l[3A⡿  [90mDetailed stream multiplexing mechanics require outlining the DCS sequence wrapping behavior, command correlati.[94m.. 36[m
+
+
+[2C[?25h[?25l[3A [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardown m...[94m 36s[m
+
+
+[2C[?25h[?25l[3A⢿  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardown m... [m
+
+
+[2C[?25h[?25l[3A⣻  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardown m... 36[m
+
+
+[2C[?25h[?25l[3A⣽  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardown m... 36s[m
+
+
+[2C[?25h[?25l[3A⣾
+
+
+[C[?25h[?25l[3A⣷  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardown m... [94m36s[m
+
+
+[2C[?25h[?25l[3A⣯  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardown m..[94m. [m
+
+
+[2C[?25h[?25l[3A[K
+[37m▸ Thought for 41s[m[K
+[K
+  [1mtmux control mode[m (``
+⣟  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardown [94mm... [90m36s[m
+[90m└ Tip: Use /btw to ask a question without breaking context.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[19C[94mtmux -C[m or
+
+
+
+[29D[?25h[?25l[4A				[94mtmux -[m
+[73C[94m m...[90m [m
+
+
+[2C[?25h[?25l[4A[36C[94mCC[m) replaces tmux's ful
+⡿  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardow[94mn m..[90m.[m
+
+
+[2C[?25h[?25l[4A[59Cl-screen ANS
+[36C[94mwn m.[90m.[m
+
+
+[2C[?25h[?25l[4A[71CI
+  UI with a[K
+⡿  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop teardo[94mwn m.[90m.. 36s[m
+[90m└ Tip: Use /btw to ask a question without breaking context.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[10Cline-oriente
+
+
+
+[22D[?25h[?25l[4A			d text proto
+[72C[94mown m[90m.[m
+
+
+[2C[?25h[?25l[4A[34Ccol over std
+
+
+
+[46D[?25h[?25l[4A[46Cin/stdout.
+⢿  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop tear[94mdown [90mm[m
+
+
+[2C[?25h[?25l[4A[57CIt lets an
+⣻  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop te[94mardow[90mn [m
+
+
+[2C[?25h[?25l[4A[68Cexternal
+  hos[K
+⣻  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop te[94mardow[90mn m... 36s[m
+[90m└ Tip: Use /btw to ask a question without breaking context.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4Ahost—such as
+[90C[94meardo[90mw[m
+[7C[90mPress esc to interrupt generation.[m[K
+
+[39D[?25h[?25l[4A[13Ca terminal e
+
+
+
+[25D[?25h[?25l[4A[25Cmulator (iTe
+[64C[94mteard[90mo[m
+
+
+[2C[?25h[?25l[4A[37Crm2, WezTerm), IDE, or s
+
+
+
+[61D[?25h[?25l[4A[61Ccript—rend
+⣽  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop[94m tear[90md[m
+
+
+[2C[?25h[?25l[4A[71Cer
+  windows a[K
+⣽  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the loop[94m tear[90mdown m... 36s[m
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[9Cnd
+[88C[94mp tea[90mr[m
+
+
+[2C[?25h[?25l[4A[12Cpanes natively while tm
+
+
+
+[35D[?25h[?25l[4A[35Cux continues
+[51C[94mop te[90ma[m
+
+
+[2C[?25h[?25l[4A[48Cmanaging PT
+⣾
+
+
+[C[?25h[?25l[4A[59CYs and sessi
+[26C[94moop t[90me[m
+
+
+[2C[?25h[?25l[4A[71Cons.
+[K
+  [1m1.[m[K
+⣾  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the l[94moop t[90meardown m... 36s[m
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[2C[1m Startup and[m
+
+
+
+[14D[?25h[?25l[4A		[1m Framing[m
+[K
+  • ``[K
+⣾  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the [94mloop [90mteardown m... 36s[m
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[2C[94mtmux -[m
+
+
+
+[8D[?25h[?25l[3A⣷  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring the[94m loop[90m [m
+
+
+[2C[?25h[?25l[4A[8C[94mC[m attaches
+[76C[94me loo[90mp[m
+
+
+[2C[?25h[?25l[4A[19Cin raw contr
+[62C[94mhe lo[90mo[m
+
+
+[99D[?25h[?25l[4A[31Col mode, rea
+⣯
+
+
+[C[?25h[?25l[4A[43Cding command
+
+
+
+[55D[?25h[?25l[4A[55Cs on stdin a
+[25C[94mthe l[90mo[m
+
+
+[98D[?25h[?25l[4A[67Cnd writing
+
+
+
+[77D[?25h[?25l[3A  protocol li[K
+⣯  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring[94m the [90mloop teardown m... 36s[m
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[11Cnes to stdout.
+  • [94mtmux -[m[K
+⣯  [90mTopology events and flow control pause flags complete the protocol specification. Ensuring[94m the [90mloop teardown m... 36s[m
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[8C[94mCC[m disables
+⣟  [90mTopology events and flow control pause flags complete the protocol specification. Ensurin[94mg the[90m [m
+
+
+[96D[?25h[?25l[4A[20Clocal terminal echo and
+
+
+
+[43D[?25h[?25l[4A[44Cwraps the s
+[34C[94mng th[90me[m
+
+
+[95D[?25h[?25l[4A[55Ctream in a D
+
+
+
+[67D[?25h[?25l[4A[67CCS sequence
+
+
+
+[78D[?25h[?25l[3A  ([94mESC P 10[m[K
+⣟  [90mTopology events and flow control pause flags complete the protocol specification. Ensur[94ming t[90mhe loop teardown m... 36s[m
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[9C[94m00 p[m on sta
+⡿
+
+
+[C[?25h[?25l[4A[20Crt,
+[64C[94mring [90mt[m
+
+
+[93D[?25h[?25l[4A[24C[94mESC \[m on exit), letti
+[41C[94muring[90m [m
+
+
+[92D[?25h[?25l[4A[45Cng a local G
+⢿  [90mTopology events and flow control pause flags complete the protocol specification. En[94msurin[90mg[m
+
+
+[91D[?25h[?25l[4A[57CUI terminal
+
+
+
+[68D[?25h[?25l[4A[69Cdetect
+  con[K
+⢿  [90mTopology events and flow control pause flags complete the protocol specification. En[94msurin[90mg the loop teardown m... 36s[m
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4Acontrol mode au
+[69C[94mnsuri[90mn[m
+
+
+[90D[?25h[?25l[4A		utomatically
+
+
+
+[26D[?25h[?25l[4A[26C—even acro
+[47C[94mEnsur[90mi[m
+
+
+[89D[?25h[?25l[4A[36Css an [94mssh[m
+⣻
+
+
+[C[?25h[?2004h[>4;2m[?25l[4A[46Cconnection
+[26C[94m Ensu[90mr[m
+
+
+[88D[?25h[?25l[4A[56C.
+[K
+  [1m2. Sy[m[K
+⣻  [90mTopology events and flow control pause flags complete the protocol specification.[94m Ensu[90mring the loop teardown m... 36s[m
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[5C[1mnchronous Co[m
+[64C[94m. Ens[90mu[m
+
+
+[87D[?25h[?25l[4A[17C[1mmmands and R[m
+
+
+
+[29D[?25h[?25l[4A[29C[1mesponses[m
+[K
+  The client writ[K
+⣽  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A		tes ordinary
+
+
+
+[26D[?25h[?25l[4A[27Ctmux command
+
+
+
+[39D[?25h[?25l[4A[39Cs to stdin,
+
+
+
+[50D[?25h[?25l[4A[51Cone per line
+
+
+
+[63D[?25h[?25l[4A[64C(e.g.,
+  [94mnew[m[K
+⣽  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[3C[94m-window[m, [94ms[m
+⣾ 
+
+
+[?25h[?25l[4A[13C[94mplit-window[m
+
+
+
+[24D[?25h[?25l[4A[24C, [94msend-keys[m
+
+
+
+[35D[?25h[?25l[4A[35C[94m -t %0[m
+
+
+
+[41D[?25h[?25l[3A⣷ 
+
+
+[?25h[?25l[4A[41C[94m -H 6c 73 0d[m). tmux exe
+⣯ 
+
+
+[?25h[?25l[4A[64Ccutes them
+  i[K
+⣯  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4Ain FIFO order
+
+
+
+[13D[?25h[?25l[4A		and frames
+
+
+
+[24D[?25h[?25l[4A[25Cevery comman
+
+
+
+[37D[?25h[?25l[4A[37Cd's reply in
+
+
+
+[49D[?25h[?25l[4A[50Ca guarded block:
+⣟ 
+
+
+[?25h[?25l[3A[K
+    [38;5;252m%begin <unix-ti[m[K
+⣟  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[17C[38;5;252mme> <command[m
+
+
+
+[29D[?25h[?25l[4A[29C[38;5;252m-number> <fl[m
+
+
+
+[41D[?25h[?25l[4A[41C[38;5;252mags>[m
+    [38;5;252m<zero o[m[K
+⡿  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[9C[38;5;252mr more[m
+[14D[94mW[90mo[m
+
+
+[?25h[?25l[4A[15C[38;5;252m lines of output>[m
+    [38;5;252m%end <[m[K
+⢿  [94mWo[90mrking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[8C[38;5;252munix-time> <[m
+
+
+
+[20D[?25h[?25l[4A[20C[38;5;252mcommand-numb[m
+
+
+
+[32D[?25h[?25l[4A[32C[38;5;252mer> <flags>[m
+
+
+
+[43D[?25h[?25l
+
+
+
+[?5W[7A[K
+  On[K
+⢿  [94mWo[90mrking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[3A⣻  [94mWor[m
+
+
+[4D[?25h[?25l[4AOn failure, [94m%[m
+
+
+
+[13D[?25h[?25l[4A[13C[94merror[m repla
+
+
+
+[24D[?25h[?25l[4A[24Cces [94m%end[m w
+[30D[94mk[90mi[m
+
+
+[6D[?25h[?25l[4A[34Cith the erro
+
+
+
+[46D[?25h[?25l[4A[46Cr message in
+⣽ 
+
+
+[?25h[?25l[4A[58Cside the blo
+
+
+
+[70D[?25h[?25l
+
+
+[?5W[7A[72Cck.
+  [94m<command-number>[m i
+⣽  [94mWorki[90mng...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[18Cncrements
+
+
+
+[27D[?25h[?25l[4A[28Cmonotonically for corre
+
+
+
+[51D[?25h[?25l[4A[51Clation, and
+
+
+
+[62D[?25h[?25l
+
+
+[?5W[7A[65C[94m<flags>[m
+  di[K
+⣾  [94mWorki[90mng...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4Adistinguishes
+[12D[90mW[94morkin[m
+
+
+[7D[?25h[?25l[4A		client-issue
+
+
+
+[26D[?25h[?25l[4A[26Cd commands f
+
+
+
+[38D[?25h[?25l[4A[38Crom server-g
+
+
+
+[50D[?25h[?25l[4A[50Cenerated blo
+
+
+
+[62D[?25h[?25l[4A[62Ccks (such as
+⣷  [90mWo[94mrking[m
+
+
+[8D[?25h[?25l
+
+
+[?5W[7A[77Cthe
+  empty i[K
+⣷  [90mWo[94mrking[90m...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A	initial guard
+
+
+
+[19D[?25h[?25l[4A[20Cblock emitt
+
+
+
+[31D[?25h[?25l[4A[31Ced immediate
+
+
+
+[43D[?25h[?25l[4A[43Cly upon atta
+[52D[90mr[94mking.[m
+
+
+[9D[?25h[?25l
+
+
+[?5W[39A[90m────────────────────────────────────────────────────────────[m
+[34;1m> Explain in about 60 lines how tmux control mode works. Do not run any commands or edit files.[m
+[K
+[37m▸ Thought for 41s[m
+[K
+  [1mtmux control mode[m ([94mtmux -C[m or [94mtmux -CC[m) replaces tmux's full-screen ANSI
+  UI with a line-oriented text protocol over stdin/stdout. It lets an external
+  host—such as a terminal emulator (iTerm2, WezTerm), IDE, or script—render[K
+  windows and panes natively while tmux continues managing PTYs and sessions.
+[K
+  [1m1. Startup and Framing[m
+[K
+  • [94mtmux -C[m attaches in raw control mode, reading commands on stdin and writing
+  protocol lines to stdout.[K
+  • [94mtmux -CC[m disables local terminal echo and wraps the stream in a DCS sequence
+  ([94mESC P 1000 p[m on start, [94mESC \[m on exit), letting a local GUI terminal detect[K
+  control mode automatically—even across an [94mssh[m connection.[K
+[K
+  [1m2. Synchronous Commands and Responses[m
+[K
+  The client writes ordinary tmux commands to stdin, one per line (e.g.,
+  [94mnew-window[m, [94msplit-window[m, [94msend-keys -t %0 -H 6c 73 0d[m). tmux executes them
+  in FIFO order and frames every command's reply in a guarded block:[K
+[K
+[4C[38;5;252m%begin <unix-time> <command-number> <flags>[m
+[43D[38;5;252m<zero or more lines of output>[m[K
+[30D[38;5;252m%end <unix-time> <command-number> <flags>[m
+[K
+  On failure, [94m%error[m replaces [94m%end[m with the error message inside the block.
+  [94m<command-number>[m increments monotonically for correlation, and [94m<flags>[m[K
+  distinguishes client-issued commands from server-generated blocks (such as the
+  empty initial guard block emitted immediately upon attach).[K
+[K
+  [1m3.[m[K
+⣯  [90mWor[94mking.[90m..[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[2C[1m Asynchronou[m
+
+
+
+[14D[?25h[?25l[4A		[1ms Notificati[m
+
+
+
+[26D[?25h[?25l[4A[26C[1mons and Pane[m
+
+
+
+[38D[?25h[?25l
+
+
+
+[?5W[8A[40C[1m Output[m
+[K
+  Outside [94m%begin[m[K
+⣯  [90mWork[94ming..[90m.[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A		/[94m%end[m bloc
+
+
+
+[24D[?25h[?25l[4A[24Cks (never in
+⣟ 
+
+
+[?25h[?25l[4A[36Cterleaved in
+
+
+
+[48D[?25h[?25l[37A[37m▸ Thought for 41s[m
+[K
+  [1mtmux control mode[m ([94mtmux -C[m or [94mtmux -CC[m) replaces tmux's full-screen ANSI
+  UI with a line-oriented text protocol over stdin/stdout. It lets an external
+  host—such as a terminal emulator (iTerm2, WezTerm), IDE, or script—render[K
+  windows and panes natively while tmux continues managing PTYs and sessions.
+[K
+  [1m1. Startup and Framing[m
+[K
+  • [94mtmux -C[m attaches in raw control mode, reading commands on stdin and writing
+  protocol lines to stdout.[K
+  • [94mtmux -CC[m disables local terminal echo and wraps the stream in a DCS sequence
+  ([94mESC P 1000 p[m on start, [94mESC \[m on exit), letting a local GUI terminal detect[K
+  control mode automatically—even across an [94mssh[m connection.[K
+[K
+  [1m2. Synchronous Commands and Responses[m
+[K
+  The client writes ordinary tmux commands to stdin, one per line (e.g.,
+  [94mnew-window[m, [94msplit-window[m, [94msend-keys -t %0 -H 6c 73 0d[m). tmux executes them
+  in FIFO order and frames every command's reply in a guarded block:[K
+[K
+[4C[38;5;252m%begin <unix-time> <command-number> <flags>[m
+[43D[38;5;252m<zero or more lines of output>[m[K
+[30D[38;5;252m%end <unix-time> <command-number> <flags>[m
+[K
+  On failure, [94m%error[m replaces [94m%end[m with the error message inside the block.
+  [94m<command-number>[m increments monotonically for correlation, and [94m<flags>[m[K
+  distinguishes client-issued commands from server-generated blocks (such as the
+  empty initial guard block emitted immediately upon attach).[K
+[K
+  [1m3. Asynchronous Notifications and Pane Output[m
+[K
+  Outside [94m%begin[m/[94m%end[m blocks (never interleaved inside one), tmux pushes
+  r[K
+[4C[90mi[94mng...[m
+
+
+[11D[?25h[?25l[4Areal-time eve
+
+
+
+[13D[?25h[?25l[4A[13Cnts as [94m%[m-p
+
+
+
+[23D[?25h[?25l[4A			prefixed
+
+
+
+[30D[?25h[?25l[3A⡿ 
+
+
+[?25h[?25l[3A⢿  [90mWorking[m
+
+
+[8D[?25h[?25l[37A[K
+[37m▸ Thought for 41s[m[K
+[K
+[?5W[J  [1mtmux control mode[m ([94mtmux -C[m or [94mtmux -CC[m) replaces tmux's full-screen ANSI
+  UI with a line-oriented text protocol over stdin/stdout. It lets an external
+  host—such as a terminal emulator (iTerm2, WezTerm), IDE, or script—render
+  windows and panes natively while tmux continues managing PTYs and sessions.
+
+  [1m1. Startup and Framing[m
+
+  • [94mtmux -C[m attaches in raw control mode, reading commands on stdin and writing
+  protocol lines to stdout.
+  • [94mtmux -CC[m disables local terminal echo and wraps the stream in a DCS sequence
+  ([94mESC P 1000 p[m on start, [94mESC \[m on exit), letting a local GUI terminal detect
+  control mode automatically—even across an [94mssh[m connection.
+
+  [1m2. Synchronous Commands and Responses[m
+
+  The client writes ordinary tmux commands to stdin, one per line (e.g.,
+  [94mnew-window[m, [94msplit-window[m, [94msend-keys -t %0 -H 6c 73 0d[m). tmux executes them
+  in FIFO order and frames every command's reply in a guarded block:
+
+[64D[38;5;252m%begin <unix-time> <command-number> <flags>[m
+[43D[38;5;252m<zero or more lines of output>[m
+[30D[38;5;252m%end <unix-time> <command-number> <flags>[m
+
+  On failure, [94m%error[m replaces [94m%end[m with the error message inside the block.
+  [94m<command-number>[m increments monotonically for correlation, and [94m<flags>[m
+  distinguishes client-issued commands from server-generated blocks (such as the
+  empty initial guard block emitted immediately upon attach).
+
+  [1m3. Asynchronous Notifications and Pane Output[m
+
+  Outside [94m%begin[m/[94m%end[m blocks (never interleaved inside one), tmux pushes
+  real-time events as [94m%[m-prefixed lines:
+
+  • [94m%output %<pan[m
+⢿  [90mWorking[94m...[m
+[90m└ Tip: Press esc to interrupt generation.[m
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[15C[94me-id> <escap[m
+[19D[90m.[94m.[m
+
+
+[10D[?25h[?25l[4A[27C[94med-data>[m: r
+⣻ 
+
+
+[?25h[?25l[4A[38Caw PTY bytes from a pane
+
+
+
+[62D[?25h[?25l[4A[62C, with contr
+
+
+
+[74D[?25h[?25l
+
+
+[?5W[7A[76Col
+  bytes ([K
+⣻  [90mWorking.[94m..[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A	([94m< 0x20[m) an
+[8D[90m.[94m.[m
+
+
+[11D[?25h[?25l[4A[17Cd [94m\[m octal-
+
+
+
+[27D[?25h[?25l[4A[27Cescaped ([94m\x[m
+⣽ 
+
+
+[?25h[?25l[4A[38C[94mxx[m) to fit
+
+
+
+[48D[?25h[?25l[4A[49Con one line. The client
+[62D[90m.[m
+
+
+[11D[?25h[?25l
+
+
+[?5W[6A  unescapes the payload
+⣽  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A			and feeds i
+⣾ 
+
+
+[?25h[?25l[4A[33Ct into its o
+
+
+
+[45D[?25h[?25l[4A[45Cwn terminal
+
+
+
+[56D[?25h[?25l[4A[57Cparser for t
+
+
+
+[69D[?25h[?25l
+
+
+[?5W[7A[71Chat pane.
+  •[K
+⣾  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[2C[94m%extended-[m
+
+
+
+[12D[?25h[?25l[3A⣷ 
+
+
+[?25h[?25l[4A[12C[94moutput %<pane-id> <age-m[m
+
+
+
+[36D[?25h[?25l[4A[36C[94ms> ... : <es[m
+
+
+
+[48D[?25h[?25l[4A[48C[94mcaped-data>[m
+
+
+
+[59D[?25h[?25l[4A[59C: replaces ``
+
+
+
+[72D[?25h[?25l[4A[70C[94m%output[m
+
+
+
+[77D[?25h[?25l[3A⣯ 
+
+
+[?25h[?2004h[>4;2m[?25l
+
+
+[?5W[6A  when flow[K
+⣯  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[10Ccontrol is e
+
+
+
+[22D[?25h[?25l[4A			nabled, repo
+⣟ 
+
+
+[?25h[?25l[4A[34Crting how lo
+
+
+
+[46D[?25h[?25l[4A[46Cng the bytes
+
+
+
+[58D[?25h[?25l[4A[59Cwaited in q
+
+
+
+[70D[?25h[?25l[37A[1m1. Startup and Framing[m
+[K
+  • [94mtmux -C[m attaches in raw control mode, reading commands on stdin and writing
+  protocol lines to stdout.[K
+  • [94mtmux -CC[m disables local terminal echo and wraps the stream in a DCS sequence
+  ([94mESC P 1000 p[m on start, [94mESC \[m on exit), letting a local GUI terminal detect[K
+  control mode automatically—even across an [94mssh[m connection.[K
+[K
+  [1m2. Synchronous Commands and Responses[m
+[K
+  The client writes ordinary tmux commands to stdin, one per line (e.g.,
+  [94mnew-window[m, [94msplit-window[m, [94msend-keys -t %0 -H 6c 73 0d[m). tmux executes them
+  in FIFO order and frames every command's reply in a guarded block:[K
+[K
+[4C[38;5;252m%begin <unix-time> <command-number> <flags>[m
+[43D[38;5;252m<zero or more lines of output>[m[K
+[30D[38;5;252m%end <unix-time> <command-number> <flags>[m
+[K
+  On failure, [94m%error[m replaces [94m%end[m with the error message inside the block.
+  [94m<command-number>[m increments monotonically for correlation, and [94m<flags>[m[K
+  distinguishes client-issued commands from server-generated blocks (such as the
+  empty initial guard block emitted immediately upon attach).[K
+[K
+  [1m3. Asynchronous Notifications and Pane Output[m
+[K
+  Outside [94m%begin[m/[94m%end[m blocks (never interleaved inside one), tmux pushes
+  real-time events as [94m%[m-prefixed lines:[K
+[K
+  • [94m%output %<pane-id> <escaped-data>[m: raw PTY bytes from a pane, with control
+  bytes ([94m< 0x20[m) and [94m\[m octal-escaped ([94m\xxx[m) to fit on one line. The client[K
+  unescapes the payload and feeds it into its own terminal parser for that pane.
+  • [94m%extended-output %<pane-id> <age-ms> ... : <escaped-data>[m: replaces [94m%output[m[K
+  when flow control is enabled, reporting how long the bytes waited in queue.[K
+  • Topology/state e[K
+
+
+
+[18D[?25h[?25l[4A[18Cvents: [94m%[m
+
+
+
+[26D[?25h[?25l[3A⡿ 
+
+
+[?25h[?25l[4A[26C[94mwindow-add[m, [94m%window-cl[m
+
+
+
+[48D[?25h[?25l[4A[48C[94mose[m, [94m%wind[m
+
+
+
+[58D[?25h[?25l[4A[58C[94mow-renamed[m,
+
+
+
+[69D[?25h[?25l
+
+
+[?5W[6A  [94m%window-[m[K
+⡿  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[8C[94mpane-changed[m
+⢿  [94mW[m
+
+
+[?25h[?25l[4A[20C,
+
+
+
+[21D[?25h[?25l[4A			[94m%layout-change[m (seria
+⣻  [94mWo[m
+
+
+[?25h[?25l[4A[43Clized pane g
+
+
+
+[55D[?25h[?25l[4A[55Ceometry),
+
+
+
+[64D[?25h[?25l[37A• [94mtmux -C[m attaches in raw control mode, reading commands on stdin and writing
+  protocol lines to stdout.[K
+  • [94mtmux -CC[m disables local terminal echo and wraps the stream in a DCS sequence
+  ([94mESC P 1000 p[m on start, [94mESC \[m on exit), letting a local GUI terminal detect[K
+  control mode automatically—even across an [94mssh[m connection.[K
+[K
+  [1m2. Synchronous Commands and Responses[m
+[K
+  The client writes ordinary tmux commands to stdin, one per line (e.g.,
+  [94mnew-window[m, [94msplit-window[m, [94msend-keys -t %0 -H 6c 73 0d[m). tmux executes them
+  in FIFO order and frames every command's reply in a guarded block:[K
+[K
+[4C[38;5;252m%begin <unix-time> <command-number> <flags>[m
+[43D[38;5;252m<zero or more lines of output>[m[K
+[30D[38;5;252m%end <unix-time> <command-number> <flags>[m
+[K
+  On failure, [94m%error[m replaces [94m%end[m with the error message inside the block.
+  [94m<command-number>[m increments monotonically for correlation, and [94m<flags>[m[K
+  distinguishes client-issued commands from server-generated blocks (such as the
+  empty initial guard block emitted immediately upon attach).[K
+[K
+  [1m3. Asynchronous Notifications and Pane Output[m
+[K
+  Outside [94m%begin[m/[94m%end[m blocks (never interleaved inside one), tmux pushes
+  real-time events as [94m%[m-prefixed lines:[K
+[K
+  • [94m%output %<pane-id> <escaped-data>[m: raw PTY bytes from a pane, with control
+  bytes ([94m< 0x20[m) and [94m\[m octal-escaped ([94m\xxx[m) to fit on one line. The client[K
+  unescapes the payload and feeds it into its own terminal parser for that pane.
+  • [94m%extended-output %<pane-id> <age-ms> ... : <escaped-data>[m: replaces [94m%output[m[K
+  when flow control is enabled, reporting how long the bytes waited in queue.[K
+  • Topology/state events: [94m%window-add[m, [94m%window-close[m, [94m%window-renamed[m,[K
+  [94m%window-pane-changed[m, [94m%layout-change[m (serialized pane geometry),[K
+[63D[94msession-ch[m[K
+
+
+
+[11D[?25h[?25l[4A[11C[94manged[m, [94m%se[m
+[18D[94mr[90mk[m
+
+
+[5D[?25h[?25l[4A[21C[94mssions-chang[m
+
+
+
+[33D[?25h[?25l[4A[33C[94med[m, [94m%[m
+⣽ 
+
+
+[?25h[?25l[4A[38C[94msession-rena[m
+
+
+
+[50D[?25h[?25l
+
+
+[?5W[7A[52C[94mmed[m,
+  [94m%pa[m[K
+⣽  [94mWork[90ming...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[3C[94mne-mode-changed[m, and [94m%[m
+
+
+
+[25D[?25h[?25l[4A[25C[94munlinked-win[m
+
+
+
+[37D[?25h[?25l
+
+
+[?5W[7A[39C[94mdow-*[m.
+  •[K
+⣾  [94mWork[90ming...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[2C[94m%subscription-changed[m
+[18D[94mi[90mn[m
+
+
+[7D[?25h[?25l[4A[23C: pushed upd
+
+
+
+[35D[?25h[?25l[4A[35Cates for tmu
+⣷  [90mW[94morkin[m
+
+
+[7D[?25h[?25l[4A[47Cx format str
+
+
+
+[59D[?25h[?25l[4A[59Cings registe
+
+
+
+[71D[?25h[?25l
+
+
+[?5W[7A[73Cred
+  with ``[K
+⣷  [90mW[94morkin[90mg...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[5C[94mrefresh-clie[m
+
+
+
+[17D[?25h[?25l[4A[17C[94mnt -B[m, elim
+[26D[90mo[94mrking[m
+
+
+[8D[?25h[?25l[4A[28Cinating the
+⣯ 
+
+
+[?25h[?25l
+
+
+[?5W[7A[42Cneed to poll state.
+  • ``[K
+⣯  [90mWo[94mrking[90m...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[2C[94m%exit [reaso[m
+
+
+
+[14D[?25h[?25l[4A		[94mn][m: emitted
+[22D[90mr[94mking.[m
+
+
+[9D[?25h[?25l[4A[26Cwhen the co
+
+
+
+[37D[?25h[?25l[4A[37Cntrol client
+⣟ 
+
+
+[?25h[?25l[4A[50Cdetaches or
+
+
+
+[61D[?25h[?25l[4A[62Ctmux exits.
+
+
+
+[73D[?25h[?25l
+
+
+
+[?5W[7A[K
+  [1m4. Sizing, Input,[m[K
+⡿  [90mWork[94ming..[90m.[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[17C[1m and Flow Con[m
+[25D[90mi[94mng...[m
+
+
+[11D[?25h[?25l
+
+
+
+[?5W[8A				[1mtrol[m
+[K
+  Because[K
+⡿  [90mWorki[94mng...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A	e the host ap
+
+
+
+[19D[?25h[?25l[4A[19Cplication ow
+
+
+
+[31D[?25h[?25l[4A[31Cns rendering
+
+
+
+[43D[?25h[?25l[4A[44Cand input,
+⢿  [90mWorkin[m
+
+
+[7D[?25h[?25l[4A[55Cit coordinat
+
+
+
+[67D[?25h[?25l[4A[67Ces with tmux
+
+
+
+[79D[?25h[?25l
+
+
+[?5W[6A  via [94mrefresh-client[m an
+⢿  [90mWorkin[94mg...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[21Cd standard c
+
+
+
+[33D[?25h[?25l
+
+
+
+[?5W[8A[35Commands:
+[K
+  • **[K
+⢿  [90mWorking[94m...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[2C[1mSizing[m: ``
+⣻ 
+
+
+[?25h[?25l[4A[10C[94mrefresh-clie[m
+
+
+
+[22D[?25h[?25l[4A			[94mnt -C WxH[m (
+
+
+
+[33D[?25h[?25l[4A[33Cor per
+
+
+
+[39D[?25h[?25l[4A[39C-window [94m@id:WxH[m) sets
+⣽  [90mWorking.[m
+
+
+[9D[?25h[?25l[37A  [38;5;252m%begin <unix-time> <command-number> <flags>[m
+[43D[38;5;252m<zero or more lines of output>[m[K
+[30D[38;5;252m%end <unix-time> <command-number> <flags>[m
+[K
+  On failure, [94m%error[m replaces [94m%end[m with the error message inside the block.
+  [94m<command-number>[m increments monotonically for correlation, and [94m<flags>[m[K
+  distinguishes client-issued commands from server-generated blocks (such as the
+  empty initial guard block emitted immediately upon attach).[K
+[K
+  [1m3. Asynchronous Notifications and Pane Output[m
+[K
+  Outside [94m%begin[m/[94m%end[m blocks (never interleaved inside one), tmux pushes
+  real-time events as [94m%[m-prefixed lines:[K
+[K
+  • [94m%output %<pane-id> <escaped-data>[m: raw PTY bytes from a pane, with control
+  bytes ([94m< 0x20[m) and [94m\[m octal-escaped ([94m\xxx[m) to fit on one line. The client[K
+  unescapes the payload and feeds it into its own terminal parser for that pane.
+  • [94m%extended-output %<pane-id> <age-ms> ... : <escaped-data>[m: replaces [94m%output[m[K
+  when flow control is enabled, reporting how long the bytes waited in queue.[K
+  • Topology/state events: [94m%window-add[m, [94m%window-close[m, [94m%window-renamed[m,[K
+  [94m%window-pane-changed[m, [94m%layout-change[m (serialized pane geometry),[K
+[63D[94msession-changed[m, [94m%sessions-changed[m, [94m%session-renamed[m,[K
+[53D[94mpane-mode-changed[m, and [94m%unlinked-window-*[m.[K
+  • [94m%subscription-changed[m: pushed updates for tmux format strings registered
+  with [94mrefresh-client -B[m, eliminating the need to poll state.[K
+  • [94m%exit [reason][m: emitted when the control client detaches or tmux exits.
+[K
+  [1m4. Sizing, Input, and Flow Control[m
+[K
+  Because the host application owns rendering and input, it coordinates with tmux
+  via [94mrefresh-client[m and standard commands:[K
+[K
+  • [1mSizing[m: [94mrefresh-client -C WxH[m (or per-window [94m@id:WxH[m) sets native
+  vie[K
+
+
+
+[?25h[?25l[4Aviewport dimens
+
+
+
+[15D[?25h[?25l[4A		sions so tmux resizes pan
+[30D[90m.[94m.[m
+
+
+[11D[?25h[?25l[4A[39Ce PTYs to ma
+
+
+
+[51D[?25h[?25l[4A[51Ctch the
+
+
+
+[58D[?25h[?25l[3A⣾ 
+
+
+[?25h[?25l
+
+
+[?5W[7A[61CUI.
+  • [1mInp[m[K
+⣾  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[5C[1mut[m: Keystr
+
+
+
+[15D[?25h[?25l[4A		rokes and mou
+
+
+
+[27D[?25h[?25l[4A[27Cse actions a
+
+
+
+[39D[?25h[?25l[4A[39Cre forwarded
+⣷ 
+
+
+[?25h[?25l[4A[52Cvia [94msend-k[m
+
+
+
+[62D[?25h[?25l[4A[62C[94meys[m (often
+
+
+
+[72D[?25h[?25l
+
+
+[?5W[6A  with [94m-H[m hex encoding t
+⣷  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A			o avoid quot
+⣯ 
+
+
+[?25h[?25l[4A[34Cing or contr
+
+
+
+[46D[?25h[?25l[4A[46Col-character
+
+
+
+[58D[?25h[?25l
+
+
+[?5W[7A[61Cissues).
+  •[K
+⣯  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[2C[1mClient fla[m
+
+
+
+[12D[?25h[?25l[4A[12C[1mgs & backpre[m
+
+
+
+[24D[?25h[?25l[4A[24C[1mssure[m:
+⣟ 
+
+
+[?25h[?25l[4A[31C[94mrefresh-cl[m
+
+
+
+[41D[?25h[?25l[4A[41C[94mient -f[m set
+
+
+
+[52D[?25h[?25l[37AOn failure, [94m%error[m replaces [94m%end[m with the error message inside the block.
+  [94m<command-number>[m increments monotonically for correlation, and [94m<flags>[m[K
+  distinguishes client-issued commands from server-generated blocks (such as the
+  empty initial guard block emitted immediately upon attach).[K
+[K
+  [1m3. Asynchronous Notifications and Pane Output[m
+[K
+  Outside [94m%begin[m/[94m%end[m blocks (never interleaved inside one), tmux pushes
+  real-time events as [94m%[m-prefixed lines:[K
+[K
+  • [94m%output %<pane-id> <escaped-data>[m: raw PTY bytes from a pane, with control
+  bytes ([94m< 0x20[m) and [94m\[m octal-escaped ([94m\xxx[m) to fit on one line. The client[K
+  unescapes the payload and feeds it into its own terminal parser for that pane.
+  • [94m%extended-output %<pane-id> <age-ms> ... : <escaped-data>[m: replaces [94m%output[m[K
+  when flow control is enabled, reporting how long the bytes waited in queue.[K
+  • Topology/state events: [94m%window-add[m, [94m%window-close[m, [94m%window-renamed[m,[K
+  [94m%window-pane-changed[m, [94m%layout-change[m (serialized pane geometry),[K
+[63D[94msession-changed[m, [94m%sessions-changed[m, [94m%session-renamed[m,[K
+[53D[94mpane-mode-changed[m, and [94m%unlinked-window-*[m.[K
+  • [94m%subscription-changed[m: pushed updates for tmux format strings registered
+  with [94mrefresh-client -B[m, eliminating the need to poll state.[K
+  • [94m%exit [reason][m: emitted when the control client detaches or tmux exits.
+[K
+  [1m4. Sizing, Input, and Flow Control[m
+[K
+  Because the host application owns rendering and input, it coordinates with tmux
+  via [94mrefresh-client[m and standard commands:[K
+[K
+  • [1mSizing[m: [94mrefresh-client -C WxH[m (or per-window [94m@id:WxH[m) sets native
+  viewport dimensions so tmux resizes pane PTYs to match the UI.[K
+  • [1mInput[m: Keystrokes and mouse actions are forwarded via [94msend-keys[m (often
+  with [94m-H[m hex encoding to avoid quoting or control-character issues).[K
+  • [1mClient flags & backpressure[m: [94mrefresh-client -f[m sets options like[K
+  [94mread-o[m[K
+
+
+
+[6D[?25h[?25l[4A	[94mnly[m, [94mignor[m
+
+
+
+[16D[?25h[?25l[4A[16C[94me-size[m, [94mno[m
+⡿ 
+
+
+[?25h[?25l[4A[26C[94m-output[m, and [94mpause-aft[m
+
+
+
+[48D[?25h[?25l[4A[48C[94mer=N[m. If a
+⢿ 
+
+
+[?25h[?25l[4A[59Cnoisy pane
+
+
+
+[69D[?25h[?25l
+
+
+[?5W[6A  lags behind
+⢿  [90mWorking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[12Cby more tha
+
+
+
+[23D[?25h[?25l[4A			an [94mN[m
+
+
+
+[26D[?25h[?25l[3A⣻  [94mW[m
+
+
+[?25h[?2004h[>4;2m[?25l[4A[27Cseconds, t
+[35D[94mo[90mr[m
+
+
+[4D[?25h[?25l[4A[37Cmux emits [94m%[m
+⣽ 
+
+
+[?25h[?25l[4A[48C[94mpause %<pane[m
+
+
+
+[60D[?25h[?25l[4A[60C[94m-id>[m and ha
+
+
+
+[71D[?25h[?25l
+
+
+[?5W[7A[73Clts
+  that pane's output
+⣽  [94mWor[90mking...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[19Cso it canno
+
+
+
+[30D[?25h[?25l[4A				t starve other panes; th
+⣾ 
+
+
+[?25h[?25l[4A[54Ce
+[51D[94mk[90mi[m
+
+
+[6D[?25h[?25l[4A[56Cclient resumes it via
+
+
+
+[77D[?25h[?25l
+
+
+[?5W[6A  [94mrefresh-cl[m[K
+⣾  [94mWork[90ming...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[10C[94mient -A %<pa[m
+
+
+
+[22D[?25h[?25l[4A			[94mne-id>:conti[m
+
+
+
+[34D[?25h[?25l[4A[34C[94mnue[m (confir
+⣷  [94mWorki[m
+
+
+[6D[?25h[?25l[4A[45Cmed by [94m%[m
+
+
+
+[53D[?25h[?25l[4A[53C[94mcontinue[m).
+[62D[90mW[94morkin[m
+
+
+[7D[?25h[?25l
+
+
+
+[?5W[7A[K
+  [1m5. Clie[m[K
+⣯  [90mW[94morkin[90mg...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[7C[1mnt Loop and[m
+
+
+
+[18D[?25h[?25l
+
+
+
+[?5W[8A[20C[1m Teardown[m
+[K
+  A c[K
+⣯  [90mW[94morkin[90mg...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m
+
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4AA control clien
+
+
+
+[15D[?25h[?25l[4A		nt only needs
+[25D[90mo[94mrking[m
+
+
+[8D[?25h[?25l[4A[28Ca small sta
+
+
+
+[39D[?25h[?25l[4A[39Cte machine:
+⣟ 
+
+
+[?25h[?25l[4A[51Cinside
+
+
+
+[57D[?25h[?25l[4A[58C[94m%begin[m, a
+
+
+
+[67D[?25h[?25l
+
+
+[?5W[7A[69Cccumulate
+  li[K
+⣟  [90mWor[94mking.[90m..[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4Alines until matching [94m%end[m
+
+
+
+[25D[?25h[?25l[4A[25C/[94m%error[m t
+
+
+
+[34D[?25h[?25l[4A[34Co resolve th
+⡿ 
+
+
+[?25h[?25l[4A[46Ce oldest pen
+[54D[90mk[94ming..[m
+
+
+[10D[?25h[?25l[4A[58Cding command
+
+
+
+[70D[?25h[?25l
+
+
+[?5W[7A[72C;
+  outside [94m%[m[K
+⡿  [90mWork[94ming..[90m.[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4A[9C[94mbegin[m, disp
+
+
+
+[20D[?25h[?25l[4A[20Catch [94m%[m not
+
+
+
+[30D[?25h[?25l[4A				ifications t
+⢿  [90mWorki[94mng...[m
+
+
+[11D[?25h[?25l[4A[42Co update pan
+
+
+
+[54D[?25h[?25l[4A[54Ces and UI st
+
+
+
+[66D[?25h[?25l[37A• [94m%output %<pane-id> <escaped-data>[m: raw PTY bytes from a pane, with control
+  bytes ([94m< 0x20[m) and [94m\[m octal-escaped ([94m\xxx[m) to fit on one line. The client[K
+  unescapes the payload and feeds it into its own terminal parser for that pane.
+  • [94m%extended-output %<pane-id> <age-ms> ... : <escaped-data>[m: replaces [94m%output[m[K
+  when flow control is enabled, reporting how long the bytes waited in queue.[K
+  • Topology/state events: [94m%window-add[m, [94m%window-close[m, [94m%window-renamed[m,[K
+  [94m%window-pane-changed[m, [94m%layout-change[m (serialized pane geometry),[K
+[63D[94msession-changed[m, [94m%sessions-changed[m, [94m%session-renamed[m,[K
+[53D[94mpane-mode-changed[m, and [94m%unlinked-window-*[m.[K
+  • [94m%subscription-changed[m: pushed updates for tmux format strings registered
+  with [94mrefresh-client -B[m, eliminating the need to poll state.[K
+  • [94m%exit [reason][m: emitted when the control client detaches or tmux exits.
+[K
+  [1m4. Sizing, Input, and Flow Control[m
+[K
+  Because the host application owns rendering and input, it coordinates with tmux
+  via [94mrefresh-client[m and standard commands:[K
+[K
+  • [1mSizing[m: [94mrefresh-client -C WxH[m (or per-window [94m@id:WxH[m) sets native
+  viewport dimensions so tmux resizes pane PTYs to match the UI.[K
+  • [1mInput[m: Keystrokes and mouse actions are forwarded via [94msend-keys[m (often
+  with [94m-H[m hex encoding to avoid quoting or control-character issues).[K
+  • [1mClient flags & backpressure[m: [94mrefresh-client -f[m sets options like[K
+  [94mread-only[m, [94mignore-size[m, [94mno-output[m, and [94mpause-after=N[m. If a noisy pane
+  lags behind by more than [94mN[m seconds, tmux emits [94m%pause %<pane-id>[m and halts
+  that pane's output so it cannot starve other panes; the client resumes it via
+  [94mrefresh-client -A %<pane-id>:continue[m (confirmed by [94m%continue[m).[K
+[K
+  [1m5. Client Loop and Teardown[m
+[K
+  A control client only needs a small state machine: inside [94m%begin[m, accumulate
+  lines until matching [94m%end[m/[94m%error[m to resolve the oldest pending command;[K
+  outside [94m%begin[m, dispatch [94m%[m notifications to update panes and UI state.[K
+  Sending[K
+
+
+
+[7D[?25h[?25l[4A	g an empty line, [94mdetach-[m
+
+
+
+[30D[?25h[?25l[4A				[94mclient[m, or
+	[90mn[94mg[m
+
+
+[8D[?25h[?25l[4A[41CEOF detaches
+⣻ 
+
+
+[?25h[?25l[4A[54Ccleanly whi
+
+
+
+[65D[?25h[?25l
+
+
+[?5W[7A[67Cle leaving
+  t[K
+⣻  [90mWorkin[94mg...[m[K
+[90m└ Tip: Press esc to interrupt generation.[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90mesc to cancel[m[87X[87C[2mGemini 4 Neon · high[m[2A[2C[?25h[?25l[4Athe underlyin
+
+
+
+[13D[?25h[?25l[4A[13Cg tmux session running.
+[29D[90mg[94m.[m
+
+
+[9D[?25h[?25l
+
+[J[5A[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[94m>[m[K
+[90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[90m? for shortcuts[m[85X[85C[2mGemini 4 Neon · high[m[2A[2C[?25h[?2004h[>4;2m[?2004h[>4;2m

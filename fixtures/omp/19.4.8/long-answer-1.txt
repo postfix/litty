@@ -1,0 +1,40 @@
+ acceptable but to be safe I'll present them as sample protocol output, which is fine.
+
+ Let me write it.
+
+ tmux control mode: the idea
+
+ Normal tmux is a terminal multiplexer for a terminal: the server draws panes inside its own screen model, and the
+ client is a thin renderer of the resulting character grid. tmux decides colors, cursor positions, and how much of the
+ screen to repaint.
+
+ Control mode flips that relationship. The client asks the server to stop drawing and instead stream the raw output of
+ each pane, tagged with which pane it came from. The client — iTerm2, Emacs, VS Code, a script — takes over the job of
+ rendering. Where a normal client receives "put an A at row 4, column 12", a control-mode client receives "pane %3
+ produced these bytes".
+
+ The wire protocol is a DCS (Device Control String) escape sequence, introduced with -CC:
+
+ - tmux -CC — control mode as a client: the outer terminal sees \x1bP1000p … and it is expected to speak the protocol.
+ - tmux -CC attach — attach an existing session in control mode.
+ - tmux -C — the same protocol on stdin/stdout with no DCS framing, i.e. raw lines. That is what scripts and tmux -CC
+   implementations use underneath.
+
+ The framing
+
+ Everything the server says is a line, starting with %:
+
+```
+%begin 1699999999 123 0
+...command output, arbitrary bytes, possibly many lines...
+%end 1699999999 123 0
+```
+
+ %begin/%end bracket the output of one command you sent. If the command failed, %error replaces %end. The three numbers
+ are a times
+
+  ⎋ Working…
+
+╭── ⠙ 4s > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/WorkSpace/.litty-agents-scratch/repo > ⑂ main ▶─1%──────┃────1M───╮
+╰─                                                                                                                    ─╯
+min: full

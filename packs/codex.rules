@@ -1,0 +1,29 @@
+# Codex CLI (program "codex"). Recorded against 0.174.0, 120x40.
+#
+# The live rule only raises a popup; nothing here approves by default.
+# Options read "1. Yes, proceed (y)": the digit key alone commits the choice
+# (checked on a private tmux server, answering No), so no `confirm`. The
+# option_line drops the trailing "(y)" so a label is the plain wording.
+# The empty input row shows the placeholder "› Ask Codex to do anything".
+
+rule "codex-approval-waiting" [program: codex] {
+  has_keyword(["Would you like to run the following command?"])
+} -> popup(text="Codex is waiting for an approval", target="source")
+
+# Examples. Each line that starts with "#| " is a rule: remove the "#| " to
+# use it. Keep dry_run: true until the audit log (`would_answer`) shows the
+# rule picks what you mean; narrow the condition first, for example with
+# pane.project == "/path/to/project", or by the command text it shows.
+#
+#| rule "codex-approve" [program: codex, prompt_rows: 13, footer_rows: 1, dry_run: true,
+#|     option_line: "^\\W*(?P<key>\\d)[.)]\\s+(?P<label>.+?)(?: \\([a-z]+\\))?\\s*$"] {
+#|   has_keyword(["Would you like to run the following command?"])
+#| } -> answer(label="Yes, proceed")
+#
+#| rule "codex-decline" [program: codex, prompt_rows: 13, footer_rows: 1, dry_run: true,
+#|     option_line: "^\\W*(?P<key>\\d)[.)]\\s+(?P<label>.+?)(?: \\([a-z]+\\))?\\s*$"] {
+#|   has_keyword(["Would you like to run the following command?"])
+#| } -> answer(label="No, and tell Codex what to do differently")
+#
+# Typing into the prompt (needs cursor_line; type() refuses an open menu):
+#   rule "codex-continue" [program: codex, cursor_line: "^› ?(Ask Codex to do anything)?$", dry_run: true] { ... } -> type(text="continue")

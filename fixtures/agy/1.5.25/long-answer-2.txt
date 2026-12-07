@@ -1,0 +1,40 @@
+  bytes (< 0x20) and \ octal-escaped (\xxx) to fit on one line. The client
+  unescapes the payload and feeds it into its own terminal parser for that pane.
+  • %extended-output %<pane-id> <age-ms> ... : <escaped-data>: replaces %output
+  when flow control is enabled, reporting how long the bytes waited in queue.
+  • Topology/state events: %window-add, %window-close, %window-renamed,
+  %window-pane-changed, %layout-change (serialized pane geometry),
+  %session-changed, %sessions-changed, %session-renamed,
+  %pane-mode-changed, and %unlinked-window-*.
+  • %subscription-changed: pushed updates for tmux format strings registered
+  with refresh-client -B, eliminating the need to poll state.
+  • %exit [reason]: emitted when the control client detaches or tmux exits.
+
+  4. Sizing, Input, and Flow Control
+
+  Because the host application owns rendering and input, it coordinates with tmux
+  via refresh-client and standard commands:
+
+  • Sizing: refresh-client -C WxH (or per-window @id:WxH) sets native
+  viewport dimensions so tmux resizes pane PTYs to match the UI.
+  • Input: Keystrokes and mouse actions are forwarded via send-keys (often
+  with -H hex encoding to avoid quoting or control-character issues).
+  • Client flags & backpressure: refresh-client -f sets options like
+  read-only, ignore-size, no-output, and pause-after=N. If a noisy pane
+  lags behind by more than N seconds, tmux emits %pause %<pane-id> and halts
+  that pane's output so it cannot starve other panes; the client resumes it via
+  refresh-client -A %<pane-id>:continue (confirmed by %continue).
+
+  5. Client Loop and Teardown
+
+  A control client only needs a small state machine: inside %begin, accumulate
+  lines until matching %end/%error to resolve the oldest pending command;
+  outside %begin, dispatch % notifications to update panes and UI state.
+  Sending an empty line, detach-client, or EOF detaches cleanly while leaving
+  the underlying tmux session running.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                                     Gemini 4 Neon · high
+
