@@ -30,4 +30,8 @@ After recording, edit each new `.json`: its `expect` is `{"rule": "-", "action":
 
 Test hooks: `LITTY_REC_ROOT` (output root, default the repository), `LITTY_REC_SOCKET` (default `litty-rec`), `LITTY_REC_DRIVER` (a shell command run instead of attaching, with `$PANE` and `$REC_SNAP_CMD` set).
 
-Check: `go test ./scripts/`; with `LITTY_TMUX_IT=1` it also records on a private server.
+Check (with `LITTY_TMUX_IT=1` it also records on a private server):
+
+```sh
+go test ./scripts/
+```

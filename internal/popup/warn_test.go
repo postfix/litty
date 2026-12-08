@@ -24,6 +24,11 @@ type warnRig struct {
 
 func startWarn(t *testing.T, plain bool, req Request) *warnRig {
 	t.Helper()
+	return startWarnWidth(t, plain, req, 0)
+}
+
+func startWarnWidth(t *testing.T, plain bool, req Request, width int) *warnRig {
+	t.Helper()
 	w := &warnRig{dir: t.TempDir(), done: make(chan error, 1)}
 	q := New(w.dir, "/opt/litty")
 	req.ID = 77
@@ -33,7 +38,7 @@ func startWarn(t *testing.T, plain bool, req Request) *warnRig {
 	pr, pw := io.Pipe()
 	w.in = pw
 	term := Term{
-		In: pr, Out: &w.out, Ignore: 150 * time.Millisecond,
+		In: pr, Out: &w.out, Width: width, Ignore: 150 * time.Millisecond,
 		MakeRaw: func() (func(), error) { w.raw++; return func() { w.restored++ }, nil },
 		Run: func(args ...string) (string, error) {
 			w.mu.Lock()

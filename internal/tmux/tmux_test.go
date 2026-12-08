@@ -402,7 +402,7 @@ func TestEveryTmuxChildHasArgv0LittyTmuxAndDashU(t *testing.T) {
 	}
 	for name, cmd := range map[string]*exec.Cmd{
 		"open":  openCommand("$1"),
-		"popup": popupCommand("client0", "/bin/litty warn --req 1"),
+		"popup": popupCommand("client0", "/bin/litty warn --req 1", 0, 0),
 	} {
 		if cmd.Args[0] != "litty-tmux" || cmd.Args[1] != "-u" {
 			t.Errorf("%s argv: %q", name, cmd.Args)
@@ -526,18 +526,18 @@ func TestCaptureRefusesBadShape(t *testing.T) {
 
 func TestClientsDropsControlAndLittySession(t *testing.T) {
 	calls := stubRun(t, func(string, []string) (string, error) {
-		return "/dev/pts/1\t0\t1700\t1\twork\t@1\t%1\n" +
-			"litty-ctl\t1\t1800\t1\twork\t@1\t%1\n" +
-			"/dev/pts/2\t0\t1900\t0\t_litty\t@9\t%9\n" +
-			"/dev/pts/3\t0\t1600\t0\tother\t@2\t%2\n", nil
+		return "/dev/pts/1\t0\t1700\t1\twork\t@1\t%1\t200\t50\n" +
+			"litty-ctl\t1\t1800\t1\twork\t@1\t%1\t80\t24\n" +
+			"/dev/pts/2\t0\t1900\t0\t_litty\t@9\t%9\t80\t24\n" +
+			"/dev/pts/3\t0\t1600\t0\tother\t@2\t%2\t120\t40\n", nil
 	})
 	got, err := Clients()
 	if err != nil {
 		t.Fatal(err)
 	}
 	want := []ClientInfo{
-		{Name: "/dev/pts/1", Activity: 1700, UTF8: true, Session: "work", Window: "@1", Pane: "%1"},
-		{Name: "/dev/pts/3", Activity: 1600, UTF8: false, Session: "other", Window: "@2", Pane: "%2"},
+		{Name: "/dev/pts/1", Activity: 1700, UTF8: true, Session: "work", Window: "@1", Pane: "%1", Width: 200, Height: 50},
+		{Name: "/dev/pts/3", Activity: 1600, UTF8: false, Session: "other", Window: "@2", Pane: "%2", Width: 120, Height: 40},
 	}
 	if fmt.Sprint(got) != fmt.Sprint(want) {
 		t.Fatalf("got %+v", got)
@@ -919,5 +919,18 @@ func TestProjectSkipsStrayGitFolder(t *testing.T) {
 	t.Cleanup(func() { hasGit = oldHas })
 	if got := Project(filepath.Join(stray, "deep")); got != repo {
 		t.Fatalf("got %q want %q", got, repo)
+	}
+}
+
+func TestPopupCommandSizes(t *testing.T) {
+	join := func(c *exec.Cmd) string { // from the subcommand on: the socket flags vary
+		a := strings.Join(c.Args, " ")
+		return a[strings.Index(a, "display-popup"):]
+	}
+	if got, want := join(popupCommand("c0", "/bin/litty warn --req 1", 52, 9)), "display-popup -c c0 -w 52 -h 9 -E /bin/litty warn --req 1"; got != want {
+		t.Errorf("sized: %q want %q", got, want)
+	}
+	if got := join(popupCommand("c0", "/bin/litty run-exec --req 1", 0, 0)); !strings.Contains(got, "-w 100% -h 100%") {
+		t.Errorf("unsized must stay full screen: %q", got)
 	}
 }

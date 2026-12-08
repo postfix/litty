@@ -740,7 +740,7 @@ rule "litty-git-status" [priority: 10, program: claude, footer_rows: 2, prompt_r
     *   **`LoadBuffer(name, text)`.** Runs `load-buffer -b <name> -` with the text on stdin. The name must match `[A-Za-z0-9_-]+`.
     *   **`SetOption(name, value)`, `UnsetOption(name)`, `ShowOption(name)`.** Set, unset or read a global tmux option.
     *   **`SocketPath()`.** Returns `#{socket_path}` of the running server, or an error when there is none.
-    *   **`Popup(client, fixedCmd) (*exec.Cmd, error)`.** Starts `display-popup` and returns the running process, so the caller can wait for it to exit.
+    *   **`Popup(client, fixedCmd, w, h) (*exec.Cmd, error)`.** Starts `display-popup` with decimal width and height (0,0 means 100%) and returns the running process, so the caller can wait for it to exit.
 
 #### 5. `./internal/tmux/proc.go` (Create)
 
@@ -1115,7 +1115,7 @@ rule "litty-git-status" [priority: 10, program: claude, footer_rows: 2, prompt_r
 
             With no client attached, nothing is delivered and requests wait.
         3.  Write the client's name into the request's `client` field: write a new file, then rename it over the old one.
-        4.  Start `Popup(client, '<bin> <body> --req <id>')` (file 4), where `<bin>` is the daemon's own path, which runs `display-popup -c <client> -w 100% -h 100% -E '<command>'` as a separate process, and mark the client as showing that request.
+        4.  Start `Popup(client, '<bin> <body> --req <id>', w, h)` (file 4), where `<bin>` is the daemon's own path, which runs `display-popup -c <client> -w <w> -h <h> -E '<command>'` as a separate process. `popup.Size` computes `w` and `h` from the request text for `warn` and `popup` (text wrapped at 80% of the client width, minimum 30x5, clamped to the client); `run` and an unknown client size use 100%. Both are decimals, so argv still holds no screen text, and mark the client as showing that request.
             *   The kinds map to bodies: `warn` → `warn`, `popup` → `warn --plain`, `run` → `run-exec`.
             *   Only the fixed body name and the decimal ID appear in the command string.
         5.  A goroutine waits for that process to exit. Then:

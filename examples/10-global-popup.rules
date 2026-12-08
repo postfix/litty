@@ -1,0 +1,30 @@
+# Example 10: raise a popup when any pane asks for a password or key passphrase
+#
+# Scope: every pane of every session, whatever program runs in it and
+#   whatever folder it is in. The rule has no program option and no
+#   pane.project condition, so it is the one example that is not narrowed to
+#   the placeholder project and needs no path edit.
+# What it does: when a pane shows "[sudo] password for" (sudo) or "Enter
+#   passphrase for key" (ssh), shows a popup on the client that views the
+#   pane's window and flags that window in the status line. target="source"
+#   puts it on the window that holds the pane. cooldown: 30s allows one popup
+#   per pane per 30 seconds while the prompt stays on screen. The prompt text
+#   does not depend on the program, so the same rule fires in a shell, in
+#   Claude Code, or in any other pane.
+# Why only popup (and run): a popup and a run write to no pane, so no check
+#   depends on the project. answer, type and keys write into a pane and
+#   require the option program; the gate also refuses them as unknown_project
+#   when the pane's project is unknown, so a send rule cannot be global.
+# Agent: none (any program). Screens: a bash and a zsh pane outside any
+#   project, and a Claude Code 2.1.337 screen whose row 3 was hand-edited to
+#   show a sudo prompt.
+# Install:
+#   1. cp examples/10-global-popup.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/10-global-popup.rules
+#   2. litty reload
+# Test (no tmux, no model, nothing is sent):
+#   litty test examples/10-global-popup.rules examples/fixtures/10-global-popup
+#
+rule "any-pane-password-popup" [cooldown: 30s] {
+  has_keyword(["[sudo] password for", "Enter passphrase for key"])
+} -> popup(text="A password prompt is waiting in " + pane.command + " (" + pane.cwd + ")", target="source")

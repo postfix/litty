@@ -32,4 +32,9 @@ The `result` of a fixture is the gate's verdict with no effects: `sent`, `refuse
 - Agent screens and streams: run `scripts/record-fixture.sh` (see `scripts/README.md`), then set `expect` in each new `.json`.
 - `_gate/` cases: write the `.txt` and `.json` by hand, with a rule in `_gate.rules` if the case needs one.
 
-Check: `go test ./internal/fixture/ ./internal/gate/ ./internal/screen/` passes, and `litty test <0600 copy of a pack> fixtures/<agent>` prints each fixture's expected line.
+Check: these pass, and `litty test` prints each fixture's expected line:
+
+```sh
+go test ./internal/fixture/ ./internal/gate/ ./internal/screen/
+litty test packs/<agent>.rules fixtures/<agent>
+```

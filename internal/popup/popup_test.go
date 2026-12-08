@@ -26,6 +26,7 @@ type harness struct {
 	started bool          // fake body creates .started
 	hold    chan struct{} // when set, the popup stays open until closed
 	runs    []string
+	sizes   [][2]int // w, h of each popup opened
 	audits  []audit.Entry
 	order   []string // "bell-ignore", "bell-write"
 	tty     string
@@ -45,9 +46,10 @@ func newHarness(t *testing.T) *harness {
 		defer h.mu.Unlock()
 		return append([]tmux.ClientInfo(nil), h.clients...), nil
 	}
-	q.Popup = func(client, cmd string) (func() error, error) {
+	q.Popup = func(client, cmd string, w, hh int) (func() error, error) {
 		h.mu.Lock()
 		h.opened = append(h.opened, client+" "+cmd)
+		h.sizes = append(h.sizes, [2]int{w, hh})
 		// The request file must already name the client.
 		fields := strings.Fields(cmd)
 		id := fields[len(fields)-1]
@@ -364,6 +366,24 @@ func TestRequestFileMode(t *testing.T) {
 	for _, k := range []string{"id", "kind", "created", "target", "source_window", "source_pane", "flag", "client", "payload"} {
 		if _, ok := m[k]; !ok {
 			t.Errorf("request file lacks %q: %s", k, b)
+		}
+	}
+}
+
+func TestPopupSizedToTextRunStaysFullAndArgvHoldsNoText(t *testing.T) {
+	secret := "SECRET sentence with spaces"
+	for kind, want := range map[string][2]int{"warn": {44, 7}, "popup": {30, 7}, "run": {0, 0}} {
+		h := newHarness(t)
+		c := client("c1", "@1", 1)
+		c.Width, c.Height = 200, 50
+		h.setClients(c)
+		_ = h.q.Add(Request{Kind: kind, Target: "last_used", Payload: Payload{Text: "hello world"}})
+		h.wait()
+		if len(h.sizes) != 1 || h.sizes[0] != want {
+			t.Errorf("%s: size %v, want %v", kind, h.sizes, want)
+		}
+		if strings.Contains(h.opened[0], "hello") || strings.Contains(h.opened[0], secret) {
+			t.Errorf("%s: text in the command: %q", kind, h.opened[0])
 		}
 	}
 }

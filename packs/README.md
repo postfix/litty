@@ -9,7 +9,7 @@ One rule pack per coding agent. `packs.go` embeds every `*.rules` file of this f
 | `agy.rules` | `agy` | Antigravity CLI 1.5.25 | popup on "Run this command?" | `answer` "Yes, run command" / "No, cancel" |
 | `omp.rules` | `omp` | omp 19.4.8 and 19.4.3 | popup on "Allow tool" | key-less `answer` with `sel` and `label` groups and `min_prompt_age: 3` |
 
-Rules of these files:
+Rules:
 
 - The live rule of each pack only raises a popup. A pack never approves anything by default.
 - Every `answer` example is commented with the prefix `#| ` and has `dry_run: true`. Removing the prefix must give a rule that loads.
@@ -31,4 +31,4 @@ Rules of these files:
 3. Edit the pack and update its header's version line.
 4. Run `go test ./internal/fixture/`. Done when it passes.
 
-People who already ran `litty install` keep their old copy. They get the new pack only after deleting or renaming `~/.config/litty/rules/<agent>.rules` and running `litty install` again.
+Installed copies are not updated: a user gets the new pack only after deleting or renaming `~/.config/litty/rules/<agent>.rules` and running `litty install` again.

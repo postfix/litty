@@ -26,8 +26,8 @@ const placeholder = "/home/me/WorkSpace/my-project"
 func exampleFiles(t *testing.T) []string {
 	t.Helper()
 	files, err := filepath.Glob("*.rules")
-	if err != nil || len(files) < 9 {
-		t.Fatalf("example rule files: %v %v, want at least 9", files, err)
+	if err != nil || len(files) < 10 {
+		t.Fatalf("example rule files: %v %v, want at least 10", files, err)
 	}
 	return files
 }
@@ -86,7 +86,8 @@ func TestExamplesAreDryRunNarrowedAndDocumented(t *testing.T) {
 				t.Fatal(err)
 			}
 			src := string(b)
-			if strings.Count(src, `pane.project == "`+placeholder+`"`) < strings.Count(src, "\nrule ") {
+			if !strings.Contains(src, "# Scope: every pane") &&
+				strings.Count(src, `pane.project == "`+placeholder+`"`) < strings.Count(src, "\nrule ") {
 				t.Errorf("a rule is not narrowed with pane.project == %q", placeholder)
 			}
 			for _, h := range []string{"# What it does", "# Agent", "# Install", "# Test"} {

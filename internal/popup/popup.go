@@ -56,8 +56,9 @@ type Queue struct {
 	Dir string // SRUNDIR
 	Bin string // the daemon's own path, substituted for @LITTY@
 
-	Clients    func() ([]tmux.ClientInfo, error)
-	Popup      func(client, cmd string) (wait func() error, err error)
+	Clients func() ([]tmux.ClientInfo, error)
+	// Popup opens a popup of w x h cells (0, 0: the full client).
+	Popup      func(client, cmd string, w, h int) (wait func() error, err error)
 	Run        func(args ...string) (string, error)
 	Facts      func(pane string) (tmux.Facts, error)
 	IgnoreBell func(pane string) // the pane's owning control client; may be nil
@@ -82,8 +83,8 @@ func New(dir, bin string) *Queue {
 	return &Queue{
 		Dir: dir, Bin: bin,
 		Clients: tmux.Clients,
-		Popup: func(client, cmd string) (func() error, error) {
-			c, err := tmux.Popup(client, cmd)
+		Popup: func(client, cmd string, w, h int) (func() error, error) {
+			c, err := tmux.Popup(client, cmd, w, h)
 			if err != nil {
 				return nil, err
 			}
@@ -300,19 +301,25 @@ func (q *Queue) assign(clients []tmux.ClientInfo) {
 		q.pending = append(q.pending[:idx:idx], q.pending[idx+1:]...)
 		q.showing[c.Name] = r
 		q.mu.Unlock()
-		q.show(c.Name, r)
+		q.show(c, r)
 	}
 }
 
 // show names the client in the request file, starts the popup and waits for
 // it in a goroutine.
-func (q *Queue) show(client string, r Request) {
+func (q *Queue) show(c tmux.ClientInfo, r Request) {
+	client := c.Name
 	r.Client = client
 	err := q.writeRequest(r)
 	var wait func() error
 	if err == nil {
 		// Only the fixed body words and the decimal ID reach the command.
-		wait, err = q.Popup(client, fmt.Sprintf("%s %s --req %d", q.Bin, bodies[r.Kind], r.ID))
+		// A warn or popup is sized to its text; a run keeps the full client.
+		w, h := 0, 0
+		if r.Kind != "run" {
+			w, h = Size(r.Payload.Text, r.Kind == "popup", c.Width, c.Height)
+		}
+		wait, err = q.Popup(client, fmt.Sprintf("%s %s --req %d", q.Bin, bodies[r.Kind], r.ID), w, h)
 	}
 	if err != nil {
 		q.requeue(client, r, false)

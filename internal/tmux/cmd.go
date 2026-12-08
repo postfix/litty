@@ -153,13 +153,14 @@ type ClientInfo struct {
 	Activity              int64
 	UTF8                  bool
 	Session, Window, Pane string
+	Width, Height         int // the client's size in cells
 }
 
 // Clients lists attached terminal clients, without control-mode clients and
 // clients attached to the engine's own _litty session.
 func Clients() ([]ClientInfo, error) {
 	out, err := Run("list-clients", "-F",
-		"#{client_name}\t#{client_control_mode}\t#{client_activity}\t#{client_utf8}\t#{session_name}\t#{window_id}\t#{pane_id}")
+		"#{client_name}\t#{client_control_mode}\t#{client_activity}\t#{client_utf8}\t#{session_name}\t#{window_id}\t#{pane_id}\t#{client_width}\t#{client_height}")
 	if err != nil {
 		return nil, err
 	}
@@ -169,8 +170,8 @@ func Clients() ([]ClientInfo, error) {
 			continue
 		}
 		f := strings.Split(line, "\t")
-		if len(f) != 7 {
-			return nil, fmt.Errorf("tmux: client line has %d fields, want 7", len(f))
+		if len(f) != 9 {
+			return nil, fmt.Errorf("tmux: client line has %d fields, want 9", len(f))
 		}
 		act, err := strconv.ParseInt(f[2], 10, 64)
 		if err != nil {
@@ -179,7 +180,12 @@ func Clients() ([]ClientInfo, error) {
 		if f[1] == "1" || f[4] == "_litty" {
 			continue
 		}
-		res = append(res, ClientInfo{Name: f[0], Activity: act, UTF8: f[3] == "1", Session: f[4], Window: f[5], Pane: f[6]})
+		w, werr := strconv.Atoi(f[7])
+		h, herr := strconv.Atoi(f[8])
+		if werr != nil || herr != nil {
+			return nil, fmt.Errorf("tmux: client size %q x %q", f[7], f[8])
+		}
+		res = append(res, ClientInfo{Name: f[0], Activity: act, UTF8: f[3] == "1", Session: f[4], Window: f[5], Pane: f[6], Width: w, Height: h})
 	}
 	return res, nil
 }
@@ -234,15 +240,22 @@ func SocketPath() (string, error) {
 	return p, nil
 }
 
-func popupCommand(client, fixedCmd string) *exec.Cmd {
-	return command("display-popup", "-c", client, "-w", "100%", "-h", "100%", "-E", fixedCmd)
+// popupCommand builds display-popup. w and h are cell counts, so the command
+// line holds only fixed words and decimals; 0 means the full client.
+func popupCommand(client, fixedCmd string, w, h int) *exec.Cmd {
+	ws, hs := "100%", "100%"
+	if w > 0 && h > 0 {
+		ws, hs = strconv.Itoa(w), strconv.Itoa(h)
+	}
+	return command("display-popup", "-c", client, "-w", ws, "-h", hs, "-E", fixedCmd)
 }
 
 // Popup starts display-popup on a client and returns the running process, so
 // the caller can wait for it to exit. fixedCmd must hold only fixed words and
 // decimal IDs: never screen text.
-func Popup(client, fixedCmd string) (*exec.Cmd, error) {
-	c := popupCommand(client, fixedCmd)
+// w and h are the popup size in cells (0 for the full client).
+func Popup(client, fixedCmd string, w, h int) (*exec.Cmd, error) {
+	c := popupCommand(client, fixedCmd, w, h)
 	if err := c.Start(); err != nil {
 		return nil, err
 	}

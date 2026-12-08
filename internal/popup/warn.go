@@ -27,6 +27,7 @@ type Term struct {
 	MakeRaw func() (restore func(), err error)
 	Run     func(args ...string) (string, error)
 	Ignore  time.Duration
+	Width   int // the popup's inner width in cells; 0 leaves the text unwrapped
 }
 
 var paneRe = regexp.MustCompile(`^%[0-9]+$`)
@@ -68,11 +69,11 @@ func RunWarn(dir string, id int64, plain bool, t Term) error {
 	}
 	defer restore()
 
-	hint := "Esc or q closes and goes to the pane"
-	if plain {
-		hint = "any key closes"
+	text := r.Payload.Text
+	if t.Width > 0 { // wrap as Size assumed: the inner width less indent and right pad
+		text = strings.Join(wrap(text, t.Width-indent-rightPad), "\n")
 	}
-	fmt.Fprintf(t.Out, "\r\n  %s\r\n\r\n  (%s)\r\n", strings.ReplaceAll(printable(r.Payload.Text), "\r\n", "\r\n  "), hint)
+	fmt.Fprintf(t.Out, "\r\n  %s\r\n\r\n  (%s)\r\n", strings.ReplaceAll(printable(text), "\r\n", "\r\n  "), hintFor(plain))
 
 	keys := make(chan []byte)
 	go func() {
@@ -150,8 +151,10 @@ func WarnMain(args []string) int {
 		Log("warn: %v", err)
 		return 0
 	}
+	width, _, _ := term.GetSize(os.Stdout.Fd())
 	t := Term{
-		In: os.Stdin, Out: os.Stdout, Run: tmux.Run, Ignore: IgnoreKeys,
+		Width: width,
+		In:    os.Stdin, Out: os.Stdout, Run: tmux.Run, Ignore: IgnoreKeys,
 		MakeRaw: func() (func(), error) {
 			st, err := term.MakeRaw(os.Stdin.Fd())
 			if err != nil {
