@@ -68,7 +68,7 @@ The design, with every decision and its reason, is in [`docs/designs/tmux-automa
 
 The daemon attaches one control-mode client to every session. Two plugins misbehave with such clients:
 
-- tmux-resurrect runs `switch-client` and similar commands without naming a client. tmux can resolve them to litty's control client, so a restore can put the wrong client on a session or kill session 0 under your terminal, and a save can record the wrong client state. The patch makes those commands name the most recently active real client.
+- tmux-resurrect runs `switch-client` and similar commands without naming a client. tmux can resolve them to litty's control client, so a restore can put the wrong client on a session or kill session 0 under your terminal, and a save can record the wrong client state. The patch makes those commands name the most recently active real client (`-c` for `switch-client`, `-t` for the `display-message` calls that read the client's session).
 - tmux-assistant-resurrect waits for an attached client before it restarts a restored agent. litty's control client counts as attached, so the wait ends too early. The patch counts only non-control clients.
 
 The forks `postfix/tmux-resurrect` and `postfix/tmux-assistant-resurrect` carry the fixes. litty does not vendor them; keep them with the rest of your tmux setup (the author keeps them in a dotfiles repository).

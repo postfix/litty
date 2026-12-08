@@ -175,13 +175,19 @@ func (d *Daemon) Start() error {
 	}
 	d.cleanup()
 	d.checkUTF8()
-	out, err := d.Run("list-panes", "-a", "-F", paneListFormat)
-	if err != nil {
-		if _, gone := d.listSessions(); gone != nil {
-			d.serverGone()
-			return nil
+	// A server without sessions (the snippet runs during config load) has no
+	// panes yet, and list-panes -a fails there with "no current target": the
+	// session loop attaches the first session once it appears.
+	out := ""
+	if len(sessions) > 0 {
+		var err error
+		if out, err = d.Run("list-panes", "-a", "-F", paneListFormat); err != nil {
+			if _, gone := d.listSessions(); gone != nil {
+				d.serverGone()
+				return nil
+			}
+			return err
 		}
-		return err
 	}
 	for _, line := range strings.Split(strings.TrimSuffix(out, "\n"), "\n") {
 		f := strings.Split(line, "\t")

@@ -1,6 +1,8 @@
+diff --git a/scripts/helpers.sh b/scripts/helpers.sh
+index 20d87dc..1a15b2b 100644
 --- a/scripts/helpers.sh
 +++ b/scripts/helpers.sh
-@@ -157,3 +157,11 @@
+@@ -157,3 +157,11 @@ execute_hook() {
  		eval "$hook $args"
  	fi
  }
@@ -12,9 +14,11 @@
 +	tmux list-clients -f '#{?client_control_mode,0,1}' -F '#{client_activity} #{client_name}' |
 +		sort -rn | head -1 | cut -d' ' -f2-
 +}
+diff --git a/scripts/process_restore_helpers.sh b/scripts/process_restore_helpers.sh
+index 546dfe1..dcf21d8 100644
 --- a/scripts/process_restore_helpers.sh
 +++ b/scripts/process_restore_helpers.sh
-@@ -14,9 +14,10 @@
+@@ -14,9 +14,10 @@ restore_pane_process() {
  	local pane_index="$4"
  	local dir="$5"
  	local command
@@ -27,9 +31,11 @@
  
  		local inline_strategy="$(_get_inline_strategy "$pane_full_command")" # might not be defined
  		if [ -n "$inline_strategy" ]; then
+diff --git a/scripts/restore.sh b/scripts/restore.sh
+index 1a5e3f9..44d325a 100755
 --- a/scripts/restore.sh
 +++ b/scripts/restore.sh
-@@ -206,11 +206,12 @@
+@@ -206,11 +206,12 @@ restore_pane() {
  }
  
  restore_state() {
@@ -44,7 +50,7 @@
  	done
  }
  
-@@ -223,16 +224,17 @@
+@@ -223,16 +224,17 @@ restore_grouped_session() {
  }
  
  restore_active_and_alternate_windows_for_grouped_sessions() {
@@ -64,21 +70,21 @@
  		fi
  	done
  }
-@@ -275,10 +277,11 @@
+@@ -275,10 +277,11 @@ restore_all_panes() {
  }
  
  handle_session_0() {
 +	local rc="$(real_client)"
  	if is_restoring_from_scratch && ! has_restored_session_0; then
 -		local current_session="$(tmux display -p "#{client_session}")"
-+		local current_session="$(tmux display ${rc:+-c "$rc"} -p "#{client_session}")"
++		local current_session="$(tmux display ${rc:+-t "$rc"} -p "#{client_session}")"
  		if [ "$current_session" == "0" ]; then
 -			tmux switch-client -n
 +			tmux switch-client ${rc:+-c "$rc"} -n
  		fi
  		tmux kill-session -t "0"
  	fi
-@@ -316,10 +319,11 @@
+@@ -316,10 +319,11 @@ restore_all_pane_processes() {
  }
  
  restore_active_pane_for_each_window() {
@@ -92,7 +98,7 @@
  		done
  }
  
-@@ -340,10 +344,11 @@
+@@ -340,10 +344,11 @@ restore_grouped_sessions() {
  }
  
  restore_active_and_alternate_windows() {
@@ -105,15 +111,17 @@
  		done
  }
  
+diff --git a/scripts/save.sh b/scripts/save.sh
+index 01edcde..4dc180f 100755
 --- a/scripts/save.sh
 +++ b/scripts/save.sh
-@@ -215,7 +215,8 @@
+@@ -215,7 +215,8 @@ dump_windows() {
  }
  
  dump_state() {
 -	tmux display-message -p "$(state_format)"
 +	local rc="$(real_client)"
-+	tmux display-message ${rc:+-c "$rc"} -p "$(state_format)"
++	tmux display-message ${rc:+-t "$rc"} -p "$(state_format)"
  }
  
  dump_pane_contents() {

@@ -207,6 +207,9 @@ func (h *harness) run(args ...string) (string, error) {
 		}
 		return h.windowsOut, nil
 	case "list-panes":
+		if len(h.sessions) == 0 { // real tmux: "no current target" on a server without sessions
+			return "", fmt.Errorf("no current target")
+		}
 		var b strings.Builder
 		ids := make([]string, 0, len(h.panes))
 		for id := range h.panes {
@@ -1491,6 +1494,20 @@ func TestStartWithTheServerAlreadyGoneIsAnOrdinaryEnd(t *testing.T) {
 	default:
 		t.Error("Done is not closed")
 	}
+}
+
+// A tmux server that has no session yet (the snippet's run-shell -b runs during
+// config load) is "no panes yet", not a failure: the daemon starts, and the
+// first session that appears gets its control client and its panes.
+func TestStartOnAServerWithoutSessionsWaitsForTheFirstSession(t *testing.T) {
+	h := newHarness(t)
+	if err := h.d.Start(); err != nil {
+		t.Fatalf("Start on a server without sessions = %v, want nil", err)
+	}
+	h.addSession("$1", "main")
+	h.addPane("%1", "$1", "@1", "hello world")
+	eventually(t, "the first session gets a control client", func() bool { return h.liveConn("$1") != nil })
+	eventually(t, "its pane is seeded", func() bool { return strings.HasPrefix(h.paneText("%1"), "hello world") })
 }
 
 // kill-session tells the other clients %unlinked-window-close, never

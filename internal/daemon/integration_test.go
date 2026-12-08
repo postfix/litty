@@ -51,7 +51,11 @@ func itEventually(t *testing.T, what string, within time.Duration, f func() bool
 
 // newIT builds the binary, starts a clean private server with one session
 // "main" running bash, and writes an /artifacts rule. The daemon is not started.
-func newIT(t *testing.T) *itDaemon {
+func newIT(t *testing.T) *itDaemon { return newITServer(t, true) }
+
+// newITServer is newIT; with withSession false the server starts with no
+// session (exit-empty off keeps it alive), as it does during config load.
+func newITServer(t *testing.T, withSession bool) *itDaemon {
 	t.Helper()
 	if os.Getenv("LITTY_TMUX_IT") != "1" {
 		t.Skip("set LITTY_TMUX_IT=1 to run against a private tmux server")
@@ -90,7 +94,15 @@ func newIT(t *testing.T) *itDaemon {
 			_ = e.cmd.Process.Kill()
 		}
 	})
-	start := exec.Command("tmux", append(append([]string{}, tmux.Socket...), "-f", "/dev/null", "new-session", "-d", "-s", "main", "-x", "100", "-y", "30", "bash --norc")...)
+	startArgs := []string{"-f", "/dev/null", "new-session", "-d", "-s", "main", "-x", "100", "-y", "30", "bash --norc"}
+	if !withSession {
+		conf := filepath.Join(root, "empty.conf")
+		if err := os.WriteFile(conf, []byte("set -g exit-empty off\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		startArgs = []string{"-f", conf, "start-server"}
+	}
+	start := exec.Command("tmux", append(append([]string{}, tmux.Socket...), startArgs...)...)
 	start.Env = append(os.Environ(), "DISPLAY=:77", "PS1=$ ")
 	if out, err := start.CombinedOutput(); err != nil {
 		t.Fatalf("new-session: %v\n%s", err, out)
@@ -332,4 +344,21 @@ func TestIntegrationRunRuleStartsABackgroundProgram(t *testing.T) {
 	if e.litty("status") != "litty:on" {
 		t.Error("the daemon is not on after the run")
 	}
+}
+
+// A daemon started on a server that has no session yet stays up and attaches
+// the first session created afterwards.
+func TestIntegrationDaemonStartedBeforeAnySessionAttachesTheFirstOne(t *testing.T) {
+	e := newITServer(t, false)
+	e.start()
+	select {
+	case err := <-e.exit:
+		t.Fatalf("the daemon exited with %v on a server without sessions", err)
+	case <-time.After(500 * time.Millisecond):
+	}
+	tm(t, "new-session", "-d", "-s", "first", "-x", "100", "-y", "30", "bash --norc")
+	itEventually(t, "@litty_cc on the first session", 8*time.Second, func() bool {
+		out, _ := tmux.Run("show-options", "-t", "first", "-qv", "@litty_cc")
+		return strings.TrimSpace(out) == "1"
+	})
 }
