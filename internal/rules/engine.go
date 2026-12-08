@@ -102,6 +102,7 @@ type paneState struct {
 	echoes     []echo
 	lastAct    map[string]time.Time   // rule -> last recorded action (cooldown)
 	recent     map[string][]time.Time // rule -> recorded actions within the rate window
+	screen     string                 // hash of the normalized visible text at the last output event
 }
 
 // Rules returns the loaded rules in evaluation order.
@@ -390,8 +391,14 @@ func (e *Engine) Eval(ev Event, ask LLM, emit func(Decision) (stop bool)) {
 	e.mu.Lock()
 	rules := e.rules
 	st := e.pane(ev.Pane.ID)
-	if !ev.IdleTick {
-		e.closeEpisodes(st, func(x *episode) bool { return x.kind == "idle" })
+	// Output that leaves the visible text unchanged (resize, repaint, rewrap)
+	// does not end the idle period.
+	sum := sha256.Sum256([]byte(Normalize(ev.Screen)))
+	if h := string(sum[:]); h != st.screen {
+		st.screen = h
+		if !ev.IdleTick {
+			e.closeEpisodes(st, func(x *episode) bool { return x.kind == "idle" })
+		}
 	}
 	e.mu.Unlock()
 	defer e.settle(ev)

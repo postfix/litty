@@ -811,7 +811,7 @@ func TestIdleTickReachesOnlyArmedPanes(t *testing.T) {
 	h := newHarness(t)
 	h.addSession("$1", "main")
 	h.addPane("%1", "$1", "@1", "$ ")
-	h.loadRules(`rule "idle" [program: bash] { pane.idle_seconds >= 0 } -> keys(keys=["C-c"])`)
+	h.loadRules(`rule "idle" [program: bash, cooldown: 2m] { pane.idle_seconds >= 0 } -> keys(keys=["C-c"])`)
 	h.start()
 	eventually(t, "armed", func() bool { return h.d.armed("%1") })
 	c := h.liveConn("$1")
@@ -999,7 +999,7 @@ func TestStaleIdleAnswerWhenOutputArrivedDuringAsk(t *testing.T) {
 		return true, nil
 	}
 	h.mu.Unlock()
-	armedPane(t, h, `rule "hung" [program: bash] { pane.idle_seconds >= 0 && llm("hung?") } -> keys(keys=["C-c"])`)
+	armedPane(t, h, `rule "hung" [program: bash, cooldown: 2m] { pane.idle_seconds >= 0 && llm("hung?") } -> keys(keys=["C-c"])`)
 	<-asked // the idle tick asked
 	h.feed("%1", "life!")
 	time.Sleep(3 * testSettle)
@@ -1584,4 +1584,44 @@ func TestPaneWhoseRowsAboveNeverSettleArmsAtTheMaximum(t *testing.T) {
 	close(done) // the deferred wait has nothing left to stop
 	h.feed("%1", "\r\nProceed?")
 	eventually(t, "a prompt drawn after the maximum arm fires", func() bool { return len(h.sendsFor("ok")) == 1 })
+}
+
+// A panic while a decision runs (here in the sender) must not kill the
+// daemon: the decision is refused as internal_error and the panic is logged.
+func TestPanicInADecisionIsRefusedAndLogged(t *testing.T) {
+	h := newHarness(t)
+	h.mu.Lock()
+	h.sendFn = func(rules.Decision) gate.Result { panic("boom") }
+	h.mu.Unlock()
+	armedPane(t, h, `rule "art" [program: bash, prompt_rows: 1] { has_keyword(["go now"]) } -> keys(keys=["C-c"])`)
+	h.feed("%1", "\r\ngo now")
+	eventually(t, "refused audit", func() bool {
+		a := h.auditFor("art")
+		return len(a) == 1 && a[0].Result == "refused:internal_error"
+	})
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if !slices.ContainsFunc(h.logs, func(s string) bool { return strings.Contains(s, "panic") && strings.Contains(s, "boom") }) {
+		t.Errorf("no panic in the log: %v", h.logs)
+	}
+}
+
+// A panic inside the engine's evaluation (injected through the model backend,
+// which Eval calls) must not kill the daemon: the pane worker logs it and
+// the pane keeps evaluating later events.
+func TestPanicInEvaluationIsLoggedAndThePaneKeepsWorking(t *testing.T) {
+	h := newHarness(t)
+	h.mu.Lock()
+	h.askFn = func(string) (any, error) { panic("eval boom") }
+	h.mu.Unlock()
+	armedPane(t, h, `rule "m" [program: bash, prompt_rows: 1] { has_keyword(["ask me"]) && llm("really?") } -> keys(keys=["C-c"])
+rule "plain" [program: bash, prompt_rows: 1] { has_keyword(["plain now"]) } -> keys(keys=["C-d"])`)
+	h.feed("%1", "\r\nask me")
+	eventually(t, "panic logged", func() bool {
+		h.mu.Lock()
+		defer h.mu.Unlock()
+		return slices.ContainsFunc(h.logs, func(s string) bool { return strings.Contains(s, "eval boom") })
+	})
+	h.feed("%1", "\r\nplain now")
+	eventually(t, "later prompt still handled", func() bool { return len(h.sendsFor("plain")) == 1 })
 }

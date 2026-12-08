@@ -10,6 +10,8 @@ What litty does not do:
 - It keeps no copies, versions or lists of the files agents write.
 - It does not drive programs outside tmux.
 
+**New here? Read [`docs/usage.md`](docs/usage.md)**: install, daily use, every command, writing and testing rules, Jev, logs and troubleshooting. [`examples/`](examples/README.md) has nine tested example rule files. This README is the reference.
+
 The design, with every decision and its reason, is in [`docs/designs/tmux-automation-engine.md`](docs/designs/tmux-automation-engine.md). [`docs/README.md`](docs/README.md) lists the other documents.
 
 ## Requirements
@@ -69,13 +71,7 @@ The daemon attaches one control-mode client to every session. Two plugins misbeh
 - tmux-resurrect runs `switch-client` and similar commands without naming a client. tmux can resolve them to litty's control client, so a restore can put the wrong client on a session or kill session 0 under your terminal, and a save can record the wrong client state. The patch makes those commands name the most recently active real client.
 - tmux-assistant-resurrect waits for an attached client before it restarts a restored agent. litty's control client counts as attached, so the wait ends too early. The patch counts only non-control clients.
 
-The forks `postfix/tmux-resurrect` and `postfix/tmux-assistant-resurrect` carry the fixes. This repository also pins them as git submodules in `deps/`: `deps/tmux-resurrect` at commit `f40133e` and `deps/tmux-assistant-resurrect` at commit `aff1563`. Clone with the submodules:
-
-```sh
-git clone --recurse-submodules https://github.com/postfix/litty.git
-```
-
-In a clone made without that flag, run `git submodule update --init` from the repository root. Either way, `git submodule status` then lists both paths with those commits.
+The forks `postfix/tmux-resurrect` and `postfix/tmux-assistant-resurrect` carry the fixes. litty does not vendor them; keep them with the rest of your tmux setup (the author keeps them in a dotfiles repository).
 
 Use one of these ways:
 
@@ -87,15 +83,6 @@ Use one of these ways:
   ```
 
   Remove the upstream lines `set -g @plugin 'tmux-plugins/tmux-resurrect'` and `set -g @plugin 'timvw/tmux-assistant-resurrect'`. tpm then follows the forks' latest commits.
-
-- Or load the pinned submodule copies instead of tpm's: remove both `@plugin` lines (upstream and fork) and add, with your clone's absolute path:
-
-  ```text
-  run-shell /path/to/litty/deps/tmux-resurrect/resurrect.tmux
-  run-shell /path/to/litty/deps/tmux-assistant-resurrect/tmux-assistant-resurrect.tmux
-  ```
-
-  These stay at the pinned commits until you update the submodules. Each plugin's own README lists any further setup it needs.
 
 - Or keep upstream and apply the same changes as diffs from `contrib/patches/` to the installed plugins:
 
@@ -178,7 +165,7 @@ The condition sees these variables:
 | `pane.command` | The name of the pane's foreground program (`claude`, `codex`, `bash`). |
 | `pane.cwd` | The program's current folder. |
 | `pane.project` | The nearest folder at or above `pane.cwd` that holds `.git`, else `pane.cwd`. |
-| `pane.idle_seconds` | Seconds since the pane last printed. A rule that reads it is also evaluated on the 5-second idle tick. |
+| `pane.idle_seconds` | Seconds since the pane last printed. A rule that reads it is also evaluated on the 5-second idle tick. The idle period ends when the visible text changes, not on a resize or repaint that leaves the text as it was. |
 
 Functions, besides CEL's standard library and string extensions (`.trim()`, `.split()`, ...):
 
@@ -199,7 +186,7 @@ The rule's input is `new_lines`, or `screen` with the option `input: screen`. `l
 | `program` | none | The rule applies only where `pane.command` equals this name. Required for `answer`, `type` and `keys`. |
 | `priority` | 0 | Integer. Higher runs first. |
 | `stop` | `true` | After this rule's action is sent, refused, uncertain, raised a popup or started a program, lower rules do not run for this event. `would_*` results never stop. |
-| `cooldown` | 0 | Least time between two actions of this rule in one pane. |
+| `cooldown` | 0 | Least time between two actions of this rule in one pane. A `type` or `keys` rule whose condition reads `pane.idle_seconds` but calls no `has_keyword`, `matches` or `extract` must set it: the agent's reply starts a new idle period, so without a cooldown the rule would answer its own reply. Loading it without one fails. |
 | `input` | `new_lines` | `new_lines` or `screen`: what `has_keyword`, `matches` and `extract` read. |
 | `dry_run` | `false` | Run the gate checks but act on nothing; the audit log gets `would_<action>` or `would_refuse:<reason>`. |
 | `prompt_rows` | 6 | `answer`: how many rows above the first option row belong to the prompt. |
@@ -348,6 +335,7 @@ A refused or uncertain send raises a warning popup that names the rule, the pane
 | `dont_ask_option` | The chosen option says "don't ask", "always" or "this session", and the rule lacks `allow_dont_ask: true`. |
 | `input_not_empty` | The cursor row does not match `cursor_line`. |
 | `menu_open` | `type`: a menu is open (any loaded rule's `option_line` finds one). |
+| `hit_below_cursor` | `type`, `keys`: the condition hit a row below the cursor row, which the send does not check. Match text on or above the cursor row. |
 | `empty_text` | `type`: the text is empty or blank. |
 | `short_reply` | `type`: the text is one or two letters or digits. Such replies answer menus; use `answer`. |
 | `control_chars` | `type`: the text has a control character such as a newline or Escape. |
@@ -359,6 +347,7 @@ A refused or uncertain send raises a warning popup that names the rule, the pane
 | `dash_arg` | `run`: an argument taken from the pane starts with `-`. |
 | `option_arg` | `run`: an argument taken from the pane starts with `+` or `@`. |
 | `run_failed` | `run`: the program could not be started. |
+| `internal_error` | A panic while the decision ran. The daemon logged it with a stack trace in `daemon.log` and went on. Please report it. |
 | `no_queue`, `queue_failed`, `no_starter`, `not_a_send` | Internal errors of the daemon: the popup queue or program starter was missing or failed, or an action reached the wrong handler. |
 
 **Other results.** `sent`, `uncertain` (the send ran but the prompt did not change; check the pane), `popup`, `started` (a `run` program), `stale` (the rule waited for the model and its anchor row left the screen meanwhile), `expired` and `dropped` (a popup was not shown within 30 minutes, or the queue held more than 50), and `would_<action>` / `would_refuse:<reason>` for `dry_run` rules.
@@ -481,7 +470,7 @@ litty test ~/.config/litty/rules /path/to/litty/fixtures/claude
 
 `litty test` skips the ownership and mode checks of rules files (the daemon keeps them), so a pack straight from a git checkout (often mode 0664) can be tested as it is. A fixture is a screen `<name>.txt` plus `<name>.json` with the pane facts, optional model answers and the `expect`. [`fixtures/README.md`](fixtures/README.md) describes the format.
 
-To record new screens of an agent, run `scripts/record-fixture.sh <agent> <case>` from a terminal. It starts its own tmux server (socket `litty-rec`, your tmux.conf not loaded) and attaches you to it. See [`scripts/README.md`](scripts/README.md).
+To record new screens of an agent, see [`docs/usage.md`](docs/usage.md#record-a-fixture) and [`scripts/README.md`](scripts/README.md).
 
 ## Known limits
 

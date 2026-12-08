@@ -1,0 +1,24 @@
+# Example 03: type a reply on an idle pane
+#
+# What it does: when Claude Code has shown no output for 10 minutes and its
+#   input line is empty, types "continue with the next step of the plan" and
+#   presses Enter. cursor_line makes the gate send only if the cursor row
+#   matches the empty input row (the "❯" and a no-break space). cooldown
+#   allows one reply in 30 minutes. input: screen is needed because
+#   new_lines is empty on an idle tick. The rule is dry_run: the audit log
+#   gets would_type and nothing is sent.
+# Agent: Claude Code (program "claude"). Screens recorded on 2.1.337.
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/03-type-on-idle-pane.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/03-type-on-idle-pane.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/03-type-on-idle-pane.rules examples/fixtures/03-type-on-idle-pane
+#
+rule "claude-continue-when-idle" [program: claude, input: screen, cooldown: 30m, dry_run: true,
+    cursor_line: "^❯[ \\x{00A0}]*$"] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  pane.idle_seconds >= 600
+} -> type(text="continue with the next step of the plan")

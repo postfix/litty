@@ -1,0 +1,40 @@
+
+                                            ████████████
+                                               ██  ██       ▄▀▀▄ █▀▄▀▄ █▀▀▄
+                                               ██  ██       ▀▄▄▀ █ █ █ █▄▄▀
+                                               ▒▒  ██                  █
+                                                   ██       v19.4.8
+
+                                        Tip: You can /btw to ask a side question
+
+ Warning: Fallback chain for role 'web' does not resolve to a compatible model: google-gemini-cli/gemini-2.5-flash
+
+ Warning: Fallback chain for role 'web' does not resolve to a compatible model: google-antigravity/gemini-2.5-flash
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ What's New
+
+ Updated to v19.4.8 · 106 changes across 3 releases
+ 10 added · 2 changed · 94 fixed · +2 earlier releases · Use /changelog full for history.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ Warning: Failed to load extension ~/.omp/plugins/node_modules/pi-token-burden/src/index.ts: Failed to load extension:
+ ~/.omp/plugins/node_modules/pi-token-burden/src/report-view.ts i…
+
+ Connected to MCP server: codebase-memory.
+
+ Minimalism lens: full
+
+ rod-cli version v1.7-404-g28e1df3 ready
+
+╭── π > 🖥 localhost > ⟳ DeepSeek V4 Flash > 📁 ~/WorkSpace/my-project > ⑂ main ▶─3%──┃──1M─◀ $0.00 ↓ ──╮
+╰─                                                                                       ⇧⇥ to change thinking effort ─╯
+min: full
+
+
+
+
+
+
+

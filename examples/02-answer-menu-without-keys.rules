@@ -1,0 +1,26 @@
+# Example 02: answer a menu that has no option keys (sel and label groups)
+#
+# What it does: approves omp's "Allow tool: bash" box. The box has no option
+#   keys and any typed key denies the call, so the rule's option_line has a
+#   sel group (matches only the selected row) instead of a key group. litty
+#   sends Down or Up until the label is selected, then Enter, in one atomic
+#   command. min_prompt_age: 3 makes it wait until the box has been on screen
+#   3 seconds, because omp ignores an Enter in the first 1-2 seconds.
+#   The rule is dry_run: the audit log gets would_answer and nothing is sent.
+# Agent: omp (program "omp"), started with omp --approval-mode=always-ask.
+#   Screens recorded on 19.4.8. Narrow the condition further with the command
+#   text, as example 01 does, before you remove dry_run.
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/02-answer-menu-without-keys.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/02-answer-menu-without-keys.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/02-answer-menu-without-keys.rules examples/fixtures/02-answer-menu-without-keys
+#
+rule "omp-approve-bash" [program: omp, prompt_rows: 6, footer_rows: 6, min_prompt_age: 3, dry_run: true,
+    option_line: "^│ (?:(?P<sel>❯)|\\s) (?P<label>Approve(?: \\w+ for this session)?|Deny)\\s*│\\s*$"] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  has_keyword(["Allow tool: bash"])
+} -> answer(label="Approve")

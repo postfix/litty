@@ -351,6 +351,7 @@ type rewritten struct {
 	questions []Question
 	ids       map[int64]int // expression ID of each __llm variable -> n
 	usesIdle  bool
+	usesHits  bool // calls has_keyword, extract or the one-argument matches
 }
 
 // rewrite replaces every llm call by its `__llm_<n>` variable (when allowLLM)
@@ -382,6 +383,10 @@ func rewrite(a *cel.Ast, allowLLM bool) (rewritten, error) {
 			c := e.AsCall()
 			// The global one-argument matches(re) reads the rule's input; it is
 			// renamed so it cannot clash with the standard library's matches.
+			if !c.IsMemberFunction() && (c.FunctionName() == "has_keyword" || c.FunctionName() == "extract" ||
+				(c.FunctionName() == "matches" && len(c.Args()) == 1)) {
+				out.usesHits = true
+			}
 			if !c.IsMemberFunction() && c.FunctionName() == "matches" && len(c.Args()) == 1 {
 				e.SetKindCase(fac.NewCall(e.ID(), "__matches", c.Args()...))
 				return
@@ -563,6 +568,11 @@ func compile(rs RuleSrc, cfg config.Config) (*Rule, error) {
 		return nil, err
 	}
 	r.Questions, r.UsesIdle, r.llmIDs = rw.questions, rw.usesIdle, rw.ids
+	// Without a hit the episode anchor is "idle", which ends when the screen text
+	// changes, and the agent's own reply changes it: only a cooldown stops the loop.
+	if rw.usesIdle && !rw.usesHits && (rs.Action == "type" || rs.Action == "keys") && r.Cooldown == 0 {
+		return nil, fmt.Errorf("an idle-only type/keys rule needs a cooldown, since the agent's reply starts a new idle period (add [cooldown: 2m])")
+	}
 	if len(r.Questions) > 0 && r.Model == "" {
 		r.Model = cfg.JevModel
 	}

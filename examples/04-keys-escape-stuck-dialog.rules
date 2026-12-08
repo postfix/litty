@@ -1,0 +1,24 @@
+# Example 04: send a key to a stuck dialog
+#
+# What it does: when the Claude Code question dialog "Which file should I
+#   edit" has been on screen with no output for 30 minutes, sends Escape. Use
+#   the question text of the dialog you want to close. keys sends
+#   only keys from a fixed list (C-c C-d C-z C-l C-u Escape Up Down Left
+#   Right PageUp PageDown Tab BTab). The rule is dry_run: the audit log gets
+#   would_keys and nothing is sent.
+# Agent: Claude Code (program "claude"). Screens recorded on 2.1.337 (the
+#   multiple-choice question dialog).
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/04-keys-escape-stuck-dialog.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/04-keys-escape-stuck-dialog.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/04-keys-escape-stuck-dialog.rules examples/fixtures/04-keys-escape-stuck-dialog
+#
+rule "claude-escape-stuck-dialog" [program: claude, input: screen, cooldown: 30m, dry_run: true] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  pane.idle_seconds >= 1800 &&
+  has_keyword(["Which file should I edit"])
+} -> keys(keys=["Escape"])

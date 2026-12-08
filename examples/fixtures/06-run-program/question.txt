@@ -1,0 +1,40 @@
+
+ ▐▛███▛█   Claude Code v2.1.337
+▝▜██████▀  Opus 5.5 with high effort · CVP: Defense Access · Claude Ultra
+ ▝▝   ▝▝   ~/WorkSpace/my-project
+
+
+❯ Before doing anything, ask me one multiple-choice question with numbered options about which file to edit (README.md
+  or notes.txt). Do not edit anything.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ☐ File
+
+Which file should I edit: README.md or notes.txt?
+
+❯ 1. 1. README.md
+     Edit README.md
+  2. 2. notes.txt
+     Edit notes.txt
+  3. Type something.
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  4. Chat about this
+
+Enter to select · ↑/↓ to navigate · Esc to cancel

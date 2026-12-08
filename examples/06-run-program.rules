@@ -1,0 +1,33 @@
+# Example 06: run a program, in the background and in a popup
+#
+# What it does: two rules.
+#   - On an approval prompt, starts notify-send in a window of the hidden
+#     _litty session (show="background"). prefix a p lists such programs.
+#   - When Claude Code finishes an answer, runs git status --short in the
+#     pane's folder in a popup (show="popup"). The popup closes with Enter
+#     after the program exits.
+#   run starts the program with no shell. argv[0] must be a literal. An
+#   argument that comes from the pane (pane.cwd here) is refused with
+#   dash_arg if it starts with "-", and with option_arg if it starts with
+#   "+" or "@". A run writes to no pane, so the rules are not dry_run.
+# Agent: Claude Code (program "claude"). Screens recorded on 2.1.337.
+#   notify-send must be installed on your machine; change it to any program.
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/06-run-program.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/06-run-program.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/06-run-program.rules examples/fixtures/06-run-program
+#
+rule "claude-approval-notify" [program: claude, cooldown: 1m] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  has_keyword(["Do you want to proceed?"])
+} -> run(argv=["notify-send", "litty", "Claude Code is waiting for an approval"], show="background")
+
+rule "claude-finished-git-status" [program: claude, cooldown: 1m] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  // The line Claude Code prints when an answer ends, for example "✻ Cooked for 3s".
+  matches("(?m)^✻ \\w+ for [0-9]+s")
+} -> run(argv=["git", "-C", pane.cwd, "status", "--short"], show="popup")

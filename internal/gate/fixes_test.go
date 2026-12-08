@@ -83,3 +83,17 @@ func TestOptionsWithDescriptionRows(t *testing.T) {
 		t.Errorf("agy: got %q, want would_answer", got)
 	}
 }
+
+// A type or keys condition that hits a row below the cursor used to panic in
+// Check (slice bounds); it is refused instead. Claude's question dialog has
+// "Chat about this" below the cursor row.
+func TestKeysHitBelowCursorIsRefusedNotPanic(t *testing.T) {
+	const r = `rule "r" [program: claude, dry_run: true] { has_keyword(["Chat about this"]) } -> keys(keys=["Escape"])`
+	if got := fixtureResult(t, "claude", "2.1.337/question-1", r); got != "would_refuse:hit_below_cursor" {
+		t.Errorf("got %q", got)
+	}
+	const ok = `rule "r" [program: claude, dry_run: true] { has_keyword(["Which file should I edit"]) } -> keys(keys=["Escape"])`
+	if got := fixtureResult(t, "claude", "2.1.337/question-1", ok); got != "would_keys" {
+		t.Errorf("hit above the cursor: got %q", got)
+	}
+}

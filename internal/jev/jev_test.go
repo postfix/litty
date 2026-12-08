@@ -493,7 +493,7 @@ func idleEvent(idle int, rows ...string) rules.Event {
 	}
 }
 
-const hungRule = `rule "hung" [program: cargo] { pane.idle_seconds > 300 && llm("Is this build hung waiting for an interactive prompt?") } -> keys(keys=["C-c"])`
+const hungRule = `rule "hung" [program: cargo, cooldown: 2m] { pane.idle_seconds > 300 && llm("Is this build hung waiting for an interactive prompt?") } -> keys(keys=["C-c"])`
 
 // An adversarial screen cannot reach the model while the deterministic part
 // of the rule is false, and the screen the model sees on an idle tick is the

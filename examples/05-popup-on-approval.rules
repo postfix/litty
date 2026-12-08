@@ -1,0 +1,20 @@
+# Example 05: raise a popup when an agent waits for an approval
+#
+# What it does: shows a popup on the client that views the pane's window,
+#   and marks that window with a flag in the status line until you look at
+#   it. A popup writes to no pane, so the rule is not dry_run.
+# Agent: Claude Code (program "claude"). Screens recorded on 2.1.337. The
+#   packs for codex, agy and omp have the same rule with their own wording.
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/05-popup-on-approval.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/05-popup-on-approval.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/05-popup-on-approval.rules examples/fixtures/05-popup-on-approval
+#
+rule "claude-approval-popup" [program: claude] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  has_keyword(["Do you want to proceed?"])
+} -> popup(text="Claude Code is waiting for an approval in " + pane.project, target="source")

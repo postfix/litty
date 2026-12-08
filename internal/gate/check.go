@@ -107,12 +107,19 @@ func Check(snap tmux.Snapshot, d rules.Decision, eng *rules.Engine) (Block, erro
 	// (or the anchor, else the screen top) down to the cursor.
 	top := len(snap.Rows)
 	for _, h := range d.Hits {
+		if h.Row > snap.CursorY {
+			// The send reads the rows down to the cursor only; a hit below it
+			// lies outside what the check can vouch for.
+			return Block{}, Refusal("hit_below_cursor")
+		}
 		top = min(top, h.Row)
 	}
 	if top == len(snap.Rows) {
 		top = max(d.AnchorRow, 0)
 	}
-	if top < len(snap.Rows) && touchesLittyConfig(snap.Rows[max(top, 0):min(snap.CursorY+1, len(snap.Rows))]) {
+	if lo, hi := max(top, 0), min(snap.CursorY+1, len(snap.Rows)); lo > hi {
+		return Block{}, Refusal("hit_below_cursor") // an anchor row below the cursor
+	} else if top < len(snap.Rows) && touchesLittyConfig(snap.Rows[lo:hi]) {
 		return Block{}, Refusal("litty_config")
 	}
 	if d.Action == "type" {

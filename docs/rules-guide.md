@@ -52,6 +52,10 @@ For an agent or version not listed, record its screens (section 2) and count the
 - `matches("...")` and `extract("...")` see the rule's input as one text. `^` and `$` match only its start and end unless the pattern starts with `(?m)`: write `matches("(?m)^deploy finished$")`.
 - `has_keyword([...])` needs no regex and ignores case. Prefer it where a fixed phrase is enough.
 
+### Idle-only `type` and `keys` rules need a cooldown
+
+A `type` or `keys` rule that reads `pane.idle_seconds` and no `has_keyword`, `matches` or `extract` has no row to anchor to. The agent's reply changes the screen and starts a new idle period, which would fire the rule again. litty refuses to load such a rule without `cooldown`: `rule "x": an idle-only type/keys rule needs a cooldown ...`. Add `cooldown: 2m` (or longer). A resize or repaint that leaves the visible text unchanged does not start a new idle period.
+
 ### Make the agent ask
 
 The packs and your rules act only when the agent shows a prompt. In their default auto or reviewer modes the agents rarely ask. Start them in the mode that asks:

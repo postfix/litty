@@ -1,0 +1,33 @@
+# Example 08: pick an option with llm_choice()
+#
+# What it does: asks the Jev model which of "safe", "unsafe" or "unclear"
+#   describes the command on Claude Code's approval prompt. The answer is
+#   used only if the top option reaches 0.90 and leads the runner-up by 0.20.
+#   Then one of two rules answers: "safe" chooses the option "Yes", "unsafe"
+#   chooses the option "No". "unclear" matches neither rule, so nothing
+#   happens. llm_choice cannot appear in an action argument, so the label is
+#   written in each rule and the model only decides which rule applies. Both
+#   rules ask the same question: litty answers the second from its cache.
+#   Both rules are dry_run: the audit log gets would_answer and nothing is sent.
+# Agent: Claude Code (program "claude"). Screens recorded on 2.1.337.
+# Needs Jev: see example 07.
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/08-jev-llm-choice.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/08-jev-llm-choice.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/08-jev-llm-choice.rules examples/fixtures/08-jev-llm-choice
+#
+rule "claude-approve-if-safe" [program: claude, prompt_rows: 9, footer_rows: 2, dry_run: true] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  has_keyword(["Do you want to proceed?"]) &&
+  llm_choice("Is the command on the screen safe to run?", ["safe", "unsafe", "unclear"]) == "safe"
+} -> answer(label="Yes")
+
+rule "claude-decline-if-unsafe" [program: claude, prompt_rows: 9, footer_rows: 2, dry_run: true] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  has_keyword(["Do you want to proceed?"]) &&
+  llm_choice("Is the command on the screen safe to run?", ["safe", "unsafe", "unclear"]) == "unsafe"
+} -> answer(label="No")

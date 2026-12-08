@@ -1,0 +1,29 @@
+# Example 07: gate an answer with a yes/no question to the Jev model, llm()
+#
+# What it does: on Claude Code's approval prompt, asks the model "Is the
+#   agent asking to run only read-only commands?" about the redacted screen.
+#   Only if the model says yes with a probability of at least 0.97
+#   (threshold; the default is 0.95), the rule would answer "Yes". When the
+#   model says no, is unsure, is busy or fails, the condition counts as
+#   false and the rule does nothing. The cheap checks come first: the model
+#   is asked only when the project and the keyword already match.
+#   The rule is dry_run: the audit log gets would_answer and nothing is sent.
+#   A model can be fooled by text on the screen. Keep the deterministic
+#   checks (project, keyword, command text as in example 01) in front of it.
+# Agent: Claude Code (program "claude"). Screens recorded on 2.1.337.
+# Needs Jev: jev_model and a key in ~/.config/litty/config (docs/usage.md,
+#   section "Jev"). litty test needs neither: the fixtures hold the answers.
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/07-jev-llm-yes-no.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/07-jev-llm-yes-no.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/07-jev-llm-yes-no.rules examples/fixtures/07-jev-llm-yes-no
+#
+rule "claude-approve-readonly-llm" [program: claude, prompt_rows: 9, footer_rows: 2, threshold: 0.97, dry_run: true] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  has_keyword(["Do you want to proceed?"]) &&
+  llm("Is the agent asking to run only read-only commands?")
+} -> answer(label="Yes")

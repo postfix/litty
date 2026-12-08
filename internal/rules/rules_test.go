@@ -115,6 +115,8 @@ func compileOne(src string, cfg config.Config) (*Rule, error) {
 
 func TestCompileRejectsInvalidRules(t *testing.T) {
 	cases := []struct{ name, src, want string }{
+		{"idle-only type needs cooldown", `rule "r" [program: x, cursor_line: "^> $"] { pane.idle_seconds > 15 } -> type(text="hello")`, "idle-only type/keys rule needs a cooldown"},
+		{"idle-only keys needs cooldown", `rule "r" [program: x] { pane.idle_seconds > 15 } -> keys(keys=["C-c"])`, "idle-only type/keys rule needs a cooldown"},
 		{"keys needs program", `rule "r" { true } -> keys(keys=["C-c"])`, "program"},
 		{"type needs program", `rule "r" [cursor_line: "^> $"] { true } -> type(text="hello")`, "program"},
 		{"answer needs program", `rule "r" { true } -> answer(label="Yes")`, "program"},
@@ -913,5 +915,35 @@ func TestMinPromptAgeOption(t *testing.T) {
 		if _, err := Parse([]byte(`rule "r" [min_prompt_age: ` + v + `] { has_keyword(["x"]) } -> popup(text="x")`)); err == nil {
 			t.Errorf("min_prompt_age %s accepted", v)
 		}
+	}
+}
+
+func TestIdleOnlySendRuleWithCooldownOrHitCompiles(t *testing.T) {
+	for _, src := range []string{
+		`rule "r" [program: x, cursor_line: "^> $", cooldown: 2m] { pane.idle_seconds > 15 } -> type(text="hello")`,
+		`rule "r" [program: x] { pane.idle_seconds > 15 && has_keyword(["stuck"]) } -> keys(keys=["C-c"])`,
+		`rule "r" { pane.idle_seconds > 15 } -> popup(text="x")`,
+	} {
+		if _, err := compileOne(src, config.Config{}); err != nil {
+			t.Errorf("%s: %v", src, err)
+		}
+	}
+}
+
+func TestIdleEpisodeSurvivesRedrawThatLeavesTheTextUnchanged(t *testing.T) {
+	e := newEngine(t, config.Config{}, `rule "r" { pane.idle_seconds > 300 } -> popup(text="x")`)
+	tick := func(idle int) Event {
+		ev := screenEvent("x", "  y")
+		ev.NewLines, ev.IdleTick, ev.Pane.IdleSeconds = "", true, idle
+		return ev
+	}
+	if got := run(e, tick(301), nil, "popup"); len(got) != 1 {
+		t.Fatalf("tick 1: %+v", got)
+	}
+	// A resize repaints the same text (other padding and a border glyph).
+	run(e, screenEvent("x", "y"), nil, "popup")
+	run(e, screenEvent("x", "\u2502 y"), nil, "popup")
+	if got := run(e, tick(310), nil, "popup"); len(got) != 0 {
+		t.Fatal("a redraw with unchanged text re-armed the idle rule")
 	}
 }

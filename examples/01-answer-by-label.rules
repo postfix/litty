@@ -1,0 +1,27 @@
+# Example 01: answer an approval by its label, narrowed by command text
+#
+# What it does: chooses the option labelled "Yes" on an approval prompt, but
+#   only when the command shown is git status, git diff or git log, with flags
+#   and nothing else. Any other command gets no answer. The rule is dry_run:
+#   the audit log gets would_answer and nothing is sent.
+# Agent: Claude Code (program "claude"), started with
+#   claude --permission-mode default. Screens recorded on 2.1.337. A digit
+#   key alone commits there, so the rule has no confirm.
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/01-answer-by-label.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/01-answer-by-label.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/01-answer-by-label.rules examples/fixtures/01-answer-by-label
+#
+# Remove dry_run: true only when the audit log shows would_answer for the
+# prompts you mean and for no others.
+
+rule "claude-approve-readonly" [program: claude, prompt_rows: 9, footer_rows: 2, dry_run: true] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  has_keyword(["Do you want to proceed?"]) &&
+  // The command row of the prompt box. Flags only: "git status; rm x" does not match.
+  matches("(?m)^ git (status|diff|log)( --?[a-z-]+)*$")
+} -> answer(label="Yes")

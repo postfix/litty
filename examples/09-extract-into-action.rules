@@ -1,0 +1,26 @@
+# Example 09: put text from the screen into an action with extract()
+#
+# What it does: on Claude Code's approval prompt, extract() takes the first
+#   capture group of the first match: the command row between the two dashed
+#   lines of the prompt box. The popup shows it ("Claude Code wants to run:
+#   touch litty-probe.txt"). The condition also requires the capture to be
+#   non-empty, so a screen where the box looks different raises no popup.
+#   input: screen makes the pattern read the whole screen. A popup writes to
+#   no pane, so the rule is not dry_run. The same text can feed type (the
+#   gate refuses control characters and one- or two-letter replies) or an
+#   argument of run (an argument that starts with - + or @ is refused).
+# Agent: Claude Code (program "claude"). Screens recorded on 2.1.337.
+# Install:
+#   1. Replace /home/me/WorkSpace/my-project below with your project's root
+#      (the folder that holds .git). The rule does nothing elsewhere. The
+#      path has no ~ because a condition does not expand it.
+#   2. cp examples/09-extract-into-action.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/09-extract-into-action.rules && litty reload
+# Test (no tmux, no model, nothing is sent), before you change the path:
+#   litty test examples/09-extract-into-action.rules examples/fixtures/09-extract-into-action
+#
+rule "claude-approval-command" [program: claude, input: screen] {
+  pane.project == "/home/me/WorkSpace/my-project" &&
+  has_keyword(["Do you want to proceed?"]) &&
+  extract("(?m)^╌+\\n (.+)\\n╌+$") != ""
+} -> popup(text="Claude Code wants to run: " + extract("(?m)^╌+\\n (.+)\\n╌+$"), target="source")

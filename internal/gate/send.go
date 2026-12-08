@@ -333,8 +333,10 @@ func (g *Gate) confirm(d rules.Decision, pre tmux.Snapshot, b Block) string {
 		case "type":
 			changed := !slices.Equal(now.Rows, pre.Rows)
 			if enter, _ := d.Args["enter"].(bool); enter {
-				// The submit empties the input line again.
-				if changed && cursorLineOK(now, d.Rule) {
+				// The submit empties the input line again; text still on the
+				// cursor row means the program did not take the Enter.
+				text, _ := d.Args["text"].(string)
+				if changed && cursorLineOK(now, d.Rule) && !inputHolds(now, text) {
 					return "sent"
 				}
 			} else if changed {
@@ -343,6 +345,14 @@ func (g *Gate) confirm(d rules.Decision, pre tmux.Snapshot, b Block) string {
 		}
 	}
 	return "uncertain"
+}
+
+// inputHolds reports whether the cursor row still shows the end of text. Only
+// the tail is compared: a long text wraps, and the cursor row holds its end.
+func inputHolds(snap tmux.Snapshot, text string) bool {
+	rs := []rune(strings.TrimSpace(text))
+	tail := string(rs[max(len(rs)-20, 0):])
+	return tail != "" && snap.CursorY < len(snap.Rows) && strings.Contains(snap.Rows[snap.CursorY], tail)
 }
 
 // stillShows reports whether the capture shows the same block with the same

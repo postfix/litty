@@ -3,6 +3,7 @@ package daemon
 import (
 	"fmt"
 	"regexp"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"sync"
@@ -205,11 +206,23 @@ func (p *pane) run() {
 	for {
 		select {
 		case <-p.sig:
-			p.process()
+			p.safeProcess()
 		case <-p.quit:
 			return
 		}
 	}
+}
+
+// safeProcess runs one wake-up and turns a panic into a log entry, so a bug
+// in one pane's evaluation cannot kill the daemon. The worker goes on with the
+// next wake-up; a panic raised while p.mu was held would leave it locked.
+func (p *pane) safeProcess() {
+	defer func() {
+		if r := recover(); r != nil {
+			p.d.logf("panic in the worker of %s: %v\n%s", p.id, r, debug.Stack())
+		}
+	}()
+	p.process()
 }
 
 // process is one wake-up of the worker: read changed facts, seed if asked,
@@ -512,8 +525,15 @@ func (p *pane) stale(dec rules.Decision, builtAt time.Time) bool {
 }
 
 // act runs one decision through the gate, the popup queue or the program starter.
-func (p *pane) act(ev rules.Event, dec rules.Decision) gate.Result {
+func (p *pane) act(ev rules.Event, dec rules.Decision) (res gate.Result) {
 	d := p.d
+	// One bad decision must not take the daemon down: refuse it and log.
+	defer func() {
+		if r := recover(); r != nil {
+			d.logf("panic in %s decision of rule %q on %s: %v\n%s", dec.Action, dec.Rule.Name, p.id, r, debug.Stack())
+			res = gate.Result{Status: "refused:internal_error"}
+		}
+	}()
 	switch dec.Action {
 	case "type", "keys", "answer":
 		return d.Sender.Send(dec)

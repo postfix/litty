@@ -1,0 +1,21 @@
+{
+ "cols": 120,
+ "rows": 40,
+ "cursor_row": 34,
+ "cursor_col": 1,
+ "command": "claude",
+ "cwd": "/home/me/WorkSpace/my-project",
+ "project": "/home/me/WorkSpace/my-project",
+ "session": "$0",
+ "window": "@0",
+ "idle_seconds": 0,
+ "in_mode": false,
+ "input_off": false,
+ "synchronized": false,
+ "new_lines": "",
+ "expect": {
+  "rule": "claude-approval-command",
+  "action": "popup",
+  "result": "queued"
+ }
+}

@@ -396,7 +396,7 @@ func TestWarnText(t *testing.T) {
 	}
 }
 
-const ruleIdleType = `rule "idle" [program: bash, cursor_line: "^\\$ ?$"] { pane.idle_seconds > 300 } -> type(text="hello there")`
+const ruleIdleType = `rule "idle" [program: bash, cooldown: 2m, cursor_line: "^\\$ ?$"] { pane.idle_seconds > 300 } -> type(text="hello there")`
 
 // idleDecision is what the engine emits for an idle tick of a quiet pane.
 func idleDecision(t *testing.T, eng *rules.Engine, rows []string) rules.Decision {
@@ -455,7 +455,7 @@ func TestSendRechecksTheConditionOfATypeActionAfterWaitingForTyping(t *testing.T
 
 func TestSendRechecksTheConditionOfAKeysActionAfterWaitingForTyping(t *testing.T) {
 	rows := []string{"building...", "$ "}
-	eng, _ := engineWith(t, `rule "idle" [program: bash] { pane.idle_seconds > 300 } -> keys(keys=["C-c"])`)
+	eng, _ := engineWith(t, `rule "idle" [program: bash, cooldown: 2m] { pane.idle_seconds > 300 } -> keys(keys=["C-c"])`)
 	d := idleDecision(t, eng, rows)
 	f := &fake{t: t, caps: []tmux.Snapshot{snapAt("bash", rows, 1)}}
 	g := f.gate(eng)
@@ -552,5 +552,16 @@ func TestSendAnswerRechecksIdleSecondsNow(t *testing.T) {
 	g.Idle = func(string) int { return 0 } // output arrived after the decision
 	if r := g.Send(d); r.Status != "refused:condition_changed" || f.has("if-shell") {
 		t.Fatalf("status %q, sent %v", r.Status, f.has("if-shell"))
+	}
+}
+
+func TestSendTypeEnterLeavingTextInInputIsUncertain(t *testing.T) {
+	// A loose cursor_line still matches the row that holds the pasted text.
+	eng, d := typeSetup(t, strings.Replace(ruleType, `"^\\$ $"`, `"^\\$"`, 1))
+	pre := snapAt("bash", []string{"go ahead", "$ "}, 1)
+	stuck := snapAt("bash", []string{"go ahead", "$ continue please"}, 1) // pasted, Enter not taken
+	f := &fake{caps: []tmux.Snapshot{pre, stuck}}
+	if r := f.gate(eng).Send(d); r.Status != "uncertain" {
+		t.Fatalf("status %q, want uncertain", r.Status)
 	}
 }
