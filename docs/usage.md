@@ -26,7 +26,7 @@ You need Linux, tmux 3.5a and Go 1.26 or newer ([README, Requirements](../README
 
 4. Reload tmux (`prefix r` in oh-my-tmux). The snippet starts `litty daemon`, one per tmux server. Run `litty status`; it prints `litty:on`.
 
-5. If you use tmux-resurrect or tmux-assistant-resurrect, switch both to the patched forks, or litty's control client can disturb restores. The README section [tmux-resurrect and tmux-assistant-resurrect](../README.md#tmux-resurrect-and-tmux-assistant-resurrect) gives the two ways (the forks via tpm, or the diffs in `contrib/patches/`).
+5. If you use tmux-resurrect or tmux-assistant-resurrect, switch both to the patched forks, or litty's control client can disturb restores. The README section [tmux-resurrect and tmux-assistant-resurrect](../README.md#tmux-resurrect-and-tmux-assistant-resurrect) says how to install them with tpm.
 
 Without oh-my-tmux, put the `source-file` line in `~/.tmux.conf` and adapt the status-line edits to your own status format.
 

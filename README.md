@@ -71,27 +71,18 @@ The daemon attaches one control-mode client to every session. Two plugins misbeh
 - tmux-resurrect runs `switch-client` and similar commands without naming a client. tmux can resolve them to litty's control client, so a restore can put the wrong client on a session or kill session 0 under your terminal, and a save can record the wrong client state. The patch makes those commands name the most recently active real client (`-c` for `switch-client`, `-t` for the `display-message` calls that read the client's session).
 - tmux-assistant-resurrect waits for an attached client before it restarts a restored agent. litty's control client counts as attached, so the wait ends too early. The patch counts only non-control clients.
 
-The forks `postfix/tmux-resurrect` and `postfix/tmux-assistant-resurrect` carry the fixes. litty does not vendor them; keep them with the rest of your tmux setup (the author keeps them in a dotfiles repository).
+The forks `postfix/tmux-resurrect` and `postfix/tmux-assistant-resurrect` are the only place these fixes live; litty itself does not include them.
 
-Use one of these ways:
+Point the `@plugin` lines in `~/.tmux.conf.local` at the forks, then install with tpm (`prefix I`):
 
-- Recommended (the author's setup): point the `@plugin` lines in `~/.tmux.conf.local` at the forks, then install with tpm (`prefix I`):
+```text
+set -g @plugin 'postfix/tmux-resurrect'
+set -g @plugin 'postfix/tmux-assistant-resurrect'
+```
 
-  ```text
-  set -g @plugin 'postfix/tmux-resurrect'
-  set -g @plugin 'postfix/tmux-assistant-resurrect'
-  ```
+Remove the upstream lines `set -g @plugin 'tmux-plugins/tmux-resurrect'` and `set -g @plugin 'timvw/tmux-assistant-resurrect'`. tpm then follows the forks' latest commits.
 
-  Remove the upstream lines `set -g @plugin 'tmux-plugins/tmux-resurrect'` and `set -g @plugin 'timvw/tmux-assistant-resurrect'`. tpm then follows the forks' latest commits.
-
-- Or keep upstream and apply the same changes as diffs from `contrib/patches/` to the installed plugins:
-
-  ```sh
-  git -C ~/.tmux/plugins/tmux-resurrect apply /path/to/litty/contrib/patches/tmux-resurrect.patch
-  git -C ~/.tmux/plugins/tmux-assistant-resurrect apply /path/to/litty/contrib/patches/tmux-assistant-resurrect.patch
-  ```
-
-  A tpm plugin update overwrites the patched files; apply the patches again after each update. See [`contrib/patches/README.md`](contrib/patches/README.md).
+Each fork's README has an "About this fork" section listing its changes.
 
 ### Remove litty
 

@@ -18,7 +18,7 @@ All changes are dated 2026-12-07, the day of the v1 build.
 *   **Arming fallback.** Claude Code and omp animate a row above their prompt forever, so a disarmed pane also arms 15 s after the disarm (`ArmMax`, file 19).
 *   **Key-less `answer`.** omp's approval menu has no option keys. An `option_line` with `sel` and `label` groups and no `key` group makes the gate move the selection with Down or Up and then send Enter (files 9 and 12).
 *   **New refusals.** `bad_key`, `not_a_send`, `send_failed`, `litty_config`, `unknown_project`, `option_arg`, `no_selection`, `empty_text`, and `llm_stale` for `type` and `keys` (files 12 and 16). The daemon adds `no_queue`, `queue_failed`, `no_starter` and `run_failed` (file 19).
-*   **Plugin changes delivered as forks.** The changes of files 28 and 29 are committed on the forks `postfix/tmux-resurrect` and `postfix/tmux-assistant-resurrect`; `contrib/patches/` holds the same changes as diffs.
+*   **Plugin changes delivered as forks.** The changes of files 28 and 29 are committed on the forks `postfix/tmux-resurrect` and `postfix/tmux-assistant-resurrect` (decision 2026-12-08: the forks are the only home of these changes; `contrib/patches/` was removed).
 *   **Packs measured.** Program names, `prompt_rows`, `footer_rows` and commit keys come from recordings of each agent (file 22).
 *   **Code-review fixes.** `type` and `keys` re-check their condition after a typing wait or a model call (decision 17, file 12); the `@litty_refused` flag is cleared before each atomic send, and an unreadable flag gives `uncertain`; `Capture` and `PaneFacts` refuse a backslash in the header; `Project` skips a `.git` folder without `HEAD`.
 *   **Security-review fixes.** `litty_config` and `unknown_project` refusals (file 12); `option_arg` for `run` (file 16); wider redaction, including an entropy rule (file 17); `litty install` copies packs with `O_EXCL` and replaces the snippet file instead of writing through it (file 2); the accepted risk of an agent writing its own rules (Risks).
@@ -1445,19 +1445,19 @@ Removed by the author on 2026-12-07 (decision 25): files are shown with tmux's o
 
 #### 28. `/home/john/.tmux/plugins/tmux-assistant-resurrect/scripts/restore-assistant-sessions.sh` (Modify)
 
-*   **Type / Scope**: the installed restore plugin in the author's tmux setup. Built: the change is on the fork `postfix/tmux-assistant-resurrect` and in `contrib/patches/tmux-assistant-resurrect.patch`.
+*   **Type / Scope**: the installed restore plugin in the author's tmux setup. Built: the change is on the fork `postfix/tmux-assistant-resurrect`.
 *   **Proposed Changes**: In `wait_for_session_client` (line 52), add `-f '#{?client_control_mode,0,1}'` to the `tmux list-clients -t "$pane_id"` call on line 54. The engine's control client then does not count as an attached terminal, and restored agents again wait, once per session and for up to 5 s, for a real terminal before they start, as the plugin intends. The plugin itself calls this wait best effort. It is delivered through the author's fork, as for file 29.
 
 #### 29. `/home/john/.tmux/plugins/tmux-resurrect/scripts/save.sh` and `restore.sh` (Modify)
 
-*   **Type / Scope**: the installed tmux-resurrect plugin. Built: the changes are on the fork `postfix/tmux-resurrect` and in `contrib/patches/tmux-resurrect.patch`. Needed because the spike showed that a tmux command without `-c` resolves to an engine control client from the daemon's attach until the person's next key press, and always in a session with no real client.
+*   **Type / Scope**: the installed tmux-resurrect plugin. Built: the changes are on the fork `postfix/tmux-resurrect`. Needed because the spike showed that a tmux command without `-c` resolves to an engine control client from the daemon's attach until the person's next key press, and always in a session with no real client.
 *   **Proposed Changes**:
     *   Add a helper `real_client` to `scripts/helpers.sh` that prints the name of the most recently active non-control client: `tmux list-clients -f '#{?client_control_mode,0,1}' -F '#{client_activity} #{client_name}' | sort -rn | head -1 | cut -d' ' -f2-`.
     *   `save.sh:218`: `tmux display-message -p` gains `-c "$(real_client)"`, so the saved client state is the person's.
     *   `restore.sh:212-213, 232, 235, 321, 346`: each `tmux switch-client` gains `-c "$(real_client)"`. The patch stores the name once per function (`local rc="$(real_client)"`) and passes `${rc:+-c "$rc"}`, so an empty name adds no `-c`.
     *   `restore.sh:279-283` (`handle_session_0`): `tmux display -p "#{client_session}"` and `tmux switch-client -n` gain `-c "$(real_client)"`, so session 0 is killed only after the person's client has left it.
     *   `process_restore_helpers.sh:18-19` (`restore_pane_process`): `tmux switch-client` gains `-c "$(real_client)"`, and `tmux select-pane -t "$pane_index"` names the full target `"${session_name}:${window_number}.${pane_index}"`, because a bare pane index is resolved through the current client.
-    *   **Delivery (author's choice, 2026-12-07): GitHub forks.** The changes are committed on `postfix/tmux-resurrect` (master, f40133e) and `postfix/tmux-assistant-resurrect` (main, aff1563). `~/.tmux.conf.local` names the forks in its `@plugin` lines, and the installed checkouts track them, so TPM updates pull the patched code. Keeping a fork current means merging its upstream from time to time. `contrib/patches/` keeps the same changes as plain diffs.
+    *   **Delivery (author's choice, 2026-12-07): GitHub forks.** The changes are committed on `postfix/tmux-resurrect` (master, f40133e) and `postfix/tmux-assistant-resurrect` (main, aff1563). `~/.tmux.conf.local` names the forks in its `@plugin` lines, and the installed checkouts track them, so TPM updates pull the patched code. Keeping a fork current means merging its upstream from time to time.
     *   With no real client attached, `real_client` prints nothing, the `-c` is left out, and the call behaves as before.
 
 #### 30. `./internal/testroot/testroot.go` and each package's `testmain_test.go` (Create)
