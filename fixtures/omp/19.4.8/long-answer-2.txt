@@ -35,6 +35,6 @@
 
  2026-12-07 14:45:00  ⤵ 173  ⤴ 1.5K  💾 13K  ⏱ 0.9s  ⚡ 155.6/s
 
-╭── π > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/WorkSpace/.litty-agents-scratch/repo > ⑂ main ▶─1%─┃─1M─◀ 🖥️ TMUX… ──╮
+╭── π > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/project > ⑂ main ▶─1%─┃─1M─◀ 🖥️ TMUX… ───────────────────────────────╮
 ╰─ Now show me a minimal Python client that parses the %begin/%end framing.                                           ─╯
 min: full

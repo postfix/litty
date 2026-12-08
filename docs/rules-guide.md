@@ -64,7 +64,7 @@ The packs and your rules act only when the agent shows a prompt. In their defaul
 |---|---|
 | Claude Code | `claude --permission-mode default` |
 | Codex | `codex -a on-request -c approvals_reviewer="user"` |
-| agy | Press Shift+Tab twice, until the mode label is gone. |
+| agy | Press Shift+Tab until the mode label is gone. |
 | omp | `omp --approval-mode=always-ask` |
 
 ## 2. Test offline
@@ -81,16 +81,22 @@ The repository has recordings of each agent under `fixtures/<agent>/<version>/`.
 litty test ~/.config/litty/rules/mine.rules /path/to/litty/fixtures/claude
 ```
 
-Each fixture gives one line: `<fixture> <rule> <action> <result>`, or `- - -` when no rule fired. For the first rule above, with `pane.project` set to the recording's project, the approval screen gives:
+Each fixture gives one line: `<fixture> <rule> <action> <result>`, or `- - -` when no rule fired. For the first rule above, with `pane.project` set to the recording's project (`/home/user/project`), `litty test <that file> fixtures/claude` prints this (captured from a run; the second line goes to stderr):
 
 ```text
 2.1.337/approval-1 app-approve answer would_answer
 litty test: 2.1.337/approval-1: want claude-approval-waiting popup queued
 2.1.337/idle-1 - - -
+2.1.337/long-answer-1 - - -
+2.1.337/long-answer-2 - - -
 2.1.337/question-1 - - -
+2.1.337/trust-1 - - -
 ```
 
+The exit code is 1 because the `want` line shows a difference from `expect`.
+
 - `would_answer` is the result you want from a dry-run `answer` rule. `would_refuse:<reason>` names the check that failed (see the [refusal list](../README.md#safety-model)).
+- `queued` is the result of a live `popup` rule in `litty test`: the popup would be put in the popup queue. The audit log and the README's results list call the same event `popup`; `litty test` sends nothing and shows no popup.
 - The `want ...` line on stderr compares the outcome with the fixture's `expect`, which was written for the pack's rules. When you test your own rules against the repository's fixtures, add `--no-expect`: it prints the result column only and exits 0 unless a rule fails to load.
 - The recordings have their own `pane.project` (in each `.json` file). A rule narrowed to your project does not fire on them. To check the rule's layout options, temporarily set the project in your rule to the one in the fixture's `.json`, or copy the fixture and edit its `project`.
 - A file with errors stops the run. The message gives the file, line and column, for example `mine.rules:3:13: action "answer" has no argument "lable"`. An error inside a condition gives the rule's line and a position counted from the start of the condition: `rule "b" (line 1): ERROR: <input>:2:14: found no matching overload for 'has_keyword' applied to '(string)'`.

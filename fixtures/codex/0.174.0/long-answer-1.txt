@@ -36,5 +36,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 › Ask Codex to do anything
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  GPT-6.2-Sol medium · ~/WorkSpace/.litty-agents-scratch/repo · Explain tmux control mode
+  GPT-6.2-Sol medium · ~/project · Explain tmux control mode
   ← for agents · esc to interrupt                                                              ⚠ 1 warning · f2 to view

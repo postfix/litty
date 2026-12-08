@@ -1,6 +1,6 @@
 Accessing workspace:
 
-/home/john/WorkSpace/.litty-agents-scratch/repo
+/home/user/project
 
 Do you trust the contents of this project?
 

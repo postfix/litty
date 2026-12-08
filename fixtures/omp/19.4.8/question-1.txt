@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
  Warning: Failed to load extension ~/.omp/plugins/node_modules/pi-token-burden/src/index.ts: Failed to load extension:
- /home/john/.omp/plugins/node_modules/pi-token-burden/src/report-view.ts i…
+ /home/user/.omp/plugins/node_modules/pi-token-burden/src/report-view.ts i…
 
  Connected to MCP server: codebase-memory.
 
@@ -35,6 +35,6 @@
 
   ⎋ Ask which file to edit
 
-╭── ❓ 10s > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/WorkSpace/.litty-agents-scratch/repo > ⑂ main ▶─1%─────┃───1M───╮
+╭── ❓ 10s > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/project > ⑂ main ▶─1%─────┃───1M────────────────────────────────╮
 ╰─                                                                                                                    ─╯
 min: full

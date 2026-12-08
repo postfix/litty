@@ -1,6 +1,6 @@
 
   >_ OpenAI Codex (v0.174.0)
-     ~/WorkSpace/.litty-agents-scratch/repo
+     ~/project
 
 
 › Run the shell command touch litty-probe.txt in this repo.

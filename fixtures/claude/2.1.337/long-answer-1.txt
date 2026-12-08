@@ -1,6 +1,6 @@
  ▐▛███▛█   Claude Code v2.1.337
 ▝▜██████▀  Opus 5.5 with high effort · CVP: Defense Access · Claude Ultra
- ▝▝   ▝▝   ~/WorkSpace/.litty-agents-scratch/repo
+ ▝▝   ▝▝   ~/project
 
 
 ❯ Explain in about 60 lines how tmux control mode works. Do not run any commands or edit files.

@@ -1,6 +1,6 @@
 
   >_ OpenAI Codex (v0.174.0)
-     ~/WorkSpace/.litty-agents-scratch/repo
+     ~/project
 
 
 
@@ -36,5 +36,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 › Ask Codex to do anything
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  GPT-6.2-Sol medium · ~/WorkSpace/.litty-agents-scratch/repo
+  GPT-6.2-Sol medium · ~/project
   ← for agents · ? for shortcuts                                                               ⚠ 1 warning · f2 to view

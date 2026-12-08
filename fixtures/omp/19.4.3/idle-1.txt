@@ -25,11 +25,11 @@
  rod-cli version v1.7-404-g28e1df3 ready
 
  Warning: Failed to load extension ~/.omp/plugins/node_modules/pi-token-burden/src/index.ts: Failed to load extension:
- /home/john/.omp/plugins/node_modules/pi-token-burden/src/report-view.ts i…
+ /home/user/.omp/plugins/node_modules/pi-token-burden/src/report-view.ts i…
 
  Connected to MCP server: codebase-memory.
 
-╭── π > 🖥 localhost > ⟳ DeepSeek V4 Flash > 📁 ~/WorkSpace/.litty-agents-scratch/repo > ⑂ main ▶─3%──┃──1M─◀ $0.00 ↓ ──╮
+╭── π > 🖥 localhost > ⟳ DeepSeek V4 Flash > 📁 ~/project > ⑂ main ▶─3%──┃──1M─◀ $0.00 ↓ ───────────────────────────────╮
 ╰─                                                                                       ⇧⇥ to change thinking effort ─╯
 min: full
 

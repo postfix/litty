@@ -11,12 +11,15 @@
 #   Screens recorded on 19.4.8. Narrow the condition further with the command
 #   text, as example 01 does, before you remove dry_run.
 # Install:
-#   1. Replace /home/me/WorkSpace/my-project below with your project's root
-#      (the folder that holds .git). The rule does nothing elsewhere. The
-#      path has no ~ because a condition does not expand it.
-#   2. cp examples/02-answer-menu-without-keys.rules ~/.config/litty/rules/ &&
-#      chmod 600 ~/.config/litty/rules/02-answer-menu-without-keys.rules && litty reload
-# Test (no tmux, no model, nothing is sent), before you change the path:
+#   1. cp examples/02-answer-menu-without-keys.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/02-answer-menu-without-keys.rules
+#   2. Edit the copy in ~/.config/litty/rules/: replace
+#      /home/me/WorkSpace/my-project with your project's root (the folder
+#      that holds .git). The rule does nothing elsewhere. The path has no ~
+#      because a condition does not expand it.
+#   3. litty reload
+# Test (no tmux, no model, nothing is sent) on the repository's file, which keeps the
+# placeholder path the fixtures use:
 #   litty test examples/02-answer-menu-without-keys.rules examples/fixtures/02-answer-menu-without-keys
 #
 rule "omp-approve-bash" [program: omp, prompt_rows: 6, footer_rows: 6, min_prompt_age: 3, dry_run: true,

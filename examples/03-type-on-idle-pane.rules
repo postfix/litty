@@ -9,12 +9,15 @@
 #   gets would_type and nothing is sent.
 # Agent: Claude Code (program "claude"). Screens recorded on 2.1.337.
 # Install:
-#   1. Replace /home/me/WorkSpace/my-project below with your project's root
-#      (the folder that holds .git). The rule does nothing elsewhere. The
-#      path has no ~ because a condition does not expand it.
-#   2. cp examples/03-type-on-idle-pane.rules ~/.config/litty/rules/ &&
-#      chmod 600 ~/.config/litty/rules/03-type-on-idle-pane.rules && litty reload
-# Test (no tmux, no model, nothing is sent), before you change the path:
+#   1. cp examples/03-type-on-idle-pane.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/03-type-on-idle-pane.rules
+#   2. Edit the copy in ~/.config/litty/rules/: replace
+#      /home/me/WorkSpace/my-project with your project's root (the folder
+#      that holds .git). The rule does nothing elsewhere. The path has no ~
+#      because a condition does not expand it.
+#   3. litty reload
+# Test (no tmux, no model, nothing is sent) on the repository's file, which keeps the
+# placeholder path the fixtures use:
 #   litty test examples/03-type-on-idle-pane.rules examples/fixtures/03-type-on-idle-pane
 #
 rule "claude-continue-when-idle" [program: claude, input: screen, cooldown: 30m, dry_run: true,

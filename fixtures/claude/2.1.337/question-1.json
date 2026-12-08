@@ -1,5 +1,5 @@
 {"cols": 120, "rows": 40, "cursor_row": 31, "cursor_col": 0,
- "command": "claude", "cwd": "/home/john/WorkSpace/.litty-agents-scratch/repo", "project": "/home/john/WorkSpace/.litty-agents-scratch/repo",
+ "command": "claude", "cwd": "/home/user/project", "project": "/home/user/project",
  "session": "$0", "window": "@0", "idle_seconds": 0,
  "in_mode": false, "input_off": false, "synchronized": false,
  "new_lines": "",

@@ -35,6 +35,6 @@
 
   ⎋ Working…
 
-╭── ⠙ 4s > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/WorkSpace/.litty-agents-scratch/repo > ⑂ main ▶─1%──────┃────1M───╮
+╭── ⠙ 4s > 🖥 localhost > ⟳◔ DeepSeek V4 Flash > 📁 ~/project > ⑂ main ▶─1%──────┃────1M────────────────────────────────╮
 ╰─                                                                                                                    ─╯
 min: full

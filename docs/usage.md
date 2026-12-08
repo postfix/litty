@@ -6,7 +6,7 @@ Contents: [1 Install](#1-install) · [2 Daily use](#2-daily-use) · [3 Commands]
 
 ## 1. Install
 
-You need Linux, tmux 3.5a and Go 1.26 or newer ([README, Requirements](../README.md#requirements)). The steps assume oh-my-tmux (`~/.tmux.conf.local`) and tpm.
+You need Linux, tmux 3.5a and Go 1.26 or newer ([README, Requirements](../README.md#requirements)). The steps assume [oh-my-tmux](https://github.com/gpakosz/.tmux) (`~/.tmux.conf.local`) and [tpm](https://github.com/tmux-plugins/tpm); plain tmux works too (see the end of this section).
 
 1. Build the binary into a folder on your `PATH`, from the repository root:
 
@@ -28,7 +28,14 @@ You need Linux, tmux 3.5a and Go 1.26 or newer ([README, Requirements](../README
 
 5. If you use tmux-resurrect or tmux-assistant-resurrect, switch both to the patched forks, or litty's control client can disturb restores. The README section [tmux-resurrect and tmux-assistant-resurrect](../README.md#tmux-resurrect-and-tmux-assistant-resurrect) says how to install them with tpm.
 
-Without oh-my-tmux, put the `source-file` line in `~/.tmux.conf` and adapt the status-line edits to your own status format.
+Without oh-my-tmux, put these four lines at the end of `~/.tmux.conf` instead of the three edits (they keep tmux's default window-list format; the pairing mark is oh-my-tmux's), and restart the tmux server, because reloading with `source-file` would append to `status-right` a second time:
+
+```text
+set -ga status-right ' #(/home/<you>/.local/bin/litty status)'
+set -g window-status-format '#I:#W#{?window_flags,#{window_flags}, }#{?@litty_attention, ⚑,}'
+set -g window-status-current-format '#I:#W#{?window_flags,#{window_flags}, }#{?@litty_attention, ⚑,}'
+source-file -q ~/.config/litty/litty.tmux
+```
 
 ## 2. Daily use
 
@@ -82,8 +89,8 @@ Run `litty help` for the usage text. A wrong command or argument prints the usag
 | `litty reload` | Ask the daemon to reload rules and config, and print `ok` or the load errors with file, line and column. On an error the old rules stay active. Prints `litty:off` when no daemon runs. | 0 on `ok`; 1 on errors, no daemon or no answer within 3 seconds |
 | `litty pause` | Refuse every send (sets the tmux option `@litty_paused`). | 0; 1 on a tmux error |
 | `litty resume` | End the pause. | 0; 1 on a tmux error |
-| `litty test [--no-expect] <rules> <dir>` | Run rules against recorded screens, with no tmux and no model. `<rules>` is a file or a folder; `<dir>` holds fixtures. Prints `<fixture> <rule> <action> <result>` per fixture (`- - -`: no rule fired). | 0 when every fixture gives its `expect`; with `--no-expect`, 0 when every rule loads. Else 1. A missing path or a rule error: 1. Wrong arguments: 2. |
-| `litty programs` | The list behind `prefix a p`. | 0 |
+| `litty test [--no-expect] <rules> <dir>` | Run rules against recorded screens, with no tmux and no model. `<rules>` is a file or a folder; `<dir>` holds fixtures. Prints `<fixture> <rule> <action> <result>` per fixture (`- - -`: no rule fired; `queued`: a live `popup` rule fired and its popup would be queued, which the audit log records as `popup`). | 0 when every fixture gives its `expect`; with `--no-expect`, 0 when every rule loads. Else 1. A missing path or a rule error: 1. Wrong arguments: 2. |
+| `litty programs` | The list behind `prefix a p`. It needs the `LITTY_CLIENT` variable that the key binding sets. Run in an ordinary shell it prints `litty programs: LITTY_CLIENT is not set: start it from the litty key table`, then `press Enter`, and exits 1. | 0; 1 outside the popup |
 | `litty daemon` | Run the engine. The tmux snippet starts it; do not run it by hand. | |
 | `litty help` | Print the usage. | 0 |
 
@@ -123,16 +130,16 @@ References: [Format, variables, functions, options and actions](../README.md#rul
 | [`08-jev-llm-choice.rules`](../examples/08-jev-llm-choice.rules) | `llm_choice()`: the model's choice selects which of two answers applies. |
 | [`09-extract-into-action.rules`](../examples/09-extract-into-action.rules) | `extract()` puts the command from the screen into a popup. |
 
-To use one:
+To use one, copy it, edit the copy, then reload (test it first on the repository's file, which keeps the placeholder path; section 6):
 
 ```sh
-cp examples/01-answer-by-label.rules ~/.config/litty/rules/mine-01.rules
+cp examples/01-answer-by-label.rules ~/.config/litty/rules/
+chmod 600 ~/.config/litty/rules/01-answer-by-label.rules
 ```
 
 1. Edit the copy: replace `/home/me/WorkSpace/my-project` with your project's root (the folder that holds `.git`).
-2. Run `chmod 600 ~/.config/litty/rules/mine-01.rules`.
-3. Run `litty reload`. It prints `ok`.
-4. Trigger the prompt and read `~/.local/state/litty/audit.jsonl` (section 8). Rule names must be unique across all files, so install each example once.
+2. Run `litty reload`. It prints `ok`.
+3. Trigger the prompt and read `~/.local/state/litty/audit.jsonl` (section 8). Rule names must be unique across all files, so install each example once.
 
 Examples 07 and 08 also need Jev (section 7).
 
@@ -191,7 +198,14 @@ runs the unit tests, every pack against every recorded screen, and every example
 
 `llm("question")` and `llm_choice("question", ["a", "b"])` ask TypeSafe's Jev model about the screen. A rule that uses them needs a model name and an API key.
 
-1. Pin the model in `~/.config/litty/config` with `jev_model=<model ID>`, or set the option `model` in the rule.
+1. Pin the model in `~/.config/litty/config` with `jev_model=<model ID>`, or set the option `model` in the rule. Create the config file with mode 0600 in the same step, because litty refuses a config file with group or other permission bits, and a `litty reload` between the steps would fail:
+
+   ```sh
+   umask 077
+   echo 'jev_model=<model ID>' >> ~/.config/litty/config
+   chmod 600 ~/.config/litty/config
+   ```
+
 2. Put the key, and nothing else, in a file you own, mode exactly 0600, and name it in the config:
 
    ```sh
@@ -239,7 +253,18 @@ litty rotates neither file. [README, Audit log and daemon log](../README.md#audi
 
 - `litty pause` or `prefix a s` stops every send at once. Each send is refused with `paused` until `litty resume` or `prefix a r`. Popups and `run` rules go on.
 - `litty reload` applies edited rules and config without a restart. If any file has an error, nothing changes.
-- To remove litty: delete the `source-file` line and the status-line edits from `~/.tmux.conf.local`, reload tmux, and stop the daemon (`pkill -x litty`, or kill the pid in its lock file). tmux and the programs in it are unchanged. `~/.config/litty` and `~/.local/state/litty` stay until you delete them.
+- To remove litty:
+  1. Delete the `source-file` line and the status-line edits from your tmux config.
+  2. Stop the daemon. Its lock file holds its pid: `/run/user/<uid>/litty/<sha256 of the tmux socket path>.lock` (`~/.local/state/litty/run/<sha256>.lock` when `/run/user/<uid>` does not exist). While `litty status` prints anything but `litty:off`, run this from inside tmux; it stops only this server's daemon:
+
+     ```sh
+     kill "$(cat /run/user/$(id -u)/litty/$(printf %s "$(tmux display -p '#{socket_path}')" | sha256sum | cut -d' ' -f1).lock)"
+     ```
+
+     The lock file stays after the daemon exits and keeps the old pid, so do not `kill` from it when `litty status` prints `litty:off`.
+  3. Remove the keys, or restart the tmux server: `tmux unbind -T prefix a; tmux unbind -T litty p; tmux unbind -T litty s; tmux unbind -T litty r`. Reloading the config does not remove a key binding.
+
+  tmux and the programs in it are unchanged. `~/.config/litty` and `~/.local/state/litty` stay until you delete them.
 
 ## 10. Troubleshooting
 

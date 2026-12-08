@@ -14,6 +14,7 @@ import (
 func TestGateFixtures(t *testing.T) {
 	dir := filepath.Join("..", "..", "fixtures", "_gate")
 	eng := rules.New()
+	eng.SkipFileChecks = true // a git checkout is often mode 0664
 	if err := eng.LoadFiles([]string{filepath.Join(dir, "_gate.rules")}, config.Config{}); err != nil {
 		t.Fatal(err)
 	}

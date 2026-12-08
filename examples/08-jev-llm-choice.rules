@@ -12,12 +12,15 @@
 # Agent: Claude Code (program "claude"). Screens recorded on 2.1.337.
 # Needs Jev: see example 07.
 # Install:
-#   1. Replace /home/me/WorkSpace/my-project below with your project's root
-#      (the folder that holds .git). The rule does nothing elsewhere. The
-#      path has no ~ because a condition does not expand it.
-#   2. cp examples/08-jev-llm-choice.rules ~/.config/litty/rules/ &&
-#      chmod 600 ~/.config/litty/rules/08-jev-llm-choice.rules && litty reload
-# Test (no tmux, no model, nothing is sent), before you change the path:
+#   1. cp examples/08-jev-llm-choice.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/08-jev-llm-choice.rules
+#   2. Edit the copy in ~/.config/litty/rules/: replace
+#      /home/me/WorkSpace/my-project with your project's root (the folder
+#      that holds .git). The rule does nothing elsewhere. The path has no ~
+#      because a condition does not expand it.
+#   3. litty reload
+# Test (no tmux, no model, nothing is sent) on the repository's file, which keeps the
+# placeholder path the fixtures use:
 #   litty test examples/08-jev-llm-choice.rules examples/fixtures/08-jev-llm-choice
 #
 rule "claude-approve-if-safe" [program: claude, prompt_rows: 9, footer_rows: 2, dry_run: true] {

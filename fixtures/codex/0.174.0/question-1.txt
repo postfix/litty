@@ -1,6 +1,6 @@
 
   >_ OpenAI Codex (v0.174.0)
-     ~/WorkSpace/.litty-agents-scratch/repo
+     ~/project
 
 
 › Before doing anything, ask me one multiple-choice question with numbered options about which file to edit (README.md
@@ -36,5 +36,5 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 › Ask Codex to do anything
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  GPT-6.2-Sol medium · ~/WorkSpace/.litty-agents-scratch/repo · Ask which file to edit
+  GPT-6.2-Sol medium · ~/project · Ask which file to edit
   ← for agents · ? for shortcuts                                                               ⚠ 1 warning · f2 to view

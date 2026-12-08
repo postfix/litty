@@ -1,9 +1,9 @@
-john@localhost:~/WorkSpace/.litty-agents-scratch/repo$ agy
+user@localhost:~/project$ agy
 
       ▄▀▀▄        Antigravity CLI 1.5.25
      ▀▀▀▀▀▀       user@example.test0 (Google AI Ultra)
     ▀▀▀▀▀▀▀▀      Gemini 4 Neon (High)
-   ▄▀▀    ▀▀▄     ~/WorkSpace/.litty-agents-scratch/repo
+   ▄▀▀    ▀▀▄     ~/project
   ▄▀▀      ▀▀▄
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────

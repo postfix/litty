@@ -19,7 +19,7 @@ The design, with every decision and its reason, is in [`docs/designs/tmux-automa
 - Linux. The macOS code paths (`ps` instead of `/proc`) exist and have unit tests with fake output, but litty has not run on a Mac.
 - tmux 3.5a.
 - Go: `go.mod` says `go 1.26` with `toolchain go1.27.4`, so any Go 1.26 or newer fetches and uses 1.27.4 to build.
-- The install steps below assume oh-my-tmux (`~/.tmux.conf.local`) and tpm. Without oh-my-tmux, put the `source-file` line in your own `~/.tmux.conf` and adapt the status-line edits.
+- The install steps below assume [oh-my-tmux](https://github.com/gpakosz/.tmux) (`~/.tmux.conf.local`) and [tpm](https://github.com/tmux-plugins/tpm). Plain tmux works too: step 3 gives the lines for `~/.tmux.conf`.
 
 ## Install
 
@@ -60,7 +60,16 @@ The design, with every decision and its reason, is in [`docs/designs/tmux-automa
 
       A window gets `⚑` when a popup for one of its panes waits for you to look at it.
 
-4. Reload tmux (`prefix r` in oh-my-tmux). The snippet starts `litty daemon` in the background; one daemon runs per tmux server. Check with `litty status`.
+   With plain tmux and no oh-my-tmux, put these four lines at the end of `~/.tmux.conf` instead (they use tmux's default window-list format; the pairing mark is oh-my-tmux's, so there is nothing to change for it):
+
+   ```text
+   set -ga status-right ' #(/home/<you>/.local/bin/litty status)'
+   set -g window-status-format '#I:#W#{?window_flags,#{window_flags}, }#{?@litty_attention, ⚑,}'
+   set -g window-status-current-format '#I:#W#{?window_flags,#{window_flags}, }#{?@litty_attention, ⚑,}'
+   source-file -q ~/.config/litty/litty.tmux
+   ```
+
+4. Reload tmux (`prefix r` in oh-my-tmux; in plain tmux restart the server, because `source-file` would append to `status-right` a second time). The snippet starts `litty daemon` in the background; one daemon runs per tmux server. Check with `litty status`.
 
 5. If you use tmux-resurrect or tmux-assistant-resurrect, switch them to the patched forks (next section).
 
@@ -71,7 +80,7 @@ The daemon attaches one control-mode client to every session. Two plugins misbeh
 - tmux-resurrect runs `switch-client` and similar commands without naming a client. tmux can resolve them to litty's control client, so a restore can put the wrong client on a session or kill session 0 under your terminal, and a save can record the wrong client state. The patch makes those commands name the most recently active real client (`-c` for `switch-client`, `-t` for the `display-message` calls that read the client's session).
 - tmux-assistant-resurrect waits for an attached client before it restarts a restored agent. litty's control client counts as attached, so the wait ends too early. The patch counts only non-control clients.
 
-The forks `postfix/tmux-resurrect` and `postfix/tmux-assistant-resurrect` are the only place these fixes live; litty itself does not include them.
+The forks [`postfix/tmux-resurrect`](https://github.com/postfix/tmux-resurrect) and [`postfix/tmux-assistant-resurrect`](https://github.com/postfix/tmux-assistant-resurrect) are the only place these fixes live; litty itself does not include them.
 
 Point the `@plugin` lines in `~/.tmux.conf.local` at the forks, then install with tpm (`prefix I`):
 
@@ -86,7 +95,17 @@ Each fork's README has an "About this fork" section listing its changes.
 
 ### Remove litty
 
-Delete the `source-file` line and the status-line edits, reload tmux, and stop the daemon (`pkill -x litty` or kill the pid in its lock file). tmux and the programs in it are unchanged.
+1. Delete the `source-file` line and the status-line edits from your tmux config.
+2. Stop the daemon. Its lock file holds its pid; the file is `/run/user/<uid>/litty/<sha256 of the tmux socket path>.lock` (`~/.local/state/litty/run/<sha256>.lock` when `/run/user/<uid>` does not exist). While `litty status` prints anything but `litty:off`, run this from inside tmux; it stops only this server's daemon:
+
+   ```sh
+   kill "$(cat /run/user/$(id -u)/litty/$(printf %s "$(tmux display -p '#{socket_path}')" | sha256sum | cut -d' ' -f1).lock)"
+   ```
+
+   The lock file stays after the daemon exits and keeps the old pid, so never `kill` from it when `litty status` prints `litty:off`.
+3. Remove the keys the snippet bound, or restart the tmux server: `tmux unbind -T prefix a; tmux unbind -T litty p; tmux unbind -T litty s; tmux unbind -T litty r`. Reloading the config does not remove a key binding. The status line and the `⚑` mark disappear when the edited config is loaded again (a restart of the server for plain tmux, `prefix r` in oh-my-tmux).
+
+tmux and the programs in it are unchanged.
 
 ## Keys
 
@@ -107,7 +126,7 @@ The snippet binds a key table under `prefix a`:
 | `litty reload` | Ask the daemon to reload the rules and the config, and print its result: `ok`, or the load errors with file, line and column. On an error the old rules stay active. Prints `litty:off` if no daemon runs. | 0 on `ok`, else 1 |
 | `litty pause`, `litty resume` | Set or clear the server-wide pause. | 0, or 1 on a tmux error |
 | `litty test [--no-expect] <rules> <dir>` | Run rules against recorded screens without tmux (see Testing). | 0 if every fixture gives its `expect` (with `--no-expect`: if every rule loads), else 1 |
-| `litty programs` | The list behind `prefix a p`. | 0 |
+| `litty programs` | The list behind `prefix a p`. It needs the `LITTY_CLIENT` variable that the key binding sets; run elsewhere it prints `litty programs: LITTY_CLIENT is not set: start it from the litty key table`. | 0; 1 outside the popup |
 | `litty daemon` | Run the engine. The tmux snippet starts it; you do not run it by hand. | |
 | `litty help` | Print the usage. | 0 |
 
@@ -341,7 +360,7 @@ A refused or uncertain send raises a warning popup that names the rule, the pane
 | `internal_error` | A panic while the decision ran. The daemon logged it with a stack trace in `daemon.log` and went on. Please report it. |
 | `no_queue`, `queue_failed`, `no_starter`, `not_a_send` | Internal errors of the daemon: the popup queue or program starter was missing or failed, or an action reached the wrong handler. |
 
-**Other results.** `sent`, `uncertain` (the send ran but the prompt did not change; check the pane), `popup`, `started` (a `run` program), `stale` (the rule waited for the model and its anchor row left the screen meanwhile), `expired` and `dropped` (a popup was not shown within 30 minutes, or the queue held more than 50), and `would_<action>` / `would_refuse:<reason>` for `dry_run` rules.
+**Other results.** `sent`, `uncertain` (the send ran but the prompt did not change; check the pane), `popup` (`litty test` prints it as `queued`), `started` (a `run` program), `stale` (the rule waited for the model and its anchor row left the screen meanwhile), `expired` and `dropped` (a popup was not shown within 30 minutes, or the queue held more than 50), and `would_<action>` / `would_refuse:<reason>` for `dry_run` rules.
 
 **Start with `dry_run`.** A `dry_run` rule runs every gate check against the live pane and writes what it would have done. Remove `dry_run` only when the audit log shows the rule picks the prompts you mean and no others.
 
@@ -362,7 +381,14 @@ Screen text never enters a shell or tmux command string. It travels only in mode
 
 Setup:
 
-1. Put `jev_model=<pinned model ID>` in `~/.config/litty/config`.
+1. Put `jev_model=<pinned model ID>` in `~/.config/litty/config`, creating it with mode 0600 so a reload between the steps cannot fail on its mode:
+
+   ```sh
+   umask 077
+   echo 'jev_model=<pinned model ID>' >> ~/.config/litty/config
+   chmod 600 ~/.config/litty/config
+   ```
+
 2. Put the API key, and nothing else, in a file, and name it with `jev_key_file`:
 
    ```sh
@@ -453,7 +479,7 @@ Tests keep their state under a fresh `LITTY_TEST_ROOT`, never your `~/.config/li
 
 ### Testing your rules
 
-`litty test <rules file or folder> <fixture folder>` runs rules and the gate's checks against recorded screens, with no tmux and no model calls. It prints one line per fixture, `<fixture> <rule> <action> <result>` (`- - -` when no rule fired), and exits 1 if any differs from the fixture's `expect`. With `--no-expect` it prints the results, ignores `expect` and exits 1 only if a rule fails to load: use it for your own rules against the repository's recordings.
+`litty test <rules file or folder> <fixture folder>` runs rules and the gate's checks against recorded screens, with no tmux and no model calls. It prints one line per fixture, `<fixture> <rule> <action> <result>` (`- - -` when no rule fired; for a live `popup` rule the result column says `queued`, meaning the popup would be put in the popup queue; the audit log and the results list above call the same event `popup`), and exits 1 if any differs from the fixture's `expect`. With `--no-expect` it prints the results, ignores `expect` and exits 1 only if a rule fails to load: use it for your own rules against the repository's recordings.
 
 ```sh
 litty test ~/.config/litty/rules /path/to/litty/fixtures/claude

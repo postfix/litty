@@ -11,12 +11,15 @@
 #   argument of run (an argument that starts with - + or @ is refused).
 # Agent: Claude Code (program "claude"). Screens recorded on 2.1.337.
 # Install:
-#   1. Replace /home/me/WorkSpace/my-project below with your project's root
-#      (the folder that holds .git). The rule does nothing elsewhere. The
-#      path has no ~ because a condition does not expand it.
-#   2. cp examples/09-extract-into-action.rules ~/.config/litty/rules/ &&
-#      chmod 600 ~/.config/litty/rules/09-extract-into-action.rules && litty reload
-# Test (no tmux, no model, nothing is sent), before you change the path:
+#   1. cp examples/09-extract-into-action.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/09-extract-into-action.rules
+#   2. Edit the copy in ~/.config/litty/rules/: replace
+#      /home/me/WorkSpace/my-project with your project's root (the folder
+#      that holds .git). The rule does nothing elsewhere. The path has no ~
+#      because a condition does not expand it.
+#   3. litty reload
+# Test (no tmux, no model, nothing is sent) on the repository's file, which keeps the
+# placeholder path the fixtures use:
 #   litty test examples/09-extract-into-action.rules examples/fixtures/09-extract-into-action
 #
 rule "claude-approval-command" [program: claude, input: screen] {

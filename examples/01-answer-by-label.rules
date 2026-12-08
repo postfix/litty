@@ -8,12 +8,15 @@
 #   claude --permission-mode default. Screens recorded on 2.1.337. A digit
 #   key alone commits there, so the rule has no confirm.
 # Install:
-#   1. Replace /home/me/WorkSpace/my-project below with your project's root
-#      (the folder that holds .git). The rule does nothing elsewhere. The
-#      path has no ~ because a condition does not expand it.
-#   2. cp examples/01-answer-by-label.rules ~/.config/litty/rules/ &&
-#      chmod 600 ~/.config/litty/rules/01-answer-by-label.rules && litty reload
-# Test (no tmux, no model, nothing is sent), before you change the path:
+#   1. cp examples/01-answer-by-label.rules ~/.config/litty/rules/ &&
+#      chmod 600 ~/.config/litty/rules/01-answer-by-label.rules
+#   2. Edit the copy in ~/.config/litty/rules/: replace
+#      /home/me/WorkSpace/my-project with your project's root (the folder
+#      that holds .git). The rule does nothing elsewhere. The path has no ~
+#      because a condition does not expand it.
+#   3. litty reload
+# Test (no tmux, no model, nothing is sent) on the repository's file, which keeps the
+# placeholder path the fixtures use:
 #   litty test examples/01-answer-by-label.rules examples/fixtures/01-answer-by-label
 #
 # Remove dry_run: true only when the audit log shows would_answer for the

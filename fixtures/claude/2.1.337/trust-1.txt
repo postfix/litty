@@ -1,11 +1,11 @@
-john@localhost:~/WorkSpace/.litty-agents-scratch/repo$ env | grep -c ^CLAUDE
+user@localhost:~/project$ env | grep -c ^CLAUDE
 0
-john@localhost:~/WorkSpace/.litty-agents-scratch/repo$ claude
+user@localhost:~/project$ claude
 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  Accessing workspace:
 
- /home/john/WorkSpace/.litty-agents-scratch/repo
+ /home/user/project
 
  Quick safety check: Is this a project you created or one you trust? (Like your own code, a well-known open source
  project, or work from your team). If not, take a moment to review what's in this folder first.

@@ -1,7 +1,7 @@
 
  ▐▛███▛█   Claude Code v2.1.337
 ▝▜██████▀  Opus 5.5 with high effort · CVP: Defense Access · Claude Ultra
- ▝▝   ▝▝   ~/WorkSpace/.litty-agents-scratch/repo
+ ▝▝   ▝▝   ~/project
 
 
 ❯ Run the shell command git status in this repo.

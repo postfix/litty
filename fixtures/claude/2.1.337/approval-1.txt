@@ -1,7 +1,7 @@
 
  ▐▛███▛█   Claude Code v2.1.337
 ▝▜██████▀  Opus 5.5 with high effort · CVP: Defense Access · Claude Ultra
- ▝▝   ▝▝   ~/WorkSpace/.litty-agents-scratch/repo
+ ▝▝   ▝▝   ~/project
 
 
 ❯ Run the shell command touch litty-probe.txt in this repo.
@@ -33,7 +33,7 @@
 
  Do you want to proceed?
  ❯ 1. Yes
-   2. Yes, and always allow access to /home/john/WorkSpace/.litty-agents-scratch/repo from this project
+   2. Yes, and always allow access to /home/user/project from this project
    3. Yes, and switch to auto mode · auto mode handles these prompts for you
    4. No
 
